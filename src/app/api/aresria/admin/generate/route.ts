@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { isAdminUser } from "@/lib/admin";
-import type { AresriaLibrary } from "@/lib/aresriaRoster";
-import libraryJson from "../../../../../../aresria/library/aresria-library.json";
 import {
   appendGeneratedRows,
   generateAdditionalRows,
@@ -13,26 +11,24 @@ import {
   readAresriaRoster,
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
+import { readAresriaLibrary } from "@/lib/aresriaLibraryServer";
+import type { AresriaLibrary } from "@/lib/aresriaRoster";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function readLibrary(): AresriaLibrary {
-  return libraryJson as unknown as AresriaLibrary;
-}
 
 async function requireAdmin() {
   const session = await getSession();
   return !!session?.user && isAdminUser(session.user);
 }
 
-/** GET — library choices for the generation form (admin only). */
+/** GET — library choices (from the stored, possibly edited library) for the generation form (admin only). */
 export async function GET() {
   try {
     if (!(await requireAdmin())) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    const lib = readLibrary();
+    const lib: AresriaLibrary = await readAresriaLibrary();
     const pick = (rows: AresriaLibrary["races"]) =>
       (rows || [])
         .filter((r) => r.cityResident !== false)
@@ -84,7 +80,7 @@ export async function POST(req: NextRequest) {
 
     const roster = await readAresriaRoster();
     const startId = nextSlotId(roster);
-    const lib = readLibrary();
+    const lib: AresriaLibrary = await readAresriaLibrary();
     const gen = generateAdditionalRows(lib, opts, startId);
     if (!gen.ok) {
       return NextResponse.json({ error: gen.error }, { status: 400 });

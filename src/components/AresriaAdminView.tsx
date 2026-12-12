@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { AresriaRosterRow, ClaimStatus } from "@/lib/aresriaRoster";
 import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
 import AresriaBatchPanel from "@/components/AresriaBatchPanel";
+import AresriaLibraryPanel from "@/components/AresriaLibraryPanel";
 import AresriaFilterBar from "@/components/AresriaFilterBar";
 import {
   EMPTY_FILTER,
@@ -31,6 +32,7 @@ export default function AresriaAdminView() {
   const [browseFilter, setBrowseFilter] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [checked, setChecked] = useState<number[]>([]);
+  const [libraryVersion, setLibraryVersion] = useState(0);
   const [browseFilters, setBrowseFilters] = useState<RosterFilter>({ ...EMPTY_FILTER });
   const [browseSortKey, setBrowseSortKey] = useState<SortKey>("id");
   const [browseSortDir, setBrowseSortDir] = useState<SortDir>("asc");
@@ -440,7 +442,9 @@ export default function AresriaAdminView() {
         onClearSelection={() => setChecked([])}
       />
 
-      <AresriaGeneratePanel onAppended={() => void loadAll()} />
+      <AresriaLibraryPanel onSaved={() => setLibraryVersion((v) => v + 1)} />
+
+      <AresriaGeneratePanel onAppended={() => void loadAll()} libraryVersion={libraryVersion} />
     </div>
   );
 }
