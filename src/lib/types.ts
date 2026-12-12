@@ -177,6 +177,8 @@ export interface Character {
   prompts: StoredPrompt[];
   /** Layered 智绘姬-style appearance + outfits. */
   appearance?: AppearanceProfile;
+  /** Aresria claim: lowered origin scores + assigned points (author card only). */
+  aresriaScore?: import("./aresriaScore").AresriaScoreState;
   createdAt: string;
   updatedAt: string;
 }

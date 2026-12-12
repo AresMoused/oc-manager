@@ -3,6 +3,7 @@
  * Public shared data bound by world name "Aresria" (not per-account).
  */
 import type { Character } from "./types";
+import { initialScoreState } from "./aresriaScore";
 import { defaultCharacter } from "./types";
 import type { WorldMeta } from "./worlds";
 import { WORLD_COLOR_PALETTE, normalizeWorldSystem } from "./worlds";
@@ -396,6 +397,15 @@ export function buildClaimCharacter(input: {
     sheetRole: "pc",
     residence: ARESRIA_WORLD,
     story: note,
+    aresriaScore: initialScoreState(
+      input.row.id,
+      {
+        race: input.row.raceScore,
+        occupation: input.row.occupationScore,
+        surname: input.row.surnameScore,
+      },
+      now
+    ),
     createdAt: now,
     updatedAt: now,
   };

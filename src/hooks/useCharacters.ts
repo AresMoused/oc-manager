@@ -63,7 +63,7 @@ export function useCharacters() {
           ...c,
           relationships: c.relationships.filter((r) => r.targetId !== id),
         }));
-      await flush({ characters: next });
+      await flush({ characters: next, deletedCharacterIds: [id] });
     },
     [characters, flush]
   );

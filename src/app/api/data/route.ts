@@ -5,6 +5,8 @@ import {
   readUserAppData,
   writeUserAppData,
 } from "@/lib/serverStore";
+import { mergeAresriaServerState } from "@/lib/aresriaMerge";
+import type { Character } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,9 +42,17 @@ export async function PUT(req: NextRequest) {
     }
     const userId = session.user.id;
     const body = await req.json();
+    const deletedIds: string[] = Array.isArray(body.deletedCharacterIds)
+      ? body.deletedCharacterIds.map(String)
+      : [];
+    const mergeChars = async (list: unknown): Promise<Character[]> => {
+      const incoming = (Array.isArray(list) ? list : []) as Character[];
+      const current = await readUserAppData(userId);
+      return mergeAresriaServerState(incoming, current.characters || [], deletedIds);
+    };
     if (body.replace === true) {
       const data = await writeUserAppData(userId, {
-        characters: body.characters || [],
+        characters: await mergeChars(body.characters),
         worlds: body.worlds || [],
         catalog: body.catalog || {},
         lore: body.lore || {},
@@ -52,7 +62,7 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json(data);
     }
     const partial: Record<string, unknown> = {};
-    if ("characters" in body) partial.characters = body.characters;
+    if ("characters" in body) partial.characters = await mergeChars(body.characters);
     if ("worlds" in body) partial.worlds = body.worlds;
     if ("catalog" in body) partial.catalog = body.catalog;
     if ("lore" in body) partial.lore = body.lore;
