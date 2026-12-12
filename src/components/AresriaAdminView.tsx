@@ -4,6 +4,16 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { AresriaRosterRow, ClaimStatus } from "@/lib/aresriaRoster";
 import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
+import AresriaBatchPanel from "@/components/AresriaBatchPanel";
+import AresriaFilterBar from "@/components/AresriaFilterBar";
+import {
+  EMPTY_FILTER,
+  filterAndSortRows,
+  type RosterFilter,
+  type SortDir,
+  type SortKey,
+} from "@/lib/aresriaView";
+import { useMemo } from "react";
 
 function describe(r: AresriaRosterRow): string {
   return `#${r.id} ${r.race}(${r.raceScore}) / ${r.occupation}(${r.occupationScore}) / ${r.surname}(${r.surnameScore}) 总分 ${r.total} · ${r.status} · 作者 ${r.author || "—"} · 角色卡 ${r.character || "—"} (${r.characterId || "—"})`;
@@ -20,6 +30,10 @@ export default function AresriaAdminView() {
   const [all, setAll] = useState<AresriaRosterRow[]>([]);
   const [browseFilter, setBrowseFilter] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [checked, setChecked] = useState<number[]>([]);
+  const [browseFilters, setBrowseFilters] = useState<RosterFilter>({ ...EMPTY_FILTER });
+  const [browseSortKey, setBrowseSortKey] = useState<SortKey>("id");
+  const [browseSortDir, setBrowseSortDir] = useState<SortDir>("asc");
   const [form, setForm] = useState({
     race: "",
     raceScore: 0,
@@ -66,6 +80,15 @@ export default function AresriaAdminView() {
   useEffect(() => {
     void loadAll();
   }, [loadAll]);
+
+  const browseRows = useMemo(() => {
+    const f = { ...browseFilters };
+    if (browseFilter.trim() && !f.q) f.q = browseFilter.trim();
+    return filterAndSortRows(all, f, browseSortKey, browseSortDir);
+  }, [all, browseFilters, browseFilter, browseSortKey, browseSortDir]);
+
+  const visibleIds = browseRows.map((r) => r.id);
+  const allVisibleChecked = visibleIds.length > 0 && visibleIds.every((id) => checked.includes(id));
 
   const find = async () => {
     setError("");
@@ -332,28 +355,59 @@ export default function AresriaAdminView() {
             </button>
           </div>
         </div>
+        <AresriaFilterBar
+          filter={browseFilters}
+          onFilter={setBrowseFilters}
+          sortKey={browseSortKey}
+          sortDir={browseSortDir}
+          onSortKey={setBrowseSortKey}
+          onSortDir={setBrowseSortDir}
+          matched={browseRows.length}
+          total={all.length}
+        />
+        <p className="text-xs text-neutral-500 mb-2">已勾选 {checked.length} 条，用于下方批量修改。</p>
         <div className="overflow-x-auto max-h-[480px] overflow-y-auto rounded-xl border border-neutral-800">
           <table className="w-full text-sm">
             <thead className="bg-neutral-900/80 text-neutral-400 sticky top-0">
               <tr>
+                <th className="px-2 py-2">
+                  <input
+                    type="checkbox"
+                    aria-label="全选当前筛选出的条目"
+                    checked={allVisibleChecked}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setChecked((prev) => Array.from(new Set([...prev, ...visibleIds])));
+                      } else {
+                        setChecked((prev) => prev.filter((id) => !visibleIds.includes(id)));
+                      }
+                    }}
+                  />
+                </th>
                 {["编号", "种族", "职业", "姓氏", "出身总分", "认领状态", "作者", ""].map((h) => (
                   <th key={h || "edit"} className="text-left font-medium px-2 py-2 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {all
-                .filter((r) => {
-                  const f = browseFilter.trim();
-                  if (!f) return true;
-                  return [r.id, r.race, r.occupation, r.surname, r.author].join(" ").includes(f);
-                })
-                .map((r) => (
+              {browseRows.map((r) => (
                   <tr
                     key={r.id}
                     className={`border-t border-neutral-800/80 hover:bg-neutral-900/40 ${                      selected?.id === r.id ? "bg-violet-950/30" : ""
                     }`}
                   >
+                    <td className="px-2 py-1.5">
+                      <input
+                        type="checkbox"
+                        aria-label={`选择 #${r.id}`}
+                        checked={checked.includes(r.id)}
+                        onChange={(e) =>
+                          setChecked((prev) =>
+                            e.target.checked ? [...prev, r.id] : prev.filter((id) => id !== r.id)
+                          )
+                        }
+                      />
+                    </td>
                     <td className="px-2 py-1.5">{r.id}</td>
                     <td className="px-2 py-1.5 whitespace-nowrap">{r.race} <span className="text-neutral-500">({r.raceScore})</span></td>
                     <td className="px-2 py-1.5 whitespace-nowrap">{r.occupation} <span className="text-neutral-500">({r.occupationScore})</span></td>
@@ -379,6 +433,12 @@ export default function AresriaAdminView() {
           </table>
         </div>
       </section>
+
+      <AresriaBatchPanel
+        selectedIds={checked}
+        onSaved={() => void loadAll()}
+        onClearSelection={() => setChecked([])}
+      />
 
       <AresriaGeneratePanel onAppended={() => void loadAll()} />
     </div>
