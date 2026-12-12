@@ -204,9 +204,14 @@ export default function AresriaAdminView() {
             按编号、种族、职业、姓氏或作者找到一条，只改这一条。revision={revision}
           </p>
         </div>
-        <Link href="/aresria" className="text-sm text-violet-300 hover:underline">
-          ← 返回名单
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/aresria" className="text-sm text-violet-300 hover:underline">
+            ← 返回名单
+          </Link>
+          <Link href="/aresria/gacha" className="text-sm text-amber-300 hover:underline">
+            抽卡
+          </Link>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
