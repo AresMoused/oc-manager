@@ -5,6 +5,15 @@ import Link from "next/link";
 import type { AresriaRoster, AresriaRosterRow } from "@/lib/aresriaRoster";
 import AresriaScorePanel from "@/components/AresriaScorePanel";
 import { useAppData } from "@/context/AppDataContext";
+import AresriaFilterBar from "@/components/AresriaFilterBar";
+import {
+  EMPTY_FILTER,
+
+  filterAndSortRows,
+  type RosterFilter,
+  type SortDir,
+  type SortKey,
+} from "@/lib/aresriaView";
 
 function scoreClass(n: number): string {
   if (n < 0) return "text-rose-400";
@@ -18,8 +27,9 @@ export default function AresriaRosterView() {
   const [meId, setMeId] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>("");
-  const [q, setQ] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [filter, setFilter] = useState<RosterFilter>({ ...EMPTY_FILTER });
+  const [sortKey, setSortKey] = useState<SortKey>("id");
+  const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [claimingId, setClaimingId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [adjustId, setAdjustId] = useState<number | null>(null);
@@ -48,14 +58,17 @@ export default function AresriaRosterView() {
 
   const shown = useMemo(() => {
     if (!roster) return [];
-    return roster.rows.filter((r) => {
-      if (statusFilter && r.status !== statusFilter) return false;
-      if (!q.trim()) return true;
-      return [r.id, r.race, r.occupation, r.surname, r.author, r.character]
-        .join(" ")
-        .includes(q.trim());
-    });
-  }, [roster, q, statusFilter]);
+    // Display only: filtering and sorting never change the stored roster.
+    return filterAndSortRows(roster.rows, filter, sortKey, sortDir);
+  }, [roster, filter, sortKey, sortDir]);
+
+  const headerSort = (key: SortKey) => {
+    if (sortKey === key) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setSortKey(key);
+      setSortDir("asc");
+    }
+  };
 
   const claim = async (id: number) => {
     if (!confirm(`确认认领空位 #${id}？会在你的账号下、世界 Aresria 新建一张角色卡（预填种族与职业，名字留给你填）。`)) {
@@ -123,28 +136,18 @@ export default function AresriaRosterView() {
         出身总分 = 种族分 + 职业分 + 姓氏分（名单保留抽到时的原始分数）。
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-3 items-center">
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="搜索编号 / 种族 / 职业 / 姓氏 / 作者"
-          className="bg-[#111] border border-neutral-700 rounded-lg px-3 py-2 text-sm min-w-[240px]"
-        />
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-[#111] border border-neutral-700 rounded-lg px-3 py-2 text-sm"
-        >
-          <option value="">全部状态</option>
-          <option value="未认领">未认领</option>
-          <option value="已认领">已认领</option>
-        </select>
-        <span className="text-neutral-500 text-sm">
-          显示 {shown.length} / {roster?.rows.length || 0}
-        </span>
-      </div>
+      <AresriaFilterBar
+        filter={filter}
+        onFilter={setFilter}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        onSortKey={setSortKey}
+        onSortDir={setSortDir}
+        matched={shown.length}
+        total={roster?.rows.length || 0}
+      />
 
-      {message && (
+{message && (
         <div className="mb-3 text-sm text-amber-200 border border-amber-900/50 bg-amber-950/30 rounded-lg px-3 py-2">
           {message}
         </div>
@@ -161,22 +164,36 @@ export default function AresriaRosterView() {
           <table className="w-full text-sm">
             <thead className="bg-neutral-900/80 text-neutral-400">
               <tr>
-                {[
-                  "编号",
-                  "种族",
-                  "种族分",
-                  "职业",
-                  "职业分",
-                  "姓氏",
-                  "姓氏分",
-                  "出身总分",
-                  "认领状态",
-                  "角色卡",
-                  "作者",
-                  "",
-                ].map((h) => (
+                {(
+                  [
+                    ["编号", "id"],
+                    ["种族", "race"],
+                    ["种族分", "raceScore"],
+                    ["职业", "occupation"],
+                    ["职业分", "occupationScore"],
+                    ["姓氏", "surname"],
+                    ["姓氏分", "surnameScore"],
+                    ["出身总分", "total"],
+                    ["认领状态", "status"],
+                    ["角色卡", null],
+                    ["作者", "author"],
+                    ["", null],
+                  ] as [string, SortKey | null][]
+                ).map(([h, key]) => (
                   <th key={h || "act"} className="text-left font-medium px-2 py-2 whitespace-nowrap">
-                    {h}
+                    {key ? (
+                      <button
+                        type="button"
+                        onClick={() => headerSort(key)}
+                        className={`hover:text-white ${sortKey === key ? "text-violet-300" : ""}`}
+                        title="点击排序"
+                      >
+                        {h}
+                        {sortKey === key ? (sortDir === "asc" ? " ↑" : " ↓") : ""}
+                      </button>
+                    ) : (
+                      h
+                    )}
                   </th>
                 ))}
               </tr>
