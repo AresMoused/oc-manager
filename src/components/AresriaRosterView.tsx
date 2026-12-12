@@ -120,6 +120,12 @@ export default function AresriaRosterView() {
           >
             刷新
           </button>
+          <Link
+            href="/aresria/gacha"
+            className="text-sm px-3 py-1.5 rounded-lg border border-amber-700/60 bg-amber-950/40 text-amber-100 hover:bg-amber-900/40"
+          >
+            抽卡
+          </Link>
           {isAdmin && (
             <Link
               href="/aresria/admin"
