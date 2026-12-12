@@ -24,8 +24,13 @@ export async function GET(req: NextRequest) {
     }
     const q = req.nextUrl.searchParams.get("q") || "";
     const roster = await readAresriaRoster();
-    const matches = findRosterRows(roster, q);
-    return NextResponse.json({ matches, count: matches.length });
+    // Empty query lists every entry so the admin can browse and pick any one.
+    const matches = q.trim() ? findRosterRows(roster, q) : roster.rows;
+    return NextResponse.json({
+      matches,
+      count: matches.length,
+      revision: roster.revision || 0,
+    });
   } catch (e) {
     console.error(e);
     return NextResponse.json(
