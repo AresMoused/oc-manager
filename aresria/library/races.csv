@@ -1,0 +1,79 @@
+﻿id,name,nameEn,score,cityResident,source,note
+goblin,地精,Goblin,-2,True,user-text,
+gruagach,格鲁阿赫,Gruagach,-2,True,user-text,猪首种族，城市底层
+wendigo,温迪戈,Wendigo,-2,False,user-text,默认不抽入城市名单
+kobold,狗头人,Kobold,-2,True,user-text,
+skeleton,骷髅,Skeleton,-2,False,user-text,不是普通市民，默认不抽入城市名单
+undead,亡灵,Undead,-1,False,user-text,不是普通市民，默认不抽入城市名单
+orc,兽人,Orc,-1,True,user-text,
+krampus,坎卜斯,Krampus,-1,False,user-text,默认不抽入城市名单
+hobgoblin,大地精,Hobgoblin,-1,True,user-text,
+imp,小恶魔,Imp,-1,False,user-text,默认不抽入城市名单
+troll,巨魔,Troll,-1,False,user-text,默认不抽入城市名单
+hag,巫婆,hag,-1,False,user-text,默认不抽入城市名单
+bugbear,熊地精,Bugbear,-1,True,user-text,
+harpy,鹰身女妖,Harpie,-1,False,user-text,默认不抽入城市名单
+human,人类,Human,0,True,user-text,
+gnome,侏儒,Gnome,1,True,user-text,
+slime-girl,史莱姆娘,slime_girl,1,False,user-text,默认不抽入城市名单
+werewolf,狼人,Werewolf,1,False,user-text,默认不抽入城市名单
+dwarf,矮人,Dwarf,1,True,user-text,
+kelpie,凯尔派,Kelpie,2,False,user-text,默认不抽入城市名单
+centaur,半人马,Centaur,2,True,user-text,
+nixie,妮克丝,Nixie,2,False,user-text,默认不抽入城市名单
+lamia,拉米亚,Lamia,2,False,user-text,默认不抽入城市名单
+wood-elf,木精灵,Wood Elf,2,True,user-text,
+spriggan,树人,Spriggan,2,False,user-text,默认不抽入城市名单
+selkie,海豹人,Selkie,2,False,user-text,默认不抽入城市名单
+cyclops,独眼巨人,Cyclops,2,False,user-text,默认不抽入城市名单
+tabaxi,猫人,Tabaxi,2,True,user-text,
+grotesque,石像鬼,Grotesque,2,False,user-text,默认不抽入城市名单
+satyr,萨特,Satyr,2,True,user-text,
+basilisk,蛇怪,Basilisk,2,False,user-text,怪物，默认不抽入城市名单
+oni,鬼族,Oni,2,False,user-text,默认不抽入城市名单
+mermaid,人鱼,Mermaid,3,False,user-text,默认不抽入城市名单
+shapeshifter,变形者,Shape-shifter,3,False,user-text,默认不抽入城市名单
+chimera,喀迈拉,Chimera,3,False,user-text,怪物，默认不抽入城市名单
+naga,娜迦,Naga,3,False,user-text,默认不抽入城市名单
+banshee,报丧女妖,Banshee,3,False,user-text,默认不抽入城市名单
+tiefling,提夫林,Tiefling,3,True,user-text,
+moon-elf,月精灵,Moon Elf,3,True,user-text,
+dryad,树精,Dryad,3,False,user-text,默认不抽入城市名单
+siren,海妖,Siren,3,False,user-text,默认不抽入城市名单
+minotaur,牛头人,Minotaur,3,True,user-text,
+triton,特里同,Triton,3,False,user-text,默认不抽入城市名单
+yuan-ti,蛇人,Yuan-ti,3,False,user-text,默认不抽入城市名单
+golem,魔像,Golem,3,False,user-text,默认不抽入城市名单
+dragonborn,龙裔,Dragonborn,3,True,user-text,
+tengu,天狗,Tengu,4,True,user-text,
+fae,妖精,Fae,4,False,user-text,默认不抽入城市名单
+dullahan,无头骑士,Dullahan,4,False,user-text,默认不抽入城市名单
+sun-elf,日精灵,Sun Elf,4,True,user-text,
+aquatic-elf,水精灵,Aquatic Elf,4,True,user-text,
+undine,温蒂妮,Undine,4,False,user-text,默认不抽入城市名单
+kitsune,狐妖,Kitsune,4,True,user-text,
+gorgon,蛇发女妖,Gorgon,4,False,user-text,默认不抽入城市名单
+succubus,魅魔,Succubus,4,False,user-text,默认不抽入城市名单
+drow,卓尔,Drow,5,True,user-text,
+earth-genasi,土元素裔,Earth Genasi,5,True,user-text,
+giant,巨人,Giant,5,False,user-text,默认不抽入城市名单
+shadar-kai,影精灵,Shadar-kai,5,True,user-text,
+demon,恶魔,Demon,5,False,user-text,默认不抽入城市名单
+wood-genasi,木元素裔,Wood Genasi,5,True,user-text,
+water-genasi,水元素裔,Water Genasi,5,True,user-text,
+fire-genasi,火元素裔,Fire Genasi,5,True,user-text,
+air-genasi,风元素裔,Air Genasi,5,True,user-text,
+aasimar,天界裔,Aasimar,6,True,user-text,
+protector-aasimar,守护天界裔,Protector Aasimar,6,True,user-text,
+djinn,灯神,Djinn,6,False,user-text,默认不抽入城市名单
+jinn,神怪,Jinn,6,False,user-text,默认不抽入城市名单
+avariel,翼精灵,Avariel,6,True,user-text,
+scourge-aasimar,天罚天界裔,Scourge Aasimar,7,True,user-text,
+warforged,战俑,Warforged,7,True,user-text,
+aarakocra,鸟人,Aarakocra,7,True,user-text,
+kraken,克拉肯,Kraken,8,False,user-text,怪物，默认不抽入城市名单
+vampire,吸血鬼,Vampire,8,True,user-text,稀有，可少量住在城里
+fallen-aasimar,堕天界裔,Fallen Aasimar,9,True,user-text,
+angel,天使,Angel,9,True,user-text,稀有居民
+phoenix,凤凰,Phoenix,10,True,user-text,最稀有居民
+dragon,龙,Dragon,10,False,user-text,传说或强者，默认不作为普通市民抽取

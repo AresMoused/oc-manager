@@ -1,0 +1,1668 @@
+{
+  "world": "Aresria",
+  "purpose": "网页名单和 Discord 随机职业、姓氏、种族共用的资料库。不含已经生成的 100 人名单。",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围按 -2 到 10。原文也写过「-3 和 3 一样少见」，若下限是 -3，再补 -3 这一档。",
+  "scoreWeights": {
+    "-2": 4,
+    "-1": 12,
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "weightNote": "权重属于分数，不属于单条资料。起草比例，0 最高，离 0 越远越低，10 最低。",
+  "drawRule": [
+    "只从 cityResident 为 true 的条目里抽。",
+    "先按 scoreWeights 抽出一个分数。",
+    "再从该分数的条目里均匀抽出一条。",
+    "种族、职业、姓氏分开抽，互不影响。",
+    "同一条资料可以在 100 人名单里重复出现。",
+    "出身总分 = 种族分 + 职业分 + 姓氏分。"
+  ],
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "goblin",
+      "name": "地精",
+      "nameEn": "Goblin",
+      "score": -2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "kobold",
+      "name": "狗头人",
+      "nameEn": "Kobold",
+      "score": -2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "gruagach",
+      "name": "格鲁阿赫",
+      "nameEn": "Gruagach",
+      "score": -2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": "猪首种族，城市底层"
+    },
+    {
+      "id": "orc",
+      "name": "兽人",
+      "nameEn": "Orc",
+      "score": -1,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "hobgoblin",
+      "name": "大地精",
+      "nameEn": "Hobgoblin",
+      "score": -1,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "bugbear",
+      "name": "熊地精",
+      "nameEn": "Bugbear",
+      "score": -1,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "undead",
+      "name": "亡灵",
+      "nameEn": "Undead",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "不是普通市民，默认不抽入城市名单"
+    },
+    {
+      "id": "skeleton",
+      "name": "骷髅",
+      "nameEn": "Skeleton",
+      "score": -2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "不是普通市民，默认不抽入城市名单"
+    },
+    {
+      "id": "human",
+      "name": "人类",
+      "nameEn": "Human",
+      "score": 0,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "dwarf",
+      "name": "矮人",
+      "nameEn": "Dwarf",
+      "score": 1,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "gnome",
+      "name": "侏儒",
+      "nameEn": "Gnome",
+      "score": 1,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "wood-elf",
+      "name": "木精灵",
+      "nameEn": "Wood Elf",
+      "score": 2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "tabaxi",
+      "name": "猫人",
+      "nameEn": "Tabaxi",
+      "score": 2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "centaur",
+      "name": "半人马",
+      "nameEn": "Centaur",
+      "score": 2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "satyr",
+      "name": "萨特",
+      "nameEn": "Satyr",
+      "score": 2,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "moon-elf",
+      "name": "月精灵",
+      "nameEn": "Moon Elf",
+      "score": 3,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "minotaur",
+      "name": "牛头人",
+      "nameEn": "Minotaur",
+      "score": 3,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "tiefling",
+      "name": "提夫林",
+      "nameEn": "Tiefling",
+      "score": 3,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "dragonborn",
+      "name": "龙裔",
+      "nameEn": "Dragonborn",
+      "score": 3,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "sun-elf",
+      "name": "日精灵",
+      "nameEn": "Sun Elf",
+      "score": 4,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "aquatic-elf",
+      "name": "水精灵",
+      "nameEn": "Aquatic Elf",
+      "score": 4,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "kitsune",
+      "name": "狐妖",
+      "nameEn": "Kitsune",
+      "score": 4,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "tengu",
+      "name": "天狗",
+      "nameEn": "Tengu",
+      "score": 4,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "drow",
+      "name": "卓尔",
+      "nameEn": "Drow",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "shadar-kai",
+      "name": "影精灵",
+      "nameEn": "Shadar-kai",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "earth-genasi",
+      "name": "土元素裔",
+      "nameEn": "Earth Genasi",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "air-genasi",
+      "name": "风元素裔",
+      "nameEn": "Air Genasi",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "water-genasi",
+      "name": "水元素裔",
+      "nameEn": "Water Genasi",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "fire-genasi",
+      "name": "火元素裔",
+      "nameEn": "Fire Genasi",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "wood-genasi",
+      "name": "木元素裔",
+      "nameEn": "Wood Genasi",
+      "score": 5,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "aasimar",
+      "name": "天界裔",
+      "nameEn": "Aasimar",
+      "score": 6,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "protector-aasimar",
+      "name": "守护天界裔",
+      "nameEn": "Protector Aasimar",
+      "score": 6,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "avariel",
+      "name": "翼精灵",
+      "nameEn": "Avariel",
+      "score": 6,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "aarakocra",
+      "name": "鸟人",
+      "nameEn": "Aarakocra",
+      "score": 7,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "warforged",
+      "name": "战俑",
+      "nameEn": "Warforged",
+      "score": 7,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "scourge-aasimar",
+      "name": "天罚天界裔",
+      "nameEn": "Scourge Aasimar",
+      "score": 7,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "vampire",
+      "name": "吸血鬼",
+      "nameEn": "Vampire",
+      "score": 8,
+      "cityResident": true,
+      "source": "user-text",
+      "note": "稀有，可少量住在城里"
+    },
+    {
+      "id": "fallen-aasimar",
+      "name": "堕天界裔",
+      "nameEn": "Fallen Aasimar",
+      "score": 9,
+      "cityResident": true,
+      "source": "user-text",
+      "note": ""
+    },
+    {
+      "id": "angel",
+      "name": "天使",
+      "nameEn": "Angel",
+      "score": 9,
+      "cityResident": true,
+      "source": "user-text",
+      "note": "稀有居民"
+    },
+    {
+      "id": "phoenix",
+      "name": "凤凰",
+      "nameEn": "Phoenix",
+      "score": 10,
+      "cityResident": true,
+      "source": "user-text",
+      "note": "最稀有居民"
+    },
+    {
+      "id": "dragon",
+      "name": "龙",
+      "nameEn": "Dragon",
+      "score": 10,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "传说或强者，默认不作为普通市民抽取"
+    },
+    {
+      "id": "lamia",
+      "name": "拉米亚",
+      "nameEn": "Lamia",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "naga",
+      "name": "娜迦",
+      "nameEn": "Naga",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "harpy",
+      "name": "鹰身女妖",
+      "nameEn": "Harpie",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "dullahan",
+      "name": "无头骑士",
+      "nameEn": "Dullahan",
+      "score": 4,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "siren",
+      "name": "海妖",
+      "nameEn": "Siren",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "fae",
+      "name": "妖精",
+      "nameEn": "Fae",
+      "score": 4,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "selkie",
+      "name": "海豹人",
+      "nameEn": "Selkie",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "spriggan",
+      "name": "树人",
+      "nameEn": "Spriggan",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "mermaid",
+      "name": "人鱼",
+      "nameEn": "Mermaid",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "undine",
+      "name": "温蒂妮",
+      "nameEn": "Undine",
+      "score": 4,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "troll",
+      "name": "巨魔",
+      "nameEn": "Troll",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "nixie",
+      "name": "妮克丝",
+      "nameEn": "Nixie",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "dryad",
+      "name": "树精",
+      "nameEn": "Dryad",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "demon",
+      "name": "恶魔",
+      "nameEn": "Demon",
+      "score": 5,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "banshee",
+      "name": "报丧女妖",
+      "nameEn": "Banshee",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "shapeshifter",
+      "name": "变形者",
+      "nameEn": "Shape-shifter",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "imp",
+      "name": "小恶魔",
+      "nameEn": "Imp",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "werewolf",
+      "name": "狼人",
+      "nameEn": "Werewolf",
+      "score": 1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "succubus",
+      "name": "魅魔",
+      "nameEn": "Succubus",
+      "score": 4,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "triton",
+      "name": "特里同",
+      "nameEn": "Triton",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "yuan-ti",
+      "name": "蛇人",
+      "nameEn": "Yuan-ti",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "slime-girl",
+      "name": "史莱姆娘",
+      "nameEn": "slime_girl",
+      "score": 1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "wendigo",
+      "name": "温迪戈",
+      "nameEn": "Wendigo",
+      "score": -2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "jinn",
+      "name": "神怪",
+      "nameEn": "Jinn",
+      "score": 6,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "djinn",
+      "name": "灯神",
+      "nameEn": "Djinn",
+      "score": 6,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "grotesque",
+      "name": "石像鬼",
+      "nameEn": "Grotesque",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "giant",
+      "name": "巨人",
+      "nameEn": "Giant",
+      "score": 5,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "golem",
+      "name": "魔像",
+      "nameEn": "Golem",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "basilisk",
+      "name": "蛇怪",
+      "nameEn": "Basilisk",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "怪物，默认不抽入城市名单"
+    },
+    {
+      "id": "hag",
+      "name": "巫婆",
+      "nameEn": "hag",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "gorgon",
+      "name": "蛇发女妖",
+      "nameEn": "Gorgon",
+      "score": 4,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "oni",
+      "name": "鬼族",
+      "nameEn": "Oni",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "kelpie",
+      "name": "凯尔派",
+      "nameEn": "Kelpie",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "chimera",
+      "name": "喀迈拉",
+      "nameEn": "Chimera",
+      "score": 3,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "怪物，默认不抽入城市名单"
+    },
+    {
+      "id": "cyclops",
+      "name": "独眼巨人",
+      "nameEn": "Cyclops",
+      "score": 2,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "krampus",
+      "name": "坎卜斯",
+      "nameEn": "Krampus",
+      "score": -1,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "默认不抽入城市名单"
+    },
+    {
+      "id": "kraken",
+      "name": "克拉肯",
+      "nameEn": "Kraken",
+      "score": 8,
+      "cityResident": false,
+      "source": "user-text",
+      "note": "怪物，默认不抽入城市名单"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "beggar",
+      "name": "乞丐",
+      "nameEn": "Beggar",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "scavenger",
+      "name": "拾荒人",
+      "nameEn": "Scavenger",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "sewer-cleaner",
+      "name": "阴沟清理工",
+      "nameEn": "Sewer cleaner",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "ratcatcher",
+      "name": "捕鼠人",
+      "nameEn": "Ratcatcher",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "laborer",
+      "name": "苦力",
+      "nameEn": "Laborer",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "dock-porter",
+      "name": "码头搬运工",
+      "nameEn": "Dock porter",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "washer",
+      "name": "洗衣妇",
+      "nameEn": "Washer",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "street-sweeper",
+      "name": "清道夫",
+      "nameEn": "Street sweeper",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "night-soil",
+      "name": "掏粪工",
+      "nameEn": "Night-soil collector",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "shop-clerk",
+      "name": "店员",
+      "nameEn": "Shop clerk",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "carter",
+      "name": "车夫",
+      "nameEn": "Carter",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "farmer",
+      "name": "农夫",
+      "nameEn": "Farmer",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "fisher",
+      "name": "渔夫",
+      "nameEn": "Fisher",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "kitchen-hand",
+      "name": "帮厨",
+      "nameEn": "Kitchen hand",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "servant",
+      "name": "杂役",
+      "nameEn": "Servant",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "stablehand",
+      "name": "马夫",
+      "nameEn": "Stablehand",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "messenger",
+      "name": "信使",
+      "nameEn": "Messenger",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "gardener",
+      "name": "园丁",
+      "nameEn": "Gardener",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "maid",
+      "name": "女佣",
+      "nameEn": "Maid",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "baker",
+      "name": "面包师",
+      "nameEn": "Baker",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "carpenter",
+      "name": "木匠",
+      "nameEn": "Carpenter",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "tailor",
+      "name": "裁缝",
+      "nameEn": "Tailor",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "cobbler",
+      "name": "鞋匠",
+      "nameEn": "Cobbler",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "tavern-server",
+      "name": "酒馆侍者",
+      "nameEn": "Tavern server",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "butcher",
+      "name": "屠夫",
+      "nameEn": "Butcher",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "potter",
+      "name": "陶匠",
+      "nameEn": "Potter",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "tanner",
+      "name": "皮匠",
+      "nameEn": "Tanner",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "blacksmith",
+      "name": "铁匠",
+      "nameEn": "Blacksmith",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "cook",
+      "name": "厨师",
+      "nameEn": "Cook",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "hunter",
+      "name": "猎人",
+      "nameEn": "Hunter",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "guard",
+      "name": "卫兵",
+      "nameEn": "Guard",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "innkeeper",
+      "name": "旅店老板",
+      "nameEn": "Innkeeper",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "brewer",
+      "name": "酿酒师",
+      "nameEn": "Brewer",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "stonemason",
+      "name": "石匠",
+      "nameEn": "Stonemason",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "boatman",
+      "name": "船夫",
+      "nameEn": "Boatman",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "merchant",
+      "name": "商人",
+      "nameEn": "Merchant",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "physician",
+      "name": "医师",
+      "nameEn": "Physician",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "ship-owner",
+      "name": "船主",
+      "nameEn": "Ship owner",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "scribe",
+      "name": "抄写员",
+      "nameEn": "Scribe",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "jeweler",
+      "name": "珠宝匠",
+      "nameEn": "Jeweler",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "weaponsmith",
+      "name": "武器匠",
+      "nameEn": "Weaponsmith",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "guild-master-craft",
+      "name": "行会师傅",
+      "nameEn": "Guild master craftsman",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "priest",
+      "name": "祭司",
+      "nameEn": "Priest",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "apothecary",
+      "name": "药剂师",
+      "nameEn": "Apothecary",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "accountant",
+      "name": "账房",
+      "nameEn": "Accountant",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "librarian",
+      "name": "图书管理员",
+      "nameEn": "Librarian",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "enchanter-apprentice",
+      "name": "附魔师",
+      "nameEn": "Enchanter",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "wealthy-merchant",
+      "name": "富商",
+      "nameEn": "Wealthy merchant",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "judge",
+      "name": "法官",
+      "nameEn": "Judge",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "knight",
+      "name": "骑士",
+      "nameEn": "Knight",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "mage",
+      "name": "法师",
+      "nameEn": "Mage",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "banker",
+      "name": "钱庄掌柜",
+      "nameEn": "Banker",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "guild-head",
+      "name": "行会会长",
+      "nameEn": "Guild head",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "high-priest",
+      "name": "高阶祭司",
+      "nameEn": "High priest",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "city-guard-captain",
+      "name": "城防官",
+      "nameEn": "City guard captain",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "alchemist",
+      "name": "炼金术士",
+      "nameEn": "Alchemist",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "great-merchant",
+      "name": "大商人",
+      "nameEn": "Great merchant",
+      "score": 7,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "court-physician",
+      "name": "宫廷医师",
+      "nameEn": "Court physician",
+      "score": 7,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "archmage",
+      "name": "大法师",
+      "nameEn": "Archmage",
+      "score": 7,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "noble",
+      "name": "贵族",
+      "nameEn": "Noble",
+      "score": 8,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "magistrate",
+      "name": "市政官",
+      "nameEn": "Magistrate",
+      "score": 8,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "high-noble",
+      "name": "大贵族",
+      "nameEn": "High noble",
+      "score": 9,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "city-lord",
+      "name": "城主",
+      "nameEn": "City lord",
+      "score": 9,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    },
+    {
+      "id": "royalty",
+      "name": "王室成员",
+      "nameEn": "Royalty",
+      "score": 10,
+      "cityResident": true,
+      "source": "draft",
+      "note": ""
+    }
+  ],
+  "surnames": [
+    {
+      "id": "no-surname",
+      "name": "无姓",
+      "nameEn": "No surname",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "没有家族姓"
+    },
+    {
+      "id": "ashpit",
+      "name": "灰坑",
+      "nameEn": "Ashpit",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "mudlane",
+      "name": "泥巷",
+      "nameEn": "Mudlane",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "nameless",
+      "name": "弃名",
+      "nameEn": "Nameless",
+      "score": -2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "ditch",
+      "name": "沟渠",
+      "nameEn": "Ditch",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "brokenboot",
+      "name": "破靴",
+      "nameEn": "Brokenboot",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "coaldust",
+      "name": "煤灰",
+      "nameEn": "Coaldust",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "wetgrass",
+      "name": "湿草",
+      "nameEn": "Wetgrass",
+      "score": -1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "占位卑姓"
+    },
+    {
+      "id": "smith",
+      "name": "史密斯",
+      "nameEn": "Smith",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "miller",
+      "name": "米勒",
+      "nameEn": "Miller",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "baker",
+      "name": "贝克",
+      "nameEn": "Baker",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "cooper",
+      "name": "库珀",
+      "nameEn": "Cooper",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "tanner",
+      "name": "坦纳",
+      "nameEn": "Tanner",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "carter",
+      "name": "卡特",
+      "nameEn": "Carter",
+      "score": 0,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "wright",
+      "name": "莱特",
+      "nameEn": "Wright",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "fletcher",
+      "name": "弗莱彻",
+      "nameEn": "Fletcher",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "fisher",
+      "name": "费舍尔",
+      "nameEn": "Fisher",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "mason",
+      "name": "梅森",
+      "nameEn": "Mason",
+      "score": 1,
+      "cityResident": true,
+      "source": "draft",
+      "note": "职业姓"
+    },
+    {
+      "id": "brook",
+      "name": "布鲁克",
+      "nameEn": "Brook",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "hill",
+      "name": "希尔",
+      "nameEn": "Hill",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "wood",
+      "name": "伍德",
+      "nameEn": "Wood",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "ford",
+      "name": "福特",
+      "nameEn": "Ford",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "reed",
+      "name": "里德",
+      "nameEn": "Reed",
+      "score": 2,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "stone",
+      "name": "斯通",
+      "nameEn": "Stone",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "marsh",
+      "name": "马什",
+      "nameEn": "Marsh",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": "地名姓"
+    },
+    {
+      "id": "goldscale",
+      "name": "金秤",
+      "nameEn": "Goldscale",
+      "score": 3,
+      "cityResident": true,
+      "source": "draft",
+      "note": "商号占位"
+    },
+    {
+      "id": "silversail",
+      "name": "银帆",
+      "nameEn": "Silversail",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": "商号占位"
+    },
+    {
+      "id": "redforge",
+      "name": "赤炉",
+      "nameEn": "Redforge",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": "商号占位"
+    },
+    {
+      "id": "whitesail",
+      "name": "白帆",
+      "nameEn": "Whitesail",
+      "score": 4,
+      "cityResident": true,
+      "source": "draft",
+      "note": "商号占位"
+    },
+    {
+      "id": "whitetower",
+      "name": "白塔",
+      "nameEn": "Whitetower",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": "名门占位"
+    },
+    {
+      "id": "greenbranch",
+      "name": "青枝",
+      "nameEn": "Greenbranch",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": "名门占位"
+    },
+    {
+      "id": "northgate",
+      "name": "北门",
+      "nameEn": "Northgate",
+      "score": 5,
+      "cityResident": true,
+      "source": "draft",
+      "note": "名门占位"
+    },
+    {
+      "id": "longbridge",
+      "name": "长桥",
+      "nameEn": "Longbridge",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": "名门占位"
+    },
+    {
+      "id": "highwall",
+      "name": "高墙",
+      "nameEn": "Highwall",
+      "score": 6,
+      "cityResident": true,
+      "source": "draft",
+      "note": "名门占位"
+    },
+    {
+      "id": "duskbell",
+      "name": "暮钟",
+      "nameEn": "Duskbell",
+      "score": 7,
+      "cityResident": true,
+      "source": "draft",
+      "note": "勋爵占位"
+    },
+    {
+      "id": "ironcrown",
+      "name": "铁冠",
+      "nameEn": "Ironcrown",
+      "score": 7,
+      "cityResident": true,
+      "source": "draft",
+      "note": "勋爵占位"
+    },
+    {
+      "id": "silvermoon",
+      "name": "银月",
+      "nameEn": "Silvermoon",
+      "score": 8,
+      "cityResident": true,
+      "source": "draft",
+      "note": "贵族占位"
+    },
+    {
+      "id": "goldencrown",
+      "name": "金冠",
+      "nameEn": "Goldencrown",
+      "score": 9,
+      "cityResident": true,
+      "source": "draft",
+      "note": "贵族占位"
+    },
+    {
+      "id": "royal-aresria",
+      "name": "王室",
+      "nameEn": "Royal",
+      "score": 10,
+      "cityResident": true,
+      "source": "draft",
+      "note": "王室占位，待换成 Aresria 王室名"
+    }
+  ]
+}
