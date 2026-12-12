@@ -46,6 +46,7 @@ interface AppDataState {
     catalog?: WorldCatalog;
     lore?: LoreMap;
     storyboards?: Storyboard[];
+    deletedCharacterIds?: string[];
   }) => Promise<void>;
   reload: () => Promise<void>;
 }
@@ -124,6 +125,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       catalog?: WorldCatalog;
       lore?: LoreMap;
       storyboards?: Storyboard[];
+      deletedCharacterIds?: string[];
     }) => {
       const run = async () => {
         // Always read latest refs at the moment this slot in the chain runs
@@ -144,6 +146,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
             patch && "storyboards" in patch
               ? patch.storyboards ?? []
               : storyboardsRef.current,
+          deletedCharacterIds: patch?.deletedCharacterIds,
         };
 
         try {
@@ -255,6 +258,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       catalog?: WorldCatalog;
       lore?: LoreMap;
       storyboards?: Storyboard[];
+      deletedCharacterIds?: string[];
     }) => {
       if (saveTimer.current) {
         clearTimeout(saveTimer.current);

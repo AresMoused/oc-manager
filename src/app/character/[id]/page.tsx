@@ -15,6 +15,8 @@ import Footer from "@/components/Footer";
 import { CheckHost } from "@/systems/check/CheckHost";
 import CharacterChatDock from "@/components/CharacterChatDock";
 import DndRuleSheet from "@/systems/dnd5e/DndRuleSheet";
+import AresriaScorePanel from "@/components/AresriaScorePanel";
+import { slotIdFromStory } from "@/lib/aresriaScore";
 import { defaultDndPlay, wrapPlay } from "@/systems/dnd5e/schema";
 import {
   exportSingleCharacter,
@@ -280,6 +282,14 @@ export default function CharacterPage({
             editable={editable}
           />
         )}
+          {(() => {
+            const slotId = character.aresriaScore?.slotId || slotIdFromStory(character.story);
+            return slotId ? (
+              <div className="mt-6 max-w-xl">
+                <AresriaScorePanel slotId={slotId} />
+              </div>
+            ) : null;
+          })()}
       </main>
       <Footer />
       <CharacterChatDock

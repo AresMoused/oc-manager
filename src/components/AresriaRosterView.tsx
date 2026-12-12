@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { AresriaRoster, AresriaRosterRow } from "@/lib/aresriaRoster";
+import AresriaScorePanel from "@/components/AresriaScorePanel";
+import { useAppData } from "@/context/AppDataContext";
 
 function scoreClass(n: number): string {
   if (n < 0) return "text-rose-400";
@@ -20,6 +22,8 @@ export default function AresriaRosterView() {
   const [statusFilter, setStatusFilter] = useState("");
   const [claimingId, setClaimingId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+  const [adjustId, setAdjustId] = useState<number | null>(null);
+  const { reload: reloadAppData } = useAppData();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -73,6 +77,10 @@ export default function AresriaRosterView() {
       }
       if (!res.ok) throw new Error(j.error || "认领失败");
       setRoster(j.roster);
+      // The card was created on the server; refresh local app data so a later
+      // save from this browser does not drop it.
+      await reloadAppData().catch(() => {});
+      setAdjustId(id);
       setMessage(`已认领 #${id}。角色卡「${j.characterName}」已创建，可在 Worlds → Aresria 里编辑名字。`);
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "认领失败");
@@ -223,6 +231,14 @@ export default function AresriaRosterView() {
                         >
                           {claimingId === r.id ? "认领中…" : "认领"}
                         </button>
+                      ) : mine ? (
+                        <button
+                          type="button"
+                          onClick={() => setAdjustId(adjustId === r.id ? null : r.id)}
+                          className="text-xs px-2.5 py-1 rounded-md border border-violet-700 text-violet-200 hover:bg-violet-950/40"
+                        >
+                          {adjustId === r.id ? "收起" : "调整分数"}
+                        </button>
                       ) : (
                         <span className="text-neutral-600 text-xs">—</span>
                       )}
@@ -234,6 +250,13 @@ export default function AresriaRosterView() {
           </table>
         </div>
       )}
+
+      {adjustId !== null &&
+        roster?.rows.some((r) => r.id === adjustId && r.authorId && r.authorId === meId) && (
+          <div className="mt-4 max-w-xl">
+            <AresriaScorePanel slotId={adjustId} />
+          </div>
+        )}
 
       <p className="mt-4 text-xs text-neutral-600">
         资料库与生成脚本在仓库 <code className="text-neutral-500">aresria/</code>；
