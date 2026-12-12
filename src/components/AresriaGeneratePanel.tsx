@@ -93,7 +93,14 @@ function RangePick({
   );
 }
 
-export default function AresriaGeneratePanel({ onAppended }: { onAppended?: () => void }) {
+export default function AresriaGeneratePanel({
+  onAppended,
+  libraryVersion = 0,
+}: {
+  onAppended?: () => void;
+  /** Bumped after the library is saved so the choices reload. */
+  libraryVersion?: number;
+}) {
   const [lib, setLib] = useState<{ races: LibChoice[]; occupations: LibChoice[]; surnames: LibChoice[]; nextId: number } | null>(null);
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<Mode>("free");
@@ -118,7 +125,9 @@ export default function AresriaGeneratePanel({ onAppended }: { onAppended?: () =
 
   useEffect(() => {
     void loadLib();
-  }, [loadLib]);
+    setPreview(null);
+    setPreviewMeta(null);
+  }, [loadLib, libraryVersion]);
 
   const options = useMemo(() => {
     const o: Record<string, unknown> = { count };
@@ -217,7 +226,7 @@ export default function AresriaGeneratePanel({ onAppended }: { onAppended?: () =
       <div>
         <h2 className="text-lg font-semibold text-white">生成更多空位</h2>
         <p className="text-neutral-400 text-xs mt-1">
-          使用资料库 aresria/library 和与 generate_roster.py 相同的抽取规则（只抽城市居民、按分数权重、三项分开抽）。
+          使用当前保存的抽卡资料库（可在上方「抽卡资料库」中修改）和与 generate_roster.py 相同的抽取规则（只抽城市居民、按分数权重、三项分开抽）。
           新空位追加在当前最大编号之后{lib ? `（下一个编号 #${lib.nextId}）` : ""}，不影响已有条目。
         </p>
       </div>
