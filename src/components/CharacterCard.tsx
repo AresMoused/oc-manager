@@ -9,6 +9,8 @@ interface Props {
   accentColor?: string;
   /** Override default /character/:id link (e.g. shared world paths) */
   href?: string;
+  /** Optional author line under the card footer (shared Aresria). */
+  authorLabel?: string;
 }
 
 export default function CharacterCard({
@@ -16,6 +18,7 @@ export default function CharacterCard({
   onDelete,
   accentColor,
   href,
+  authorLabel,
 }: Props) {
   return (
     <Link
@@ -73,6 +76,11 @@ export default function CharacterCard({
           </button>
         )}
       </div>
+      {authorLabel ? (
+        <div className="px-3 pb-2 -mt-1 text-[10px] text-violet-300/90 truncate">
+          {authorLabel}
+        </div>
+      ) : null}
     </Link>
   );
 }
