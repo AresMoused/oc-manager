@@ -9,6 +9,7 @@ import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
 import AresriaLibraryPanel from "@/components/AresriaLibraryPanel";
 import AresriaEventPoolPanel from "@/components/AresriaEventPoolPanel";
 import AresriaEconomyPanel from "@/components/AresriaEconomyPanel";
+import AresriaAdminUnlimitedPanel from "@/components/AresriaAdminUnlimitedPanel";
 
 function describe(r: AresriaRosterRow): string {
   return `#${r.id} ${r.race}(${r.raceScore}) / ${r.occupation}(${r.occupationScore}) / ${r.surname}(${r.surnameScore}) 总分 ${r.total} · ${r.status} · 作者 ${r.author || "—"} · 角色卡 ${r.character || "—"} (${r.characterId || "—"})`;
@@ -311,6 +312,10 @@ export default function AresriaAdminView({ worldId }: { worldId: string }) {
 
       <div className="mb-6">
         <AresriaEconomyPanel worldId={worldId} />
+      </div>
+
+      <div className="mb-6">
+        <AresriaAdminUnlimitedPanel worldId={worldId} />
       </div>
 
       <AresriaLibraryPanel worldId={worldId} onSaved={() => setLibraryVersion((v) => v + 1)} />

@@ -372,6 +372,8 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
   const [worldlineName, setWorldlineName] = useState("");
   const [worldNumberLabel, setWorldNumberLabel] = useState("");
   const [wallet, setWallet] = useState<WalletInfo | null>(null);
+  /** Server says: viewer is an admin and this worldline's admin unlimited switch is ON. */
+  const [adminUnlimited, setAdminUnlimited] = useState(false);
   const skipRef = useRef(false);
   const timers = useRef<number[]>([]);
 
@@ -412,6 +414,7 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
       if (Array.isArray(j.pools)) setPools(j.pools);
       setPreview(j.preview || null);
       if (j.wallet) setWallet(j.wallet as WalletInfo);
+      setAdminUnlimited(j.adminUnlimited === true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "加载几率预览失败");
     } finally {
@@ -484,6 +487,7 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
       if (!res.ok) throw new Error(j.error || "抽取失败");
       const nextCards = j.cards as GachaCard[];
       if (j.wallet) setWallet(j.wallet as WalletInfo);
+      if (typeof j.adminUnlimited === "boolean") setAdminUnlimited(j.adminUnlimited);
       setHistory((h) =>
         [
           {
@@ -628,6 +632,15 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
         </div>
       )}
 
+      {adminUnlimited && (
+        <div className="mb-4 rounded-xl border border-violet-600/60 bg-violet-950/30 px-4 py-2 text-sm text-violet-100">
+          <span className="font-semibold">管理员无限抽卡已开启</span>
+          <span className="ml-2 text-xs text-violet-200/80">
+            本世界线管理员抽卡不消耗每日免费十连、不扣凑币、不限次数；普通用户不受影响。
+          </span>
+        </div>
+      )}
+
       {showHistory && (
         <div className="mb-4 max-h-56 overflow-auto rounded-xl border border-neutral-700 bg-[#121018] p-3 text-sm">
           <div className="mb-2 flex items-center justify-between">
@@ -756,13 +769,17 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={pulling || !poolOpen || (wallet != null && wallet.coins < (wallet.coinsPerPull || 1))}
+                    disabled={
+                      pulling ||
+                      !poolOpen ||
+                      (!adminUnlimited && wallet != null && wallet.coins < (wallet.coinsPerPull || 1))
+                    }
                     onClick={() => void pull(1)}
                     className="rounded-full bg-gradient-to-b from-white to-amber-100 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg ring-2 ring-amber-700/40 disabled:opacity-50"
                   >
                     抽取 1 次
                     <span className="ml-1 text-[11px] font-medium opacity-70">
-                      ({wallet?.coinsPerPull ?? 1}币)
+                      {adminUnlimited ? "(免费·管理员)" : "(" + String(wallet?.coinsPerPull ?? 1) + "币)"}
                     </span>
                   </button>
                   <button
@@ -770,7 +787,8 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
                     disabled={
                       pulling ||
                       !poolOpen ||
-                      (wallet != null &&
+                      (!adminUnlimited &&
+                        wallet != null &&
                         wallet.freeTenPullsRemaining <= 0 &&
                         wallet.coins < (wallet.coinsPerTenPull || 10))
                     }
@@ -779,7 +797,9 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
                   >
                     抽取 10 次
                     <span className="ml-1 text-[11px] font-medium opacity-70">
-                      {wallet && wallet.freeTenPullsRemaining > 0
+                      {adminUnlimited
+                        ? "(免费·管理员)"
+                        : wallet && wallet.freeTenPullsRemaining > 0
                         ? "(免费)"
                         : "(" + String(wallet?.coinsPerTenPull ?? 10) + "币)"}
                     </span>
