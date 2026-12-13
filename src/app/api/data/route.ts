@@ -16,6 +16,10 @@ import {
   writeUserGachaStateIfRevision,
 } from "@/lib/aresriaGachaEconomyServer";
 import { readWorldlineCatalog } from "@/lib/aresriaWorldlinesServer";
+import {
+  isekaiExemptIds,
+  preserveServerIsekaiCopies,
+} from "@/lib/characterIsekai";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,7 +39,14 @@ async function syncWorldlinePublishRewards(
   const config = await readGachaEconomyConfig(worldId);
   for (let attempt = 0; attempt < 8; attempt++) {
     const state = await readUserGachaState(userId, worldId);
-    const result = applyPublishRewards(state, config, characters, new Date(), characterWorld);
+    const result = applyPublishRewards(
+      state,
+      config,
+      characters,
+      new Date(),
+      characterWorld,
+      isekaiExemptIds(characters)
+    );
     const unchanged =
       result.granted === 0 &&
       result.newlyRewardedIds.length === 0 &&
@@ -96,7 +107,11 @@ export async function PUT(req: NextRequest) {
     const mergeChars = async (list: unknown): Promise<Character[]> => {
       const incoming = (Array.isArray(list) ? list : []) as Character[];
       const current = await readUserAppData(userId);
-      return mergeAresriaServerState(incoming, current.characters || [], deletedIds);
+      return preserveServerIsekaiCopies(
+        mergeAresriaServerState(incoming, current.characters || [], deletedIds),
+        current.characters || [],
+        deletedIds
+      );
     };
     if (body.replace === true) {
       const characters = await mergeChars(body.characters);

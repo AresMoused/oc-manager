@@ -329,6 +329,7 @@ export function useCharacters() {
     loaded,
     syncError,
     reload,
+    flush,
     addCharacter,
     updateCharacter,
     deleteCharacter,

@@ -16,6 +16,7 @@ import { CheckHost } from "@/systems/check/CheckHost";
 import CharacterChatDock from "@/components/CharacterChatDock";
 import DndRuleSheet from "@/systems/dnd5e/DndRuleSheet";
 import AresriaScorePanelForCharacter from "@/components/AresriaScorePanelForCharacter";
+import IsekaiButton from "@/components/IsekaiButton";
 import { slotIdFromStory } from "@/lib/aresriaScore";
 import { defaultDndPlay, wrapPlay } from "@/systems/dnd5e/schema";
 import {
@@ -44,6 +45,7 @@ export default function CharacterPage({
     addRelationship,
     updateRelationship,
     deleteRelationship,
+    flush,
   } = useCharacters();
 
   const [retryCount, setRetryCount] = useState(0);
@@ -122,6 +124,12 @@ export default function CharacterPage({
             >
               {editMode ? "完成" : "编辑卡面"}
             </button>
+            <IsekaiButton
+              characterId={character.id}
+              characterWorld={character.world || ""}
+              characterName={character.name || ""}
+              beforeCopy={() => flush()}
+            />
             <button
               type="button"
               onClick={() => {

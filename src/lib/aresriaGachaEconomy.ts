@@ -375,12 +375,18 @@ export function applyPublishRewards(
   config: GachaEconomyConfig,
   characters: { id: string; world?: string }[],
   now = new Date(),
-  characterWorld = "Aresria"
+  characterWorld = "Aresria",
+  /**
+   * Ids recorded as rewarded without paying (异世界转生 copies: same template,
+   * not a new publication). Applied on init and on later syncs.
+   */
+  exemptIds: string[] = []
 ): { state: UserGachaState; granted: number; newlyRewardedIds: string[] } {
   const rewarded = new Set(state.rewardedCharacterIds);
   let granted = 0;
   const newlyRewardedIds: string[] = [];
   const match = (w: string | undefined) => matchesGachaCharacterWorld(w, characterWorld);
+  const exempt = new Set(exemptIds);
 
   if (!state.publishInitialized) {
     for (const c of characters) {
@@ -401,6 +407,10 @@ export function applyPublishRewards(
 
   for (const c of characters) {
     if (!c?.id) continue;
+    if (exempt.has(c.id)) {
+      rewarded.add(c.id);
+      continue;
+    }
     if (!match(c.world)) continue;
     if (rewarded.has(c.id)) continue;
     rewarded.add(c.id);
@@ -409,7 +419,14 @@ export function applyPublishRewards(
   }
 
   if (!newlyRewardedIds.length) {
-    return { state, granted: 0, newlyRewardedIds: [] };
+    const exemptAdded = rewarded.size !== state.rewardedCharacterIds.length;
+    return {
+      state: exemptAdded
+        ? { ...state, rewardedCharacterIds: [...rewarded], updatedAt: now.toISOString() }
+        : state,
+      granted: 0,
+      newlyRewardedIds: [],
+    };
   }
 
   return {

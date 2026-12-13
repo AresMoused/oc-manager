@@ -179,6 +179,10 @@ export interface Character {
   appearance?: AppearanceProfile;
   /** Aresria claim: lowered origin scores + assigned points (author card only). */
   aresriaScore?: import("./aresriaScore").AresriaScoreState;
+  /** 异世界转生: true on a card created by copying another card into a worldline. */
+  isekaiCopy?: boolean;
+  /** 异世界转生: where this copy came from. */
+  isekaiFrom?: { characterId: string; world: string; worldlineId: string; at: string };
   createdAt: string;
   updatedAt: string;
 }
