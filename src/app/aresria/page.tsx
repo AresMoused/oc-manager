@@ -1,5 +1,5 @@
-import AresriaRosterView from "@/components/AresriaRosterView";
+import AresriaGachaView from "@/components/AresriaGachaView";
 
 export default function AresriaPage() {
-  return <AresriaRosterView />;
+  return <AresriaGachaView />;
 }

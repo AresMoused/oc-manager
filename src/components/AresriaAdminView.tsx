@@ -6,6 +6,7 @@ import type { AresriaRosterRow, ClaimStatus } from "@/lib/aresriaRoster";
 import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
 import AresriaBatchPanel from "@/components/AresriaBatchPanel";
 import AresriaLibraryPanel from "@/components/AresriaLibraryPanel";
+import AresriaEventPoolPanel from "@/components/AresriaEventPoolPanel";
 import AresriaFilterBar from "@/components/AresriaFilterBar";
 import {
   EMPTY_FILTER,
@@ -199,17 +200,14 @@ export default function AresriaAdminView() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Aresria 名单管理</h1>
+          <h1 className="text-2xl font-semibold text-white">Aresria 管理</h1>
           <p className="text-neutral-400 text-sm mt-1">
             按编号、种族、职业、姓氏或作者找到一条，只改这一条。revision={revision}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/aresria" className="text-sm text-violet-300 hover:underline">
-            ← 返回名单
-          </Link>
-          <Link href="/aresria/gacha" className="text-sm text-amber-300 hover:underline">
-            抽卡
+            ← 返回卡池
           </Link>
         </div>
       </div>
@@ -446,6 +444,10 @@ export default function AresriaAdminView() {
         onSaved={() => void loadAll()}
         onClearSelection={() => setChecked([])}
       />
+
+      <div className="mb-6">
+        <AresriaEventPoolPanel />
+      </div>
 
       <AresriaLibraryPanel onSaved={() => setLibraryVersion((v) => v + 1)} />
 
