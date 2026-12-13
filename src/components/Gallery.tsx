@@ -107,7 +107,7 @@ export default function Gallery({ images, onChange, editable = true }: Props) {
         {showForm && (
           <div className="mb-3 p-3 bg-[#0a0a0a] border border-purple-800/50 rounded-lg space-y-2">
             <p className="text-[11px] text-neutral-500 leading-relaxed">
-              原图直传 CDN；同时生成约 720px WebP/JPEG 缩图供画廊网格加载。点击缩图仍打开原图。
+              原图直传 CDN（超过 4MB 的图片会先在浏览器压缩成高质量 WebP，尺寸不变）；同时生成约 720px WebP/JPEG 缩图供画廊网格加载。点击缩图仍打开原图。
             </p>
             <div className="flex flex-wrap gap-2">
               <button

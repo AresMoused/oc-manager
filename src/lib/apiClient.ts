@@ -4,6 +4,7 @@ import type { WorldCatalog } from "./worldCatalog";
 import type { LoreMap } from "./worldLore";
 import type { Storyboard } from "./storyboard";
 import { makeThumbnailFile } from "./imageThumb";
+import { compressImageForUpload } from "./uploadCompress";
 
 export interface AppData {
   characters: Character[];
@@ -93,11 +94,17 @@ export function assertImageFile(file: File): void {
 
 export async function uploadImage(file: File): Promise<string> {
   assertImageFile(file);
+  // Large files are compressed in the browser first; Vercel rejects request
+  // bodies over about 4.5 MB with 413 before /api/upload runs.
+  const payload = await compressImageForUpload(file);
   const form = new FormData();
-  form.append("file", file);
+  form.append("file", payload);
   const res = await fetch("/api/upload", { method: "POST", body: form });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
+    if (!err.error && res.status === 413) {
+      throw new Error("上传失败：图片太大，服务器拒绝接收（413）");
+    }
     throw new Error(err.error || `Upload failed: ${res.status}`);
   }
   const data = await res.json();
