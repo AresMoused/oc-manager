@@ -1,7 +1,6 @@
 /**
- * Aresria gacha economy storage — R2 when configured, else local data/aresria.
- *  - aresria/gacha-economy.json          admin config
- *  - aresria/gacha-users/<userId>.json   per-user wallet / pity / rewards
+ * Gacha economy storage — R2 when configured, else local data.
+ * Fantasy worldline keeps legacy aresria/gacha-economy.json and gacha-users/.
  */
 import { promises as fs } from "fs";
 import path from "path";
@@ -15,22 +14,15 @@ import {
   type GachaEconomyConfig,
   type UserGachaState,
 } from "@/lib/aresriaGachaEconomy";
+import { FANTASY_WORLDLINE_ID } from "@/lib/aresriaWorldlines";
+import {
+  resolveGachaStorageScope,
+  scopeLocalFile,
+  scopeR2Key,
+} from "@/lib/aresriaStorageScope";
 
-const ECONOMY_R2_KEY = "aresria/gacha-economy.json";
-const USER_R2_PREFIX = "aresria/gacha-users/";
-
-function economyLocalPath(): string {
-  return path.join(process.cwd(), "data", "aresria", "gacha-economy.json");
-}
-
-function userLocalPath(userId: string): string {
-  const safe = userId.replace(/[^a-zA-Z0-9_-]/g, "_");
-  return path.join(process.cwd(), "data", "aresria", "gacha-users", safe + ".json");
-}
-
-function userR2Key(userId: string): string {
-  const safe = userId.replace(/[^a-zA-Z0-9_-]/g, "_");
-  return USER_R2_PREFIX + safe + ".json";
+function userSafe(userId: string): string {
+  return userId.replace(/[^a-zA-Z0-9_-]/g, "_");
 }
 
 async function writeLocal(fp: string, data: unknown): Promise<void> {
@@ -49,98 +41,120 @@ async function readLocalJson(fp: string): Promise<unknown | null> {
   }
 }
 
-export async function readGachaEconomyConfig(): Promise<GachaEconomyConfig> {
+export async function readGachaEconomyConfig(
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<GachaEconomyConfig> {
+  const scope = resolveGachaStorageScope(worldId);
+  const r2Key = scopeR2Key(scope, "gacha-economy.json");
+  const local = scopeLocalFile(scope, "gacha-economy.json");
   if (isR2Configured()) {
-    const remote = await r2GetJson<GachaEconomyConfig>(ECONOMY_R2_KEY);
+    const remote = await r2GetJson<GachaEconomyConfig>(r2Key);
     if (remote) return normalizeEconomyConfig(remote);
     const seed = { ...ECONOMY_DEFAULT, updatedAt: new Date().toISOString() };
-    await r2PutJson(ECONOMY_R2_KEY, seed);
+    await r2PutJson(r2Key, seed);
     return normalizeEconomyConfig(seed);
   }
-  const local = await readLocalJson(economyLocalPath());
-  if (local) return normalizeEconomyConfig(local);
+  const existing = await readLocalJson(local);
+  if (existing) return normalizeEconomyConfig(existing);
   const seed = { ...ECONOMY_DEFAULT, updatedAt: new Date().toISOString() };
-  await writeLocal(economyLocalPath(), seed);
+  await writeLocal(local, seed);
   return normalizeEconomyConfig(seed);
 }
 
 export async function writeGachaEconomyConfig(
-  cfg: GachaEconomyConfig
+  cfg: GachaEconomyConfig,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<GachaEconomyConfig> {
+  const scope = resolveGachaStorageScope(worldId);
   const next = normalizeEconomyConfig({
     ...cfg,
     updatedAt: new Date().toISOString(),
   });
-  if (isR2Configured()) await r2PutJson(ECONOMY_R2_KEY, next);
-  else await writeLocal(economyLocalPath(), next);
+  if (isR2Configured()) await r2PutJson(scopeR2Key(scope, "gacha-economy.json"), next);
+  else await writeLocal(scopeLocalFile(scope, "gacha-economy.json"), next);
   return next;
 }
 
 export async function writeGachaEconomyConfigIfRevision(
   expectedRevision: number,
-  next: GachaEconomyConfig
+  next: GachaEconomyConfig,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<GachaEconomyConfig | null> {
-  const current = await readGachaEconomyConfig();
+  const current = await readGachaEconomyConfig(worldId);
   if ((current.revision || 0) !== expectedRevision) return null;
-  return writeGachaEconomyConfig({ ...next, revision: (current.revision || 0) + 1 });
+  return writeGachaEconomyConfig(
+    { ...next, revision: (current.revision || 0) + 1 },
+    worldId
+  );
 }
 
-export async function readUserGachaState(userId: string): Promise<UserGachaState> {
+export async function readUserGachaState(
+  userId: string,
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<UserGachaState> {
   if (!userId) return emptyUserGachaState();
+  const scope = resolveGachaStorageScope(worldId);
+  const safe = userSafe(userId);
+  const r2Key = scopeR2Key(scope, `gacha-users/${safe}.json`);
+  const local = scopeLocalFile(scope, path.join("gacha-users", safe + ".json"));
   if (isR2Configured()) {
-    const remote = await r2GetJson<UserGachaState>(userR2Key(userId));
+    const remote = await r2GetJson<UserGachaState>(r2Key);
     if (remote) return normalizeUserGachaState(remote);
     return emptyUserGachaState();
   }
-  const local = await readLocalJson(userLocalPath(userId));
-  if (local) return normalizeUserGachaState(local);
+  const existing = await readLocalJson(local);
+  if (existing) return normalizeUserGachaState(existing);
   return emptyUserGachaState();
 }
 
 export async function writeUserGachaState(
   userId: string,
-  state: UserGachaState
+  state: UserGachaState,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<UserGachaState> {
+  const scope = resolveGachaStorageScope(worldId);
+  const safe = userSafe(userId);
   const next = normalizeUserGachaState({
     ...state,
     updatedAt: new Date().toISOString(),
   });
-  if (isR2Configured()) await r2PutJson(userR2Key(userId), next);
-  else await writeLocal(userLocalPath(userId), next);
+  if (isR2Configured()) {
+    await r2PutJson(scopeR2Key(scope, `gacha-users/${safe}.json`), next);
+  } else {
+    await writeLocal(scopeLocalFile(scope, path.join("gacha-users", safe + ".json")), next);
+  }
   return next;
 }
 
-/**
- * Compare-and-swap write. Returns null if revision changed (concurrent pull / reward).
- */
 export async function writeUserGachaStateIfRevision(
   userId: string,
   expectedRevision: number,
-  next: UserGachaState
+  next: UserGachaState,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<UserGachaState | null> {
-  const current = await readUserGachaState(userId);
+  const current = await readUserGachaState(userId, worldId);
   if ((current.revision || 0) !== expectedRevision) return null;
-  return writeUserGachaState(userId, {
-    ...next,
-    revision: (current.revision || 0) + 1,
-  });
+  return writeUserGachaState(
+    userId,
+    { ...next, revision: (current.revision || 0) + 1 },
+    worldId
+  );
 }
 
-/**
- * Load user state with daily free-pull refresh applied in memory (not persisted
- * until the next write). Persists the reset when the calendar day changed so
- * the date key sticks even if they only browse.
- */
 export async function loadUserGachaStateForPull(
-  userId: string
+  userId: string,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<{ state: UserGachaState; config: GachaEconomyConfig }> {
-  const config = await readGachaEconomyConfig();
-  let state = await readUserGachaState(userId);
+  const config = await readGachaEconomyConfig(worldId);
+  let state = await readUserGachaState(userId, worldId);
   const refreshed = refreshDailyFreePulls(state, config);
   if (refreshed.freeTenPullsDate !== state.freeTenPullsDate) {
-    // Persist day rollover so unused free pulls truly do not carry over across
-    // a mere GET that then waits until after midnight.
-    const saved = await writeUserGachaStateIfRevision(userId, state.revision, refreshed);
+    const saved = await writeUserGachaStateIfRevision(
+      userId,
+      state.revision,
+      refreshed,
+      worldId
+    );
     state = saved || refreshed;
   } else {
     state = refreshed;
@@ -148,5 +162,5 @@ export async function loadUserGachaStateForPull(
   return { state, config };
 }
 
-export const ARESRIA_GACHA_ECONOMY_R2_KEY = ECONOMY_R2_KEY;
-export const ARESRIA_GACHA_USER_R2_PREFIX = USER_R2_PREFIX;
+export const ARESRIA_GACHA_ECONOMY_R2_KEY = "aresria/gacha-economy.json";
+export const ARESRIA_GACHA_USER_R2_PREFIX = "aresria/gacha-users/";

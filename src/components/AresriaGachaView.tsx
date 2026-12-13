@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -348,7 +350,7 @@ function PreviewPanel({
   );
 }
 
-export default function AresriaGachaView() {
+export default function AresriaGachaView({ worldId }: { worldId: string }) {
   const [phase, setPhase] = useState<Phase>("banner");
   const [pools, setPools] = useState<PoolInfo[]>(
     (Object.values(GACHA_POOL_META) as PoolInfo[]).map((p) => ({ ...p, open: true }))
@@ -367,6 +369,8 @@ export default function AresriaGachaView() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [bands] = useState(() => rarityBandDescriptions());
   const [isAdmin, setIsAdmin] = useState(false);
+  const [worldlineName, setWorldlineName] = useState("");
+  const [worldNumberLabel, setWorldNumberLabel] = useState("");
   const [wallet, setWallet] = useState<WalletInfo | null>(null);
   const skipRef = useRef(false);
   const timers = useRef<number[]>([]);
@@ -386,18 +390,23 @@ export default function AresriaGachaView() {
   }, []);
 
   useEffect(() => {
-    void fetch("/api/aresria/roster", { cache: "no-store" })
+    void fetch(aresriaUrl("/api/aresria/roster", worldId), { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => {
         if (j && typeof j.isAdmin === "boolean") setIsAdmin(!!j.isAdmin);
+        if (j?.worldline?.name) setWorldlineName(String(j.worldline.name));
+        if (j?.worldline?.worldNumber != null) {
+          const n = Number(j.worldline.worldNumber);
+          setWorldNumberLabel(String(n).padStart(4, "0"));
+        }
       })
       .catch(() => {});
-  }, []);
+  }, [worldId]);
 
   const loadPreview = useCallback(async (pool: GachaPoolId) => {
     setPreviewLoading(true);
     try {
-      const res = await fetch("/api/aresria/gacha?pool=" + pool, { cache: "no-store" });
+      const res = await fetch(aresriaUrl("/api/aresria/gacha", worldId, { pool }), { cache: "no-store" });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "加载失败");
       if (Array.isArray(j.pools)) setPools(j.pools);
@@ -408,7 +417,7 @@ export default function AresriaGachaView() {
     } finally {
       setPreviewLoading(false);
     }
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void loadPreview(activePool);
@@ -469,7 +478,7 @@ export default function AresriaGachaView() {
       const res = await fetch("/api/aresria/gacha", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pool: activePool, count }),
+        body: JSON.stringify(withWorldBody(worldId, { pool: activePool, count })),
       });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "抽取失败");
@@ -534,6 +543,16 @@ export default function AresriaGachaView() {
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-white">Aresria 卡池</h1>
+        <p className="mt-2 text-sm text-neutral-400">
+          {worldlineName ? (
+            <>
+              {worldlineName}
+              {worldNumberLabel ? <> · 世界号 {worldNumberLabel}</> : null}
+              <span className="mx-2 text-neutral-600">·</span>
+            </>
+          ) : null}
+          <Link href="/aresria" className="text-neutral-400 hover:text-white">← 选择世界线</Link>
+        </p>
           <p className="mt-1 text-sm text-neutral-400">
             三个卡池独立抽取 · 稀有度按出身总分 ·{" "}
             <span className="text-amber-200/90">不写入名单、不认领 · 消耗每日免费十连或凑币</span>
@@ -556,7 +575,7 @@ export default function AresriaGachaView() {
           </button>
           {isAdmin && (
             <Link
-              href="/aresria/admin"
+              href={"/aresria/w/" + encodeURIComponent(worldId) + "/admin"}
               className="rounded-lg border border-violet-700 bg-violet-950/40 px-3 py-1.5 text-sm text-violet-200 hover:bg-violet-900/40"
             >
               管理

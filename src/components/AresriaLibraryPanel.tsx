@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   LIBRARY_LISTS,
@@ -52,7 +54,7 @@ const KIND_LABEL: Record<LibraryChange["kind"], string> = {
   modified: "修改",
 };
 
-export default function AresriaLibraryPanel({ onSaved }: { onSaved?: () => void }) {
+export default function AresriaLibraryPanel({ worldId, onSaved }: { worldId: string; onSaved?: () => void }) {
   const [lib, setLib] = useState<StoredLibrary | null>(null);
   const [scoreOptions, setScoreOptions] = useState<number[]>([]);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -77,7 +79,7 @@ export default function AresriaLibraryPanel({ onSaved }: { onSaved?: () => void 
   }, []);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/aresria/admin/library", { cache: "no-store" });
+    const res = await fetch(aresriaUrl("/api/aresria/admin/library", worldId), { cache: "no-store" });
     const j = await res.json().catch(() => ({}));
     if (res.status === 403) {
       setErrors(["需要管理员权限。"]);
@@ -88,7 +90,7 @@ export default function AresriaLibraryPanel({ onSaved }: { onSaved?: () => void 
       return;
     }
     reset(j.library, j.scoreOptions);
-  }, [reset]);
+  }, [worldId, reset]);
 
   useEffect(() => {
     void load();
@@ -158,11 +160,11 @@ export default function AresriaLibraryPanel({ onSaved }: { onSaved?: () => void 
       const res = await fetch("/api/aresria/admin/library", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withWorldBody(worldId, {
           library: payload,
           commit,
           expectedRevision: commit ? previewRevision : undefined,
-        }),
+        })),
       });
       const j = await res.json().catch(() => ({}));
       if (res.status === 403) {

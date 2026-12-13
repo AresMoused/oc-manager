@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
-export default function AresriaGachaPage() {
+/** Legacy gacha URL → worldline selection. */
+export default function AresriaGachaRedirect() {
   redirect("/aresria");
 }

@@ -1,5 +1,5 @@
-import AresriaGachaView from "@/components/AresriaGachaView";
+import AresriaWorldlineSelectView from "@/components/AresriaWorldlineSelectView";
 
 export default function AresriaPage() {
-  return <AresriaGachaView />;
+  return <AresriaWorldlineSelectView />;
 }

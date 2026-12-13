@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 import { getSession } from "@/lib/auth";
 import { readUserAppData, writeUserAppData } from "@/lib/serverStore";
 import { readAresriaRoster } from "@/lib/aresriaRosterServer";
@@ -21,11 +22,11 @@ type Loaded =
  * Resolve the caller's own claimed slot + card. Only the claimer (author of the
  * created card) may read or change the adjustment.
  */
-async function loadForUser(userId: string, slotId: number): Promise<Loaded> {
+async function loadForUser(userId: string, slotId: number, worldId: string): Promise<Loaded> {
   if (!Number.isInteger(slotId) || slotId < 1) {
     return { ok: false, status: 400, error: "id required" };
   }
-  const roster = await readAresriaRoster();
+  const roster = await readAresriaRoster(worldId);
   const row = roster.rows.find((r) => r.id === slotId);
   if (!row) return { ok: false, status: 404, error: "not_found" };
   if (row.status !== "已认领" || row.authorId !== userId) {
@@ -55,12 +56,14 @@ async function loadForUser(userId: string, slotId: number): Promise<Loaded> {
 /** GET ?id=<slotId> — the author's current adjustment for that slot. */
 export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
     const session = await getSession();
     if (!session?.user?.id) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const slotId = Number(req.nextUrl.searchParams.get("id"));
-    const loaded = await loadForUser(session.user.id, slotId);
+    const loaded = await loadForUser(session.user.id, slotId, worldId);
     if (!loaded.ok) {
       return NextResponse.json({ error: loaded.error }, { status: loaded.status });
     }
@@ -90,9 +93,11 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const body = await req.json();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
     const slotId = Number(body.id);
     const userId = session.user.id;
-    const loaded = await loadForUser(userId, slotId);
+    const loaded = await loadForUser(userId, slotId, worldId);
     if (!loaded.ok) {
       return NextResponse.json({ error: loaded.error }, { status: loaded.status });
     }

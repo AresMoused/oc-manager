@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { AresriaRosterRow, ClaimStatus } from "@/lib/aresriaRoster";
@@ -12,7 +14,7 @@ function describe(r: AresriaRosterRow): string {
   return `#${r.id} ${r.race}(${r.raceScore}) / ${r.occupation}(${r.occupationScore}) / ${r.surname}(${r.surnameScore}) 总分 ${r.total} · ${r.status} · 作者 ${r.author || "—"} · 角色卡 ${r.character || "—"} (${r.characterId || "—"})`;
 }
 
-export default function AresriaAdminView() {
+export default function AresriaAdminView({ worldId }: { worldId: string }) {
   const [q, setQ] = useState("");
   const [matches, setMatches] = useState<AresriaRosterRow[]>([]);
   const [selected, setSelected] = useState<AresriaRosterRow | null>(null);
@@ -37,11 +39,11 @@ export default function AresriaAdminView() {
   });
 
   const refreshRevision = useCallback(async () => {
-    const res = await fetch("/api/aresria/roster", { cache: "no-store" });
+    const res = await fetch(aresriaUrl("/api/aresria/roster", worldId), { cache: "no-store" });
     const j = await res.json();
     if (res.ok) setRevision(j.roster?.revision || 0);
     return j;
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void refreshRevision().then((j) => {
@@ -55,7 +57,7 @@ export default function AresriaAdminView() {
   const find = async () => {
     setError("");
     setCompare("");
-    const res = await fetch(`/api/aresria/admin?q=${encodeURIComponent(q.trim())}`, {
+    const res = await fetch(aresriaUrl("/api/aresria/admin", worldId, { q: q.trim() }), {
       cache: "no-store",
     });
     const j = await res.json();
@@ -120,11 +122,11 @@ export default function AresriaAdminView() {
     const res = await fetch("/api/aresria/admin", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(withWorldBody(worldId, {
         id: selected.id,
         expectedRevision: revision,
         patch: form,
-      }),
+      })),
     });
     const j = await res.json();
     if (res.status === 409) {
@@ -158,13 +160,13 @@ export default function AresriaAdminView() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Aresria 管理</h1>
+          <h1 className="text-2xl font-semibold text-white">卡池管理</h1>
           <p className="text-neutral-400 text-sm mt-1">
             按编号、种族、职业、姓氏或作者找到一条，只改这一条。revision={revision}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/aresria" className="text-sm text-violet-300 hover:underline">
+          <Link href={"/aresria/w/" + encodeURIComponent(worldId)} className="text-sm text-violet-300 hover:underline">
             ← 返回卡池
           </Link>
         </div>
@@ -304,16 +306,16 @@ export default function AresriaAdminView() {
       )}
 
       <div className="mb-6">
-        <AresriaEventPoolPanel />
+        <AresriaEventPoolPanel worldId={worldId} />
       </div>
 
       <div className="mb-6">
-        <AresriaEconomyPanel />
+        <AresriaEconomyPanel worldId={worldId} />
       </div>
 
-      <AresriaLibraryPanel onSaved={() => setLibraryVersion((v) => v + 1)} />
+      <AresriaLibraryPanel worldId={worldId} onSaved={() => setLibraryVersion((v) => v + 1)} />
 
-      <AresriaGeneratePanel libraryVersion={libraryVersion} />
+      <AresriaGeneratePanel worldId={worldId} libraryVersion={libraryVersion} />
     </div>
   );
 }

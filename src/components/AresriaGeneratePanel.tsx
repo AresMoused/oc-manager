@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AresriaRosterRow } from "@/lib/aresriaRoster";
 import type { GenerateCombination } from "@/lib/aresriaGenerate";
@@ -94,9 +96,11 @@ function RangePick({
 }
 
 export default function AresriaGeneratePanel({
+  worldId,
   onAppended,
   libraryVersion = 0,
 }: {
+  worldId: string;
   onAppended?: () => void;
   /** Bumped after the library is saved so the choices reload. */
   libraryVersion?: number;
@@ -117,17 +121,17 @@ export default function AresriaGeneratePanel({
   const [busy, setBusy] = useState(false);
 
   const loadLib = useCallback(async () => {
-    const res = await fetch("/api/aresria/admin/generate", { cache: "no-store" });
+    const res = await fetch(aresriaUrl("/api/aresria/admin/generate", worldId), { cache: "no-store" });
     const j = await res.json().catch(() => ({}));
     if (res.ok) setLib(j);
     else if (res.status === 403) setError("需要管理员权限。");
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void loadLib();
     setPreview(null);
     setPreviewMeta(null);
-  }, [loadLib, libraryVersion]);
+  }, [worldId, loadLib, libraryVersion]);
 
   const options = useMemo(() => {
     const o: Record<string, unknown> = { count };
@@ -167,7 +171,7 @@ export default function AresriaGeneratePanel({
       const res = await fetch("/api/aresria/admin/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ options, commit: false }),
+        body: JSON.stringify(withWorldBody(worldId, { options, commit: false })),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -192,13 +196,13 @@ export default function AresriaGeneratePanel({
       const res = await fetch("/api/aresria/admin/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withWorldBody(worldId, {
           options: previewMeta.options,
           commit: true,
           seed: previewMeta.seed,
           startId: previewMeta.startId,
           expectedRevision: previewMeta.revision,
-        }),
+        })),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {

@@ -1,9 +1,11 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useState } from "react";
 import type { GachaEconomyConfig } from "@/lib/aresriaGachaEconomy";
 
-export default function AresriaEconomyPanel() {
+export default function AresriaEconomyPanel({ worldId }: { worldId: string }) {
   const [config, setConfig] = useState<GachaEconomyConfig | null>(null);
   const [revision, setRevision] = useState(0);
   const [dailyFreeTenPulls, setDailyFreeTenPulls] = useState(1);
@@ -14,7 +16,7 @@ export default function AresriaEconomyPanel() {
 
   const load = useCallback(async () => {
     setError("");
-    const res = await fetch("/api/aresria/admin/economy", { cache: "no-store" });
+    const res = await fetch(aresriaUrl("/api/aresria/admin/economy", worldId), { cache: "no-store" });
     const j = await res.json().catch(() => ({}));
     if (res.status === 403) {
       setError("需要管理员权限。");
@@ -28,7 +30,7 @@ export default function AresriaEconomyPanel() {
     setRevision(j.revision || 0);
     setDailyFreeTenPulls(Number(j.config?.dailyFreeTenPulls ?? 1));
     setCoinsPerPublish(Number(j.config?.coinsPerPublish ?? 100));
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void load();
@@ -42,12 +44,12 @@ export default function AresriaEconomyPanel() {
       const res = await fetch("/api/aresria/admin/economy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withWorldBody(worldId, {
           dailyFreeTenPulls,
           coinsPerPublish,
           commit,
           expectedRevision: revision,
-        }),
+        })),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {

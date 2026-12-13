@@ -15,7 +15,7 @@ import Footer from "@/components/Footer";
 import { CheckHost } from "@/systems/check/CheckHost";
 import CharacterChatDock from "@/components/CharacterChatDock";
 import DndRuleSheet from "@/systems/dnd5e/DndRuleSheet";
-import AresriaScorePanel from "@/components/AresriaScorePanel";
+import AresriaScorePanelForCharacter from "@/components/AresriaScorePanelForCharacter";
 import { slotIdFromStory } from "@/lib/aresriaScore";
 import { defaultDndPlay, wrapPlay } from "@/systems/dnd5e/schema";
 import {
@@ -286,7 +286,10 @@ export default function CharacterPage({
             const slotId = character.aresriaScore?.slotId || slotIdFromStory(character.story);
             return slotId ? (
               <div className="mt-6 max-w-xl">
-                <AresriaScorePanel slotId={slotId} />
+                <AresriaScorePanelForCharacter
+                  slotId={slotId}
+                  characterWorld={character.world}
+                />
               </div>
             ) : null;
           })()}

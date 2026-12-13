@@ -3,7 +3,6 @@ import { getSession } from "@/lib/auth";
 import { readAresriaRoster } from "@/lib/aresriaRosterServer";
 import { readAresriaLibrary } from "@/lib/aresriaLibraryServer";
 import { readAresriaEventPool } from "@/lib/aresriaEventPoolServer";
-import { ARESRIA_WORLD } from "@/lib/aresriaRoster";
 import { listShares, readUserAppData } from "@/lib/serverStore";
 import {
   loadUserGachaStateForPull,
@@ -32,11 +31,12 @@ import {
   type GachaPoolId,
   type GachaPullCount,
 } from "@/lib/aresriaGacha";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaCard[]> {
+async function enrichCards(cards: GachaCard[], viewerId: string, characterWorld: string): Promise<GachaCard[]> {
   const shares = await listShares();
   const authorCache = new Map<string, Awaited<ReturnType<typeof readUserAppData>> | null>();
 
@@ -68,7 +68,7 @@ async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaC
         shares.find(
           (s) =>
             s.ownerId === card.authorId &&
-            (s.worldName === ARESRIA_WORLD || s.worldId === ARESRIA_WORLD)
+            (s.worldName === characterWorld || s.worldId === characterWorld)
         ) || null;
       let shareId: string | null = null;
       if (share && character) {
@@ -103,6 +103,9 @@ function GACHA_POOL_IDS_PAYLOAD(
 /** GET — pool list + probability preview + wallet for ?pool= */
 export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
+    const characterWorld = worldline.characterWorld;
     const session = await getSession();
     if (!session?.user?.id) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -111,10 +114,10 @@ export async function GET(req: NextRequest) {
     const pool: GachaPoolId = isGachaPoolId(poolParam) ? poolParam : "character";
 
     const [library, roster, eventCfg, economy] = await Promise.all([
-      readAresriaLibrary(),
-      readAresriaRoster(),
-      readAresriaEventPool(),
-      loadUserGachaStateForPull(session.user.id),
+      readAresriaLibrary(worldId),
+      readAresriaRoster(worldId),
+      readAresriaEventPool(worldId),
+      loadUserGachaStateForPull(session.user.id, worldId),
     ]);
 
     const availability = {
@@ -161,6 +164,9 @@ export async function POST(req: NextRequest) {
     }
     const userId = session.user.id;
     const body = await req.json().catch(() => ({}));
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
+    const characterWorld = worldline.characterWorld;
     const pool = body.pool;
     if (!isGachaPoolId(pool)) {
       return NextResponse.json({ error: "请选择有效卡池" }, { status: 400 });
@@ -175,9 +181,9 @@ export async function POST(req: NextRequest) {
     }
 
     const [library, roster, eventCfg] = await Promise.all([
-      readAresriaLibrary(),
-      readAresriaRoster(),
-      readAresriaEventPool(),
+      readAresriaLibrary(worldId),
+      readAresriaRoster(worldId),
+      readAresriaEventPool(worldId),
     ]);
 
     const availability = poolAvailability(pool, roster, eventCfg);
@@ -186,7 +192,7 @@ export async function POST(req: NextRequest) {
     }
 
     for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
-      const { state, config } = await loadUserGachaStateForPull(userId);
+      const { state, config } = await loadUserGachaStateForPull(userId, worldId);
       const charge = planPullCharge(state, config, count as GachaPullCount);
       if (!charge.ok) {
         return NextResponse.json(
@@ -222,10 +228,10 @@ export async function POST(req: NextRequest) {
         next = { ...next, characterPity: result.characterPity };
       }
 
-      const saved = await writeUserGachaStateIfRevision(userId, state.revision, next);
+      const saved = await writeUserGachaStateIfRevision(userId, state.revision, next, worldId);
       if (!saved) continue;
 
-      const cards = await enrichCards(result.cards, userId);
+      const cards = await enrichCards(result.cards, userId, characterWorld);
       return NextResponse.json({
         pool: result.pool,
         cards,

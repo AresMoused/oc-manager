@@ -10,6 +10,7 @@ import {
   readAresriaRoster,
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,12 +28,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
     const ids = normalizeBatchIds(body.ids);
     const norm = normalizeBatchPatch(body.patch);
     if (!norm.ok) {
       return NextResponse.json({ error: norm.error }, { status: 400 });
     }
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     const result = applyBatchEdit(roster, ids, norm.patch);
     if (!result.ok) {
       return NextResponse.json({ error: result.error, missing: result.missing }, { status: 404 });
@@ -47,7 +50,7 @@ export async function POST(req: NextRequest) {
     if (typeof body.expectedRevision !== "number") {
       return NextResponse.json({ error: "请先预览再保存" }, { status: 400 });
     }
-    const saved = await writeAresriaRosterIfRevision(body.expectedRevision, result.roster);
+    const saved = await writeAresriaRosterIfRevision(body.expectedRevision, result.roster, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "名单已被他人更新，请重新预览" },

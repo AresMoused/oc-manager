@@ -13,6 +13,7 @@ import {
 } from "@/lib/aresriaRosterServer";
 import { readAresriaLibrary } from "@/lib/aresriaLibraryServer";
 import type { AresriaLibrary } from "@/lib/aresriaRoster";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,18 +24,20 @@ async function requireAdmin() {
 }
 
 /** GET — library choices (from the stored, possibly edited library) for the generation form (admin only). */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
     if (!(await requireAdmin())) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    const lib: AresriaLibrary = await readAresriaLibrary();
+    const lib: AresriaLibrary = await readAresriaLibrary(worldId);
     const pick = (rows: AresriaLibrary["races"]) =>
       (rows || [])
         .filter((r) => r.cityResident !== false)
         .map((r) => ({ name: r.name, nameEn: r.nameEn || "", score: Number(r.score) }))
         .sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, "zh-Hans-CN"));
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     return NextResponse.json({
       races: pick(lib.races),
       occupations: pick(lib.occupations),
@@ -64,6 +67,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
     const opts = normalizeGenerateOptions(body.options || body);
     if ("error" in opts) {
       return NextResponse.json({ error: opts.error }, { status: 400 });
@@ -78,9 +83,9 @@ export async function POST(req: NextRequest) {
       opts.seed = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
     }
 
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     const startId = nextSlotId(roster);
-    const lib: AresriaLibrary = await readAresriaLibrary();
+    const lib: AresriaLibrary = await readAresriaLibrary(worldId);
     const gen = generateAdditionalRows(lib, opts, startId);
     if (!gen.ok) {
       return NextResponse.json({ error: gen.error }, { status: 400 });
@@ -104,7 +109,7 @@ export async function POST(req: NextRequest) {
       );
     }
     const next = appendGeneratedRows(roster, gen.rows);
-    const saved = await writeAresriaRosterIfRevision(expected, next);
+    const saved = await writeAresriaRosterIfRevision(expected, next, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "名单已被他人更新，请重新预览" },

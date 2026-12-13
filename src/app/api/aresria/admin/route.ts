@@ -11,6 +11,7 @@ import {
   readAresriaRoster,
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,12 +19,14 @@ export const dynamic = "force-dynamic";
 /** GET ?q= — find entries (admin only) */
 export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
     const session = await getSession();
     if (!session?.user || !isAdminUser(session.user)) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const q = req.nextUrl.searchParams.get("q") || "";
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     // Empty query lists every entry so the admin can browse and pick any one.
     const matches = q.trim() ? findRosterRows(roster, q) : roster.rows;
     return NextResponse.json({
@@ -51,6 +54,8 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
     const slotId = Number(body.id);
     if (!Number.isInteger(slotId) || slotId < 1) {
       return NextResponse.json({ error: "id required" }, { status: 400 });
@@ -79,7 +84,7 @@ export async function PATCH(req: NextRequest) {
       patch.status = (patchIn.status === "已认领" ? "已认领" : "未认领") as ClaimStatus;
     }
 
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     const expected =
       typeof body.expectedRevision === "number"
         ? body.expectedRevision
@@ -90,7 +95,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
 
-    const saved = await writeAresriaRosterIfRevision(expected, edited.roster);
+    const saved = await writeAresriaRosterIfRevision(expected, edited.roster, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "revision mismatch; reload and retry" },

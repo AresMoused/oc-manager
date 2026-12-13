@@ -16,6 +16,7 @@ import {
   normalizeEventPool,
   validateEventPoolEdit,
 } from "@/lib/aresriaEventPool";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,12 +36,14 @@ function claimedKeySet(roster: Awaited<ReturnType<typeof readAresriaRoster>>) {
 }
 
 /** GET — event pool config + claimed candidates (admin only). */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
     if (!(await requireAdmin())) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    const [config, roster] = await Promise.all([readAresriaEventPool(), readAresriaRoster()]);
+    const [config, roster] = await Promise.all([readAresriaEventPool(worldId), readAresriaRoster(worldId)]);
     const candidates = claimedCharacterRows(roster).map((r) => ({
       slotId: r.id,
       characterId: r.characterId,
@@ -77,13 +80,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json().catch(() => ({}));
-    const roster = await readAresriaRoster();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
+    const roster = await readAresriaRoster(worldId);
     const keys = claimedKeySet(roster);
     const v = validateEventPoolEdit(body.config ?? body, keys);
     if (!v.ok) {
       return NextResponse.json({ error: v.errors[0], errors: v.errors }, { status: 400 });
     }
-    const current = await readAresriaEventPool();
+    const current = await readAresriaEventPool(worldId);
     const next = normalizeEventPool({
       ...v.config,
       revision: current.revision || 0,
@@ -98,7 +103,7 @@ export async function POST(req: NextRequest) {
     if (typeof body.expectedRevision !== "number") {
       return NextResponse.json({ error: "请先预览再保存" }, { status: 400 });
     }
-    const saved = await writeAresriaEventPoolIfRevision(body.expectedRevision, next);
+    const saved = await writeAresriaEventPoolIfRevision(body.expectedRevision, next, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "活动卡池已被他人更新，请重新加载后再修改" },

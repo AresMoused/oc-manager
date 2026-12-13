@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { AresriaRoster, AresriaRosterRow } from "@/lib/aresriaRoster";
@@ -21,7 +23,7 @@ function scoreClass(n: number): string {
   return "text-emerald-400";
 }
 
-export default function AresriaRosterView() {
+export default function AresriaRosterView({ worldId }: { worldId: string }) {
   const [roster, setRoster] = useState<AresriaRoster | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [meId, setMeId] = useState<string>("");
@@ -39,7 +41,7 @@ export default function AresriaRosterView() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/aresria/roster", { cache: "no-store" });
+      const res = await fetch(aresriaUrl("/api/aresria/roster", worldId), { cache: "no-store" });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "加载失败");
       setRoster(j.roster);
@@ -50,7 +52,7 @@ export default function AresriaRosterView() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void load();
@@ -71,7 +73,7 @@ export default function AresriaRosterView() {
   };
 
   const claim = async (id: number) => {
-    if (!confirm(`确认认领空位 #${id}？会在你的账号下、世界 Aresria 新建一张角色卡（预填种族与职业，名字留给你填）。`)) {
+    if (!confirm(`确认认领空位 #${id}？会在你的账号下、当前世界线新建一张角色卡（预填种族与职业，名字留给你填）。`)) {
       return;
     }
     setClaimingId(id);
@@ -80,7 +82,7 @@ export default function AresriaRosterView() {
       const res = await fetch("/api/aresria/claim", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify(withWorldBody(worldId, { id })),
       });
       const j = await res.json();
       if (res.status === 409) {
@@ -277,7 +279,7 @@ export default function AresriaRosterView() {
       {adjustId !== null &&
         roster?.rows.some((r) => r.id === adjustId && r.authorId && r.authorId === meId) && (
           <div className="mt-4 max-w-xl">
-            <AresriaScorePanel slotId={adjustId} />
+            <AresriaScorePanel worldId={worldId} slotId={adjustId} />
           </div>
         )}
 
