@@ -1,18 +1,18 @@
 /**
- * Aresria draw library storage — R2 when configured, else local data/aresria.
+ * Gacha draw library storage — R2 when configured, else local data.
+ * Fantasy worldline (aresria) keeps legacy aresria/library.json keys.
  * Seed file: aresria/library/aresria-library.json (committed).
- * Mirrors aresriaRosterServer.ts.
  */
 import { promises as fs } from "fs";
 import path from "path";
 import { isR2Configured, r2GetJson, r2PutJson } from "@/lib/r2";
 import { normalizeLibrary, type StoredLibrary } from "@/lib/aresriaLibrary";
-
-const R2_KEY = "aresria/library.json";
-
-function localPath(): string {
-  return path.join(process.cwd(), "data", "aresria", "library.json");
-}
+import { FANTASY_WORLDLINE_ID } from "@/lib/aresriaWorldlines";
+import {
+  resolveGachaStorageScope,
+  scopeLocalFile,
+  scopeR2Key,
+} from "@/lib/aresriaStorageScope";
 
 function seedPath(): string {
   return path.join(process.cwd(), "aresria", "library", "aresria-library.json");
@@ -23,9 +23,9 @@ async function readSeed(): Promise<StoredLibrary> {
   return normalizeLibrary({ ...JSON.parse(raw), revision: 0 });
 }
 
-async function readLocal(): Promise<StoredLibrary | null> {
+async function readLocal(fp: string): Promise<StoredLibrary | null> {
   try {
-    const raw = await fs.readFile(localPath(), "utf8");
+    const raw = await fs.readFile(fp, "utf8");
     return normalizeLibrary(JSON.parse(raw));
   } catch (e) {
     if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return null;
@@ -33,55 +33,65 @@ async function readLocal(): Promise<StoredLibrary | null> {
   }
 }
 
-async function writeLocal(lib: StoredLibrary): Promise<void> {
-  const p = localPath();
-  await fs.mkdir(path.dirname(p), { recursive: true });
-  const tmp = p + ".tmp";
+async function writeLocal(fp: string, lib: StoredLibrary): Promise<void> {
+  await fs.mkdir(path.dirname(fp), { recursive: true });
+  const tmp = fp + ".tmp";
   await fs.writeFile(tmp, JSON.stringify(lib, null, 2) + "\n", "utf8");
-  await fs.rename(tmp, p);
+  await fs.rename(tmp, fp);
 }
 
 /** Load the editable library. Seeds from the committed JSON on first read. */
-export async function readAresriaLibrary(): Promise<StoredLibrary> {
+export async function readAresriaLibrary(
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<StoredLibrary> {
+  const scope = resolveGachaStorageScope(worldId);
+  const r2Key = scopeR2Key(scope, "library.json");
+  const local = scopeLocalFile(scope, "library.json");
   if (isR2Configured()) {
-    const remote = await r2GetJson<StoredLibrary>(R2_KEY);
+    const remote = await r2GetJson<StoredLibrary>(r2Key);
     if (remote) return normalizeLibrary(remote);
     const seed = await readSeed();
     const next = { ...seed, revision: 0, updatedAt: new Date().toISOString() };
-    await r2PutJson(R2_KEY, next);
+    await r2PutJson(r2Key, next);
     return next;
   }
-  const local = await readLocal();
-  if (local) return local;
+  const existing = await readLocal(local);
+  if (existing) return existing;
   const seed = await readSeed();
   const next = { ...seed, revision: 0, updatedAt: new Date().toISOString() };
-  await writeLocal(next);
+  await writeLocal(local, next);
   return next;
 }
 
-/** Store the library as given (caller sets the revision). */
-export async function writeAresriaLibrary(lib: StoredLibrary): Promise<StoredLibrary> {
+export async function writeAresriaLibrary(
+  lib: StoredLibrary,
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<StoredLibrary> {
+  const scope = resolveGachaStorageScope(worldId);
   const next: StoredLibrary = {
     ...lib,
     revision: Number(lib.revision) || 0,
     updatedAt: new Date().toISOString(),
   };
   if (isR2Configured()) {
-    await r2PutJson(R2_KEY, next);
+    await r2PutJson(scopeR2Key(scope, "library.json"), next);
   } else {
-    await writeLocal(next);
+    await writeLocal(scopeLocalFile(scope, "library.json"), next);
   }
   return next;
 }
 
-/** Only writes if the stored revision still equals expectedRevision; otherwise null. */
 export async function writeAresriaLibraryIfRevision(
   expectedRevision: number,
-  next: StoredLibrary
+  next: StoredLibrary,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<StoredLibrary | null> {
-  const current = await readAresriaLibrary();
+  const current = await readAresriaLibrary(worldId);
   if ((current.revision || 0) !== expectedRevision) return null;
-  return writeAresriaLibrary({ ...next, revision: (current.revision || 0) + 1 });
+  return writeAresriaLibrary(
+    { ...next, revision: (current.revision || 0) + 1 },
+    worldId
+  );
 }
 
-export const ARESRIA_LIBRARY_R2_KEY = R2_KEY;
+export const ARESRIA_LIBRARY_R2_KEY = "aresria/library.json";

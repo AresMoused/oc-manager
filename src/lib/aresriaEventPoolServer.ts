@@ -1,6 +1,6 @@
 /**
- * Aresria event pool storage — R2 when configured, else local data/aresria.
- * Key: aresria/event-pool.json
+ * Event pool storage — R2 when configured, else local data.
+ * Fantasy worldline keeps legacy aresria/event-pool.json.
  */
 import { promises as fs } from "fs";
 import path from "path";
@@ -10,66 +10,74 @@ import {
   normalizeEventPool,
   type EventPoolConfig,
 } from "@/lib/aresriaEventPool";
+import { FANTASY_WORLDLINE_ID } from "@/lib/aresriaWorldlines";
+import {
+  resolveGachaStorageScope,
+  scopeLocalFile,
+  scopeR2Key,
+} from "@/lib/aresriaStorageScope";
 
-const R2_KEY = "aresria/event-pool.json";
-
-function localPath(): string {
-  return path.join(process.cwd(), "data", "aresria", "event-pool.json");
+async function writeLocal(fp: string, data: unknown): Promise<void> {
+  await fs.mkdir(path.dirname(fp), { recursive: true });
+  const tmp = fp + ".tmp";
+  await fs.writeFile(tmp, JSON.stringify(data, null, 2) + "\n", "utf8");
+  await fs.rename(tmp, fp);
 }
 
-async function readLocal(): Promise<EventPoolConfig | null> {
+async function readLocal(fp: string): Promise<EventPoolConfig | null> {
   try {
-    const raw = await fs.readFile(localPath(), "utf8");
-    return normalizeEventPool(JSON.parse(raw));
+    return normalizeEventPool(JSON.parse(await fs.readFile(fp, "utf8")));
   } catch (e) {
     if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return null;
     throw e;
   }
 }
 
-async function writeLocal(cfg: EventPoolConfig): Promise<void> {
-  const p = localPath();
-  await fs.mkdir(path.dirname(p), { recursive: true });
-  const tmp = p + ".tmp";
-  await fs.writeFile(tmp, JSON.stringify(cfg, null, 2) + "\n", "utf8");
-  await fs.rename(tmp, p);
-}
-
-export async function readAresriaEventPool(): Promise<EventPoolConfig> {
+export async function readAresriaEventPool(
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<EventPoolConfig> {
+  const scope = resolveGachaStorageScope(worldId);
+  const r2Key = scopeR2Key(scope, "event-pool.json");
+  const local = scopeLocalFile(scope, "event-pool.json");
   if (isR2Configured()) {
-    const remote = await r2GetJson<EventPoolConfig>(R2_KEY);
+    const remote = await r2GetJson<EventPoolConfig>(r2Key);
     if (remote) return normalizeEventPool(remote);
     const seed = { ...EVENT_POOL_DEFAULT, updatedAt: new Date().toISOString() };
-    await r2PutJson(R2_KEY, seed);
+    await r2PutJson(r2Key, seed);
     return normalizeEventPool(seed);
   }
-  const local = await readLocal();
-  if (local) return local;
+  const existing = await readLocal(local);
+  if (existing) return existing;
   const seed = { ...EVENT_POOL_DEFAULT, updatedAt: new Date().toISOString() };
-  await writeLocal(seed);
+  await writeLocal(local, seed);
   return normalizeEventPool(seed);
 }
 
-export async function writeAresriaEventPool(cfg: EventPoolConfig): Promise<EventPoolConfig> {
+export async function writeAresriaEventPool(
+  cfg: EventPoolConfig,
+  worldId: string = FANTASY_WORLDLINE_ID
+): Promise<EventPoolConfig> {
+  const scope = resolveGachaStorageScope(worldId);
   const next = normalizeEventPool({
     ...cfg,
     updatedAt: new Date().toISOString(),
   });
-  if (isR2Configured()) {
-    await r2PutJson(R2_KEY, next);
-  } else {
-    await writeLocal(next);
-  }
+  if (isR2Configured()) await r2PutJson(scopeR2Key(scope, "event-pool.json"), next);
+  else await writeLocal(scopeLocalFile(scope, "event-pool.json"), next);
   return next;
 }
 
 export async function writeAresriaEventPoolIfRevision(
   expectedRevision: number,
-  next: EventPoolConfig
+  next: EventPoolConfig,
+  worldId: string = FANTASY_WORLDLINE_ID
 ): Promise<EventPoolConfig | null> {
-  const current = await readAresriaEventPool();
+  const current = await readAresriaEventPool(worldId);
   if ((current.revision || 0) !== expectedRevision) return null;
-  return writeAresriaEventPool({ ...next, revision: (current.revision || 0) + 1 });
+  return writeAresriaEventPool(
+    { ...next, revision: (current.revision || 0) + 1 },
+    worldId
+  );
 }
 
-export const ARESRIA_EVENT_POOL_R2_KEY = R2_KEY;
+export const ARESRIA_EVENT_POOL_R2_KEY = "aresria/event-pool.json";

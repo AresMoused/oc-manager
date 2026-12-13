@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useState } from "react";
 import type { AresriaRosterRow } from "@/lib/aresriaRoster";
 
@@ -27,11 +29,11 @@ function summary(r: AresriaRosterRow): string {
   return `${r.race}(${r.raceScore}) / ${r.occupation}(${r.occupationScore}) / ${r.surname}(${r.surnameScore}) 总分 ${r.total} · ${r.status} · 作者 ${r.author || "—"} · 角色卡 ${r.character || "—"}`;
 }
 
-export default function AresriaBatchPanel({
+export default function AresriaBatchPanel({ worldId, 
   selectedIds,
   onSaved,
   onClearSelection,
-}: {
+}: { worldId: string; 
   selectedIds: number[];
   onSaved: () => void;
   onClearSelection: () => void;
@@ -58,12 +60,12 @@ export default function AresriaBatchPanel({
       const res = await fetch("/api/aresria/admin/batch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withWorldBody(worldId, {
           ids,
           patch: form,
           commit,
           expectedRevision: commit ? revision : undefined,
-        }),
+        })),
       });
       const j = await res.json().catch(() => ({}));
       if (res.status === 403) {

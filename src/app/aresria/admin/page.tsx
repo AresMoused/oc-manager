@@ -1,5 +1,6 @@
-import AresriaAdminView from "@/components/AresriaAdminView";
+import { redirect } from "next/navigation";
 
-export default function AresriaAdminPage() {
-  return <AresriaAdminView />;
+/** Legacy admin URL → fantasy worldline admin. */
+export default function AresriaAdminRedirect() {
+  redirect("/aresria/w/aresria/admin");
 }

@@ -353,29 +353,39 @@ export function validateEconomyEdit(raw: unknown): EconomyValidation {
 }
 
 export function isAresriaWorldName(world: string | undefined | null): boolean {
-  return String(world || "").trim() === "Aresria";
+  return matchesGachaCharacterWorld(world, "Aresria");
+}
+
+/** True when character.world equals this worldline's characterWorld string. */
+export function matchesGachaCharacterWorld(
+  world: string | undefined | null,
+  characterWorld: string
+): boolean {
+  return String(world || "").trim() === String(characterWorld || "").trim();
 }
 
 /**
- * Detect first-time appearances in Aresria and award coins.
- * On first init: mark existing Aresria characters as already rewarded (no pay).
- * Later: each new character id in Aresria pays coinsPerPublish once.
+ * Detect first-time appearances in a gacha characterWorld and award coins.
+ * On first init: mark existing matching characters as already rewarded (no pay).
+ * Later: each new character id in that world pays coinsPerPublish once.
  * Edits do not re-pay. Returns updated state + how many coins were granted this call.
  */
 export function applyPublishRewards(
   state: UserGachaState,
   config: GachaEconomyConfig,
   characters: { id: string; world?: string }[],
-  now = new Date()
+  now = new Date(),
+  characterWorld = "Aresria"
 ): { state: UserGachaState; granted: number; newlyRewardedIds: string[] } {
   const rewarded = new Set(state.rewardedCharacterIds);
   let granted = 0;
   const newlyRewardedIds: string[] = [];
+  const match = (w: string | undefined) => matchesGachaCharacterWorld(w, characterWorld);
 
   if (!state.publishInitialized) {
     for (const c of characters) {
       if (!c?.id) continue;
-      if (isAresriaWorldName(c.world)) rewarded.add(c.id);
+      if (match(c.world)) rewarded.add(c.id);
     }
     return {
       state: {
@@ -391,7 +401,7 @@ export function applyPublishRewards(
 
   for (const c of characters) {
     if (!c?.id) continue;
-    if (!isAresriaWorldName(c.world)) continue;
+    if (!match(c.world)) continue;
     if (rewarded.has(c.id)) continue;
     rewarded.add(c.id);
     newlyRewardedIds.push(c.id);

@@ -6,6 +6,7 @@ import {
   readAresriaLibrary,
   writeAresriaLibraryIfRevision,
 } from "@/lib/aresriaLibraryServer";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,12 +17,14 @@ async function requireAdmin() {
 }
 
 /** GET — the stored draw library (admin only). */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
     if (!(await requireAdmin())) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    const library = await readAresriaLibrary();
+    const library = await readAresriaLibrary(worldId);
     return NextResponse.json({ library, scoreOptions: libraryScoreOptions(library) });
   } catch (e) {
     console.error(e);
@@ -44,7 +47,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json().catch(() => ({}));
-    const current = await readAresriaLibrary();
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
+    const current = await readAresriaLibrary(worldId);
     const v = validateLibraryEdit(body.library, current);
     if (!v.ok) {
       return NextResponse.json({ error: v.errors[0], errors: v.errors }, { status: 400 });
@@ -59,7 +64,7 @@ export async function POST(req: NextRequest) {
     if (!changes.length) {
       return NextResponse.json({ changes, library: current, unchanged: true });
     }
-    const saved = await writeAresriaLibraryIfRevision(body.expectedRevision, v.library);
+    const saved = await writeAresriaLibraryIfRevision(body.expectedRevision, v.library, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "资料库已被他人更新，请重新加载后再修改" },

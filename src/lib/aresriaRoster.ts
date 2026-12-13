@@ -376,13 +376,27 @@ export function buildClaimCharacter(input: {
   row: AresriaRosterRow;
   authorName: string;
   now?: string;
+  /** character.world value for this gacha worldline (default Aresria). */
+  characterWorld?: string;
 }): Character {
   const now = input.now || new Date().toISOString();
+  const characterWorld = String(input.characterWorld || ARESRIA_WORLD).trim() || ARESRIA_WORLD;
   const name = placeholderCharacterName(input.row.surname);
   const note =
-    `Aresria 认领空位 #${input.row.id}。` +
-    `原始分数：种族 ${input.row.raceScore} / 职业 ${input.row.occupationScore} / 姓氏 ${input.row.surnameScore}（总分 ${input.row.total}）。` +
-    `名单保留抽到时的原始分数；认领后可主动下调分数，每降 1 分得 1 点。名字请自行填写。`;
+    characterWorld +
+    " \u8ba4\u9886\u7a7a\u4f4d #" +
+    input.row.id +
+    "\u3002" +
+    "\u539f\u59cb\u5206\u6570\uff1a\u79cd\u65cf " +
+    input.row.raceScore +
+    " / \u804c\u4e1a " +
+    input.row.occupationScore +
+    " / \u59d3\u6c0f " +
+    input.row.surnameScore +
+    "\uff08\u603b\u5206 " +
+    input.row.total +
+    "\uff09\u3002" +
+    "\u540d\u5355\u4fdd\u7559\u62bd\u5230\u65f6\u7684\u539f\u59cb\u5206\u6570\uff1b\u8ba4\u9886\u540e\u53ef\u4e3b\u52a8\u4e0b\u8c03\u5206\u6570\uff0c\u6bcf\u964d 1 \u5206\u5f97 1 \u70b9\u3002\u540d\u5b57\u8bf7\u81ea\u884c\u586b\u5199\u3002";
   return {
     id: input.id,
     ...defaultCharacter(),
@@ -390,12 +404,12 @@ export function buildClaimCharacter(input: {
     race: input.row.race,
     identity: input.row.occupation,
     affiliation: input.row.surnameEn
-      ? `${input.row.surname}（${input.row.surnameEn}）`
+      ? input.row.surname + "\uff08" + input.row.surnameEn + "\uff09"
       : input.row.surname,
-    world: ARESRIA_WORLD,
+    world: characterWorld,
     playerName: input.authorName,
     sheetRole: "pc",
-    residence: ARESRIA_WORLD,
+    residence: characterWorld,
     story: note,
     aresriaScore: initialScoreState(
       input.row.id,
@@ -411,16 +425,21 @@ export function buildClaimCharacter(input: {
   };
 }
 
-export function ensureAresriaWorld(worlds: WorldMeta[], now = new Date().toISOString()): WorldMeta[] {
-  if (worlds.some((w) => w.name === ARESRIA_WORLD)) return worlds;
+export function ensureAresriaWorld(
+  worlds: WorldMeta[],
+  now = new Date().toISOString(),
+  characterWorld: string = ARESRIA_WORLD
+): WorldMeta[] {
+  const worldName = String(characterWorld || ARESRIA_WORLD).trim() || ARESRIA_WORLD;
+  if (worlds.some((w) => w.name === worldName)) return worlds;
   const color = WORLD_COLOR_PALETTE[worlds.length % WORLD_COLOR_PALETTE.length]!;
   const id =
     typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
       ? crypto.randomUUID()
-      : `world-${Date.now()}`;
+      : "world-" + Date.now();
   const w: WorldMeta = normalizeWorldLike({
     id,
-    name: ARESRIA_WORLD,
+    name: worldName,
     color,
     system: "generic",
     dmRoster: [],

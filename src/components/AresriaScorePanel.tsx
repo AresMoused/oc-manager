@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   ASSIGN_KEYS,
@@ -28,9 +30,11 @@ function toDraft(s: AresriaScoreState): Draft {
  * 财富 / 名声 / 等级. Saved on the author's own character card.
  */
 export default function AresriaScorePanel({
+  worldId = "aresria",
   slotId,
   compact = false,
 }: {
+  worldId?: string;
   slotId: number;
   compact?: boolean;
 }) {
@@ -45,7 +49,7 @@ export default function AresriaScorePanel({
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await fetch(`/api/aresria/score?id=${slotId}`, { cache: "no-store" });
+      const res = await fetch(aresriaUrl("/api/aresria/score", worldId, { id: slotId }), { cache: "no-store" });
       const j = await res.json().catch(() => ({}));
       if (res.status === 403) {
         setHidden(true);
@@ -98,7 +102,7 @@ export default function AresriaScorePanel({
       const res = await fetch("/api/aresria/score", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: slotId, current: draft.current, assigned: draft.assigned }),
+        body: JSON.stringify(withWorldBody(worldId, { id: slotId, current: draft.current, assigned: draft.assigned })),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {

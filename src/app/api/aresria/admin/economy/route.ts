@@ -6,6 +6,7 @@ import {
   writeGachaEconomyConfigIfRevision,
 } from "@/lib/aresriaGachaEconomyServer";
 import { normalizeEconomyConfig, validateEconomyEdit } from "@/lib/aresriaGachaEconomy";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,12 +17,14 @@ async function requireAdmin() {
 }
 
 /** GET — economy config (admin only). */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     if (!(await requireAdmin())) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    const config = await readGachaEconomyConfig();
+    const worldline = await resolveWorldlineFromRequest(req);
+    const worldId = worldline.id;
+    const config = await readGachaEconomyConfig(worldId);
     return NextResponse.json({ config, revision: config.revision || 0 });
   } catch (e) {
     console.error(e);
@@ -33,7 +36,7 @@ export async function GET() {
 }
 
 /**
- * POST { dailyFreeTenPulls, coinsPerPublish, commit?: boolean, expectedRevision? }
+ * POST { dailyFreeTenPulls, coinsPerPublish, commit?: boolean, expectedRevision?, worldId? }
  * Non-admin → 403. Validates non-negative integers.
  */
 export async function POST(req: NextRequest) {
@@ -42,11 +45,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
     const body = await req.json().catch(() => ({}));
+    const worldline = await resolveWorldlineFromRequest(req, body);
+    const worldId = worldline.id;
     const v = validateEconomyEdit(body.config ?? body);
     if (!v.ok) {
       return NextResponse.json({ error: v.errors[0], errors: v.errors }, { status: 400 });
     }
-    const current = await readGachaEconomyConfig();
+    const current = await readGachaEconomyConfig(worldId);
     const next = normalizeEconomyConfig({
       ...v.config,
       revision: current.revision || 0,
@@ -57,7 +62,7 @@ export async function POST(req: NextRequest) {
     if (typeof body.expectedRevision !== "number") {
       return NextResponse.json({ error: "请先预览再保存" }, { status: 400 });
     }
-    const saved = await writeGachaEconomyConfigIfRevision(body.expectedRevision, next);
+    const saved = await writeGachaEconomyConfigIfRevision(body.expectedRevision, next, worldId);
     if (!saved) {
       return NextResponse.json(
         { error: "conflict", detail: "经济配置已被他人更新，请重新加载后再修改" },

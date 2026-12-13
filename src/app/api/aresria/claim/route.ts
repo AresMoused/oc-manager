@@ -12,20 +12,14 @@ import {
   readAresriaRoster,
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
+import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * POST { id: number }
- * Claim an unclaimed slot. Creates a character under the caller's Aresria world.
- * Concurrent claims: first successful revision write wins; loser gets 409.
- *
- * The character card is created BEFORE the roster write, with a deterministic
- * id per (user, slot). Browsers keep a local copy of the user's characters and
- * save the whole list, so a card that only exists on the server could be
- * overwritten by a later client save; the client reloads its data after a claim
- * to pick the card up. If the roster write loses a race, the card is removed.
+ * POST { id: number, worldId?: string }
+ * Claim an unclaimed slot in the given worldline (default fantasy aresria).
  */
 export async function POST(req: NextRequest) {
   try {
@@ -35,12 +29,24 @@ export async function POST(req: NextRequest) {
     }
     const userId = session.user.id;
     const body = await req.json();
+    let worldline;
+    try {
+      worldline = await resolveWorldlineFromRequest(req, body);
+    } catch (e) {
+      const status = (e as { status?: number })?.status || 500;
+      if (status === 404) {
+        return NextResponse.json({ error: "worldline_not_found" }, { status: 404 });
+      }
+      throw e;
+    }
+    const worldId = worldline.id;
+    const characterWorld = worldline.characterWorld;
     const slotId = Number(body.id);
     if (!Number.isInteger(slotId) || slotId < 1) {
       return NextResponse.json({ error: "id required" }, { status: 400 });
     }
 
-    const roster = await readAresriaRoster();
+    const roster = await readAresriaRoster(worldId);
     const expectedRevision = roster.revision || 0;
     const authorName = displayAuthorName(session.user);
     const row = roster.rows.find((r) => r.id === slotId);
@@ -51,16 +57,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "already_claimed" }, { status: 409 });
     }
 
-    const characterId = `aresria-${slotId}-${createId()}`;
+    const characterId = worldId + "-" + slotId + "-" + createId();
     const character = buildClaimCharacter({
       id: characterId,
       row,
       authorName,
+      characterWorld,
     });
 
-    // 1) Create the card in the caller's private data first
     const userData = await readUserAppData(userId);
-    const worlds = ensureAresriaWorld(userData.worlds || []);
+    const worlds = ensureAresriaWorld(userData.worlds || [], undefined, characterWorld);
     const hadCard = (userData.characters || []).some((c) => c.id === characterId);
     await writeUserAppData(userId, {
       ...userData,
@@ -84,7 +90,6 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    // 2) Exclusivity gate on the public roster
     const claimed = applyClaim(roster, slotId, {
       authorId: userId,
       authorName,
@@ -98,15 +103,13 @@ export async function POST(req: NextRequest) {
     }
     let saved;
     try {
-      saved = await writeAresriaRosterIfRevision(expectedRevision, claimed.roster);
+      saved = await writeAresriaRosterIfRevision(expectedRevision, claimed.roster, worldId);
     } catch (e) {
       await rollback();
       throw e;
     }
     if (!saved) {
-      // Someone else changed the roster first. If it was this same slot claimed
-      // by someone else, roll back. If our own write actually landed, keep it.
-      const after = await readAresriaRoster();
+      const after = await readAresriaRoster(worldId);
       const mine = after.rows.find((r) => r.id === slotId);
       if (mine && mine.authorId === userId && mine.characterId === characterId) {
         saved = after;
@@ -120,10 +123,11 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({
+      row: saved.rows.find((r) => r.id === slotId),
+      character,
       roster: saved,
-      row: saved.rows.find((r) => r.id === slotId) || claimed.row,
-      characterId,
-      characterName: character.name,
+      worldId,
+      characterWorld,
     });
   } catch (e) {
     console.error(e);

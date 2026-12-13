@@ -1,5 +1,7 @@
 "use client";
 
+import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { EventPoolConfig, EventPoolEntry } from "@/lib/aresriaEventPool";
 import type { EventPoolPreview } from "@/lib/aresriaGacha";
@@ -46,7 +48,7 @@ function fromLocalInput(local: string): string | null {
   return new Date(t).toISOString();
 }
 
-export default function AresriaEventPoolPanel() {
+export default function AresriaEventPoolPanel({ worldId }: { worldId: string }) {
   const [config, setConfig] = useState<EventPoolConfig | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [preview, setPreview] = useState<EventPoolPreview | null>(null);
@@ -62,7 +64,7 @@ export default function AresriaEventPoolPanel() {
 
   const load = useCallback(async () => {
     setError("");
-    const res = await fetch("/api/aresria/admin/event-pool", { cache: "no-store" });
+    const res = await fetch(aresriaUrl("/api/aresria/admin/event-pool", worldId), { cache: "no-store" });
     const j = await res.json().catch(() => ({}));
     if (res.status === 403) {
       setError("需要管理员权限。");
@@ -80,7 +82,7 @@ export default function AresriaEventPoolPanel() {
     setNote(j.config?.note || "");
     setStartLocal(toLocalInput(j.config?.startAt || null));
     setEntries(Array.isArray(j.config?.entries) ? j.config.entries : []);
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
     void load();
@@ -111,7 +113,7 @@ export default function AresriaEventPoolPanel() {
       const res = await fetch("/api/aresria/admin/event-pool", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ config: buildPayload(), commit: false }),
+        body: JSON.stringify(withWorldBody(worldId, { config: buildPayload(), commit: false })),
       });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "预览失败");
@@ -133,11 +135,11 @@ export default function AresriaEventPoolPanel() {
       const res = await fetch("/api/aresria/admin/event-pool", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withWorldBody(worldId, {
           config: buildPayload(),
           commit: true,
           expectedRevision: revision,
-        }),
+        })),
       });
       const j = await res.json();
       if (res.status === 409) throw new Error(j.detail || "冲突，请重新加载");

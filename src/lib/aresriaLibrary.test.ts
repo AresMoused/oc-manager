@@ -240,5 +240,5 @@ test("generate route reads the stored library, not the bundled JSON", () => {
   const src = readFileSync(path.join(process.cwd(), "src", "app", "api", "aresria", "admin", "generate", "route.ts"), "utf8");
   assert.ok(src.includes("readAresriaLibrary"));
   assert.ok(!src.includes("aresria-library.json"));
-  assert.equal((src.match(/await readAresriaLibrary\(\)/g) || []).length, 2);
+  assert.equal((src.match(/await readAresriaLibrary\(/g) || []).length, 2);
 });
