@@ -4,19 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { AresriaRosterRow, ClaimStatus } from "@/lib/aresriaRoster";
 import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
-import AresriaBatchPanel from "@/components/AresriaBatchPanel";
 import AresriaLibraryPanel from "@/components/AresriaLibraryPanel";
 import AresriaEventPoolPanel from "@/components/AresriaEventPoolPanel";
 import AresriaEconomyPanel from "@/components/AresriaEconomyPanel";
-import AresriaFilterBar from "@/components/AresriaFilterBar";
-import {
-  EMPTY_FILTER,
-  filterAndSortRows,
-  type RosterFilter,
-  type SortDir,
-  type SortKey,
-} from "@/lib/aresriaView";
-import { useMemo } from "react";
 
 function describe(r: AresriaRosterRow): string {
   return `#${r.id} ${r.race}(${r.raceScore}) / ${r.occupation}(${r.occupationScore}) / ${r.surname}(${r.surnameScore}) 总分 ${r.total} · ${r.status} · 作者 ${r.author || "—"} · 角色卡 ${r.character || "—"} (${r.characterId || "—"})`;
@@ -30,14 +20,8 @@ export default function AresriaAdminView() {
   const [revision, setRevision] = useState(0);
   const [compare, setCompare] = useState("");
   const [error, setError] = useState("");
-  const [all, setAll] = useState<AresriaRosterRow[]>([]);
-  const [browseFilter, setBrowseFilter] = useState("");
   const [confirming, setConfirming] = useState(false);
-  const [checked, setChecked] = useState<number[]>([]);
   const [libraryVersion, setLibraryVersion] = useState(0);
-  const [browseFilters, setBrowseFilters] = useState<RosterFilter>({ ...EMPTY_FILTER });
-  const [browseSortKey, setBrowseSortKey] = useState<SortKey>("id");
-  const [browseSortDir, setBrowseSortDir] = useState<SortDir>("asc");
   const [form, setForm] = useState({
     race: "",
     raceScore: 0,
@@ -67,32 +51,6 @@ export default function AresriaAdminView() {
       if (j && j.isAdmin === false) setError("需要管理员权限（ADMIN_USER_IDS / ADMIN_ROLE_IDS）。");
     });
   }, [refreshRevision]);
-
-  const loadAll = useCallback(async () => {
-    const res = await fetch("/api/aresria/admin?q=", { cache: "no-store" });
-    const j = await res.json().catch(() => ({}));
-    if (res.status === 403) {
-      setError("需要管理员权限。");
-      return;
-    }
-    if (res.ok) {
-      setAll(j.matches || []);
-      if (typeof j.revision === "number") setRevision(j.revision);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadAll();
-  }, [loadAll]);
-
-  const browseRows = useMemo(() => {
-    const f = { ...browseFilters };
-    if (browseFilter.trim() && !f.q) f.q = browseFilter.trim();
-    return filterAndSortRows(all, f, browseSortKey, browseSortDir);
-  }, [all, browseFilters, browseFilter, browseSortKey, browseSortDir]);
-
-  const visibleIds = browseRows.map((r) => r.id);
-  const allVisibleChecked = visibleIds.length > 0 && visibleIds.every((id) => checked.includes(id));
 
   const find = async () => {
     setError("");
@@ -181,7 +139,6 @@ export default function AresriaAdminView() {
     setBefore(j.after);
     setSelected(j.after);
     setRevision(j.roster?.revision || revision + 1);
-    await loadAll();
     setCompare(`已保存这一条。\n${describe(j.after)}`);
   };
 
@@ -346,106 +303,6 @@ export default function AresriaAdminView() {
         </div>
       )}
 
-      <section className="mt-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <h2 className="text-lg font-semibold text-white">全部条目（{all.length}）</h2>
-          <div className="flex gap-2">
-            <input
-              value={browseFilter}
-              onChange={(e) => setBrowseFilter(e.target.value)}
-              placeholder="筛选编号 / 种族 / 职业 / 姓氏 / 作者"
-              className="bg-[#111] border border-neutral-700 rounded-lg px-3 py-1.5 text-sm"
-            />
-            <button type="button" onClick={() => void loadAll()} className="text-sm px-3 py-1.5 rounded-lg border border-neutral-700 text-neutral-300">
-              刷新
-            </button>
-          </div>
-        </div>
-        <AresriaFilterBar
-          filter={browseFilters}
-          onFilter={setBrowseFilters}
-          sortKey={browseSortKey}
-          sortDir={browseSortDir}
-          onSortKey={setBrowseSortKey}
-          onSortDir={setBrowseSortDir}
-          matched={browseRows.length}
-          total={all.length}
-        />
-        <p className="text-xs text-neutral-500 mb-2">已勾选 {checked.length} 条，用于下方批量修改。</p>
-        <div className="overflow-x-auto max-h-[480px] overflow-y-auto rounded-xl border border-neutral-800">
-          <table className="w-full text-sm">
-            <thead className="bg-neutral-900/80 text-neutral-400 sticky top-0">
-              <tr>
-                <th className="px-2 py-2">
-                  <input
-                    type="checkbox"
-                    aria-label="全选当前筛选出的条目"
-                    checked={allVisibleChecked}
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setChecked((prev) => Array.from(new Set([...prev, ...visibleIds])));
-                      } else {
-                        setChecked((prev) => prev.filter((id) => !visibleIds.includes(id)));
-                      }
-                    }}
-                  />
-                </th>
-                {["编号", "种族", "职业", "姓氏", "出身总分", "认领状态", "作者", ""].map((h) => (
-                  <th key={h || "edit"} className="text-left font-medium px-2 py-2 whitespace-nowrap">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {browseRows.map((r) => (
-                  <tr
-                    key={r.id}
-                    className={`border-t border-neutral-800/80 hover:bg-neutral-900/40 ${                      selected?.id === r.id ? "bg-violet-950/30" : ""
-                    }`}
-                  >
-                    <td className="px-2 py-1.5">
-                      <input
-                        type="checkbox"
-                        aria-label={`选择 #${r.id}`}
-                        checked={checked.includes(r.id)}
-                        onChange={(e) =>
-                          setChecked((prev) =>
-                            e.target.checked ? [...prev, r.id] : prev.filter((id) => id !== r.id)
-                          )
-                        }
-                      />
-                    </td>
-                    <td className="px-2 py-1.5">{r.id}</td>
-                    <td className="px-2 py-1.5 whitespace-nowrap">{r.race} <span className="text-neutral-500">({r.raceScore})</span></td>
-                    <td className="px-2 py-1.5 whitespace-nowrap">{r.occupation} <span className="text-neutral-500">({r.occupationScore})</span></td>
-                    <td className="px-2 py-1.5 whitespace-nowrap">{r.surname} <span className="text-neutral-500">({r.surnameScore})</span></td>
-                    <td className="px-2 py-1.5">{r.total}</td>
-                    <td className="px-2 py-1.5 whitespace-nowrap">{r.status}</td>
-                    <td className="px-2 py-1.5 whitespace-nowrap text-neutral-400">{r.author || "—"}</td>
-                    <td className="px-2 py-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          fill(r);
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }}
-                        className="text-xs px-2 py-0.5 rounded border border-violet-700 text-violet-200"
-                      >
-                        编辑
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <AresriaBatchPanel
-        selectedIds={checked}
-        onSaved={() => void loadAll()}
-        onClearSelection={() => setChecked([])}
-      />
-
       <div className="mb-6">
         <AresriaEventPoolPanel />
       </div>
@@ -456,7 +313,7 @@ export default function AresriaAdminView() {
 
       <AresriaLibraryPanel onSaved={() => setLibraryVersion((v) => v + 1)} />
 
-      <AresriaGeneratePanel onAppended={() => void loadAll()} libraryVersion={libraryVersion} />
+      <AresriaGeneratePanel libraryVersion={libraryVersion} />
     </div>
   );
 }
