@@ -7,6 +7,7 @@ import AresriaGeneratePanel from "@/components/AresriaGeneratePanel";
 import AresriaBatchPanel from "@/components/AresriaBatchPanel";
 import AresriaLibraryPanel from "@/components/AresriaLibraryPanel";
 import AresriaEventPoolPanel from "@/components/AresriaEventPoolPanel";
+import AresriaEconomyPanel from "@/components/AresriaEconomyPanel";
 import AresriaFilterBar from "@/components/AresriaFilterBar";
 import {
   EMPTY_FILTER,
@@ -447,6 +448,10 @@ export default function AresriaAdminView() {
 
       <div className="mb-6">
         <AresriaEventPoolPanel />
+      </div>
+
+      <div className="mb-6">
+        <AresriaEconomyPanel />
       </div>
 
       <AresriaLibraryPanel onSaved={() => setLibraryVersion((v) => v + 1)} />

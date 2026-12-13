@@ -12,6 +12,8 @@ import {
   isGachaPullCount,
   pickCharacterImage,
   previewCharacterPool,
+  lowerTierWeightsFromLibrary,
+  libraryRarityRates,
   previewEventPool,
   previewImagePool,
   rarityBandDescriptions,
@@ -191,13 +193,23 @@ test("event validate: only claimed; weights > 0", () => {
   assert.equal(good.ok, true);
 });
 
-test("probability preview: character rarity sums ~1; image equal rates; event weights", () => {
+test("probability preview: character WW bases; image equal rates; event weights", () => {
   const cp = previewCharacterPool(lib);
-  const sumR = cp.rarityRates.reduce((a, x) => a + x.rate, 0);
-  assert.ok(Math.abs(sumR - 1) < 1e-6, String(sumR));
+  const ur = cp.rarityRates.find((x) => x.rarity === "UR")!;
+  const ssr = cp.rarityRates.find((x) => x.rarity === "SSR")!;
+  assert.ok(Math.abs(ur.rate - 0.008) < 1e-12);
+  assert.ok(Math.abs(ssr.rate - 0.06) < 1e-12);
+  assert.ok(ur.rule.includes("1.8"));
+  assert.ok(ssr.rule.includes("12"));
+  assert.ok(cp.pityRules.some((r) => r.includes("80")));
+  assert.ok(cp.pityRules.some((r) => r.includes("社群")));
+  const sumLower = cp.lowerTierSplit.reduce((a, x) => a + x.shareOfLower, 0);
+  assert.ok(Math.abs(sumLower - 1) < 1e-9, String(sumLower));
+  const sumAbs = cp.rarityRates.reduce((a, x) => a + x.rate, 0);
+  assert.ok(Math.abs(sumAbs - 1) < 1e-9, String(sumAbs));
   const sumRace = cp.races.reduce((a, x) => a + x.rate, 0);
   assert.ok(Math.abs(sumRace - 1) < 1e-6, String(sumRace));
-  assert.ok(cp.note.includes("组合"));
+  assert.ok(cp.note.includes("稀有度"));
 
   const emptyImg = previewImagePool(seedRoster());
   assert.equal(emptyImg.open, false);
@@ -256,3 +268,23 @@ test("highest rarity and standard gacha color language", () => {
   assert.equal(GACHA_RARITY_STYLE.UR.colorName, "彩虹");
   assert.match(GACHA_REVEAL_FLASH.SSR, /amber|yellow/);
 });
+
+test("character pool: pity hard-forces UR; 10-pull has SSR+ when dry", () => {
+  const lower = lowerTierWeightsFromLibrary(lib);
+  assert.ok(Math.abs(lower.N + lower.R + lower.SR - 1) < 1e-9);
+  const libRates = libraryRarityRates(lib);
+  assert.ok(libRates.N + libRates.R + libRates.SR > 0.5);
+
+  const forced = drawCharacterPool(lib, 1, { seed: 1, pity: { ur: 79, ssr: 0 } });
+  assert.equal(forced.ok, true);
+  if (!forced.ok) return;
+  assert.equal(forced.cards[0]!.rarity, "UR");
+  assert.deepEqual(forced.characterPity, { ur: 0, ssr: 0 });
+
+  const ten = drawCharacterPool(lib, 10, { seed: 42, pity: { ur: 0, ssr: 9 } });
+  assert.equal(ten.ok, true);
+  if (!ten.ok) return;
+  assert.ok(["SSR", "UR"].includes(ten.cards[0]!.rarity));
+  assert.ok(ten.characterPity);
+});
+

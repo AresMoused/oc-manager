@@ -2,11 +2,12 @@
  * Aresria gacha — three real pools + rarity + probability preview helpers.
  *
  * Pools:
- *  - character: new race+occupation+surname from the library (existing draw rules)
+ *  - character: rarity-first (WW-like rates + pity), then library combo in that band
  *  - image: uniform sample of already-claimed character cards
  *  - event: weighted claimed cards from admin event-pool config (after startAt)
  *
- * Pulls never write the roster, never claim, never deduct currency, no pity.
+ * Currency / pity persistence live in aresriaGachaEconomy(+Server).
+ * Pulls never write the roster and never claim.
  */
 
 import {
@@ -30,6 +31,20 @@ import {
   type AresriaRosterRow,
   type ClaimStatus,
 } from "./aresriaRoster";
+import {
+  LOWER_BASE_RATE,
+  SSR_BASE_RATE,
+  SSR_CONSOLIDATED_RATE,
+  SSR_PITY,
+  UR_BASE_RATE,
+  UR_CONSOLIDATED_RATE,
+  UR_HARD_PITY,
+  UR_SOFT_PITY_START,
+  UR_SOFT_PITY_STEP,
+  emptyCharacterPity,
+  rollCharacterRarity,
+  type CharacterPoolPity,
+} from "./aresriaGachaEconomy";
 
 /** Provisional rarity cutoffs by 出身总分. Keep in one place to change later. */
 export const GACHA_RARITY_BANDS = [
@@ -101,6 +116,8 @@ export interface GachaPullResult {
   cards: GachaCard[];
   seed: number;
   count: GachaPullCount;
+  /** Character-pool pity after this draw (other pools leave it unchanged). */
+  characterPity?: CharacterPoolPity;
 }
 
 export type GachaDrawResult = GachaPullResult | { ok: false; error: string };
@@ -197,33 +214,211 @@ function toEphemeralRow(
   });
 }
 
-/** Draw new combinations from the library (same rules as admin generate). */
+/** Library-derived rarity probabilities via independent column product (legacy). */
+export function libraryRarityRates(
+  library: AresriaLibrary
+): Record<GachaRarity, number> {
+  const weights = library.scoreWeights || {};
+  const races = cityPool(library.races);
+  const jobs = cityPool(library.occupations);
+  const surnames = cityPool(library.surnames);
+  const pr = entryProbabilities(races, weights, 1);
+  const pj = entryProbabilities(jobs, weights, 1);
+  const ps = entryProbabilities(surnames, weights, 1);
+  const rarityAcc: Record<GachaRarity, number> = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  for (const r of races) {
+    const prR = pr.get(r) || 0;
+    if (prR <= 0) continue;
+    for (const j of jobs) {
+      const prJ = pj.get(j) || 0;
+      if (prJ <= 0) continue;
+      for (const s of surnames) {
+        const prS = ps.get(s) || 0;
+        if (prS <= 0) continue;
+        const total = Number(r.score) + Number(j.score) + Number(s.score);
+        rarityAcc[rarityForTotal(total)] += prR * prJ * prS;
+      }
+    }
+  }
+  return rarityAcc;
+}
+
+/**
+ * Split the 93.2% lower tier among N/R/SR in proportion to their library-derived
+ * probabilities among N+R+SR. Falls back to equal thirds when the library is empty.
+ */
+export function lowerTierWeightsFromLibrary(
+  library: AresriaLibrary
+): Record<"N" | "R" | "SR", number> {
+  const rates = libraryRarityRates(library);
+  const sum = (rates.N || 0) + (rates.R || 0) + (rates.SR || 0);
+  if (sum <= 0) return { N: 1 / 3, R: 1 / 3, SR: 1 / 3 };
+  return { N: rates.N / sum, R: rates.R / sum, SR: rates.SR / sum };
+}
+
+type WeightedCombo = {
+  race: AresriaLibraryEntry;
+  job: AresriaLibraryEntry;
+  surname: AresriaLibraryEntry;
+  weight: number;
+};
+
+function buildBandCombos(
+  library: AresriaLibrary,
+  rarity: GachaRarity
+): WeightedCombo[] {
+  const weights = library.scoreWeights || {};
+  const races = cityPool(library.races);
+  const jobs = cityPool(library.occupations);
+  const surnames = cityPool(library.surnames);
+  const pr = entryProbabilities(races, weights, 1);
+  const pj = entryProbabilities(jobs, weights, 1);
+  const ps = entryProbabilities(surnames, weights, 1);
+  const band = GACHA_RARITY_BANDS.find((b) => b.rarity === rarity)!;
+  const out: WeightedCombo[] = [];
+  for (const r of races) {
+    const wr = pr.get(r) || 0;
+    if (wr <= 0) continue;
+    for (const j of jobs) {
+      const wj = pj.get(j) || 0;
+      if (wj <= 0) continue;
+      for (const s of surnames) {
+        const ws = ps.get(s) || 0;
+        if (ws <= 0) continue;
+        const total = Number(r.score) + Number(j.score) + Number(s.score);
+        if (total < band.min || total > band.max) continue;
+        out.push({ race: r, job: j, surname: s, weight: wr * wj * ws });
+      }
+    }
+  }
+  return out;
+}
+
+const RARITY_FALLBACK_ORDER: GachaRarity[] = ["UR", "SSR", "SR", "R", "N"];
+
+function nearestBands(target: GachaRarity): GachaRarity[] {
+  const i = RARITY_FALLBACK_ORDER.indexOf(target);
+  const ranked = [...RARITY_FALLBACK_ORDER].sort(
+    (a, b) =>
+      Math.abs(RARITY_FALLBACK_ORDER.indexOf(a) - i) -
+        Math.abs(RARITY_FALLBACK_ORDER.indexOf(b) - i) ||
+      RARITY_FALLBACK_ORDER.indexOf(a) - RARITY_FALLBACK_ORDER.indexOf(b)
+  );
+  return ranked;
+}
+
+function pickWeightedCombo(rng: () => number, combos: WeightedCombo[]): WeightedCombo | null {
+  if (!combos.length) return null;
+  const total = combos.reduce((a, c) => a + c.weight, 0);
+  if (total <= 0) return combos[Math.floor(rng() * combos.length)] || null;
+  let x = rng() * total;
+  for (const c of combos) {
+    x -= c.weight;
+    if (x <= 0) return c;
+  }
+  return combos[combos.length - 1] || null;
+}
+
+/**
+ * Pick a race/occupation/surname combination whose 出身总分 falls in the rarity
+ * band, weighted by the product of library entry probabilities. If the band is
+ * empty, fall back to the nearest available band (never crash).
+ */
+export function pickCombinationForRarity(
+  rng: () => number,
+  library: AresriaLibrary,
+  rarity: GachaRarity
+): { race: AresriaLibraryEntry; job: AresriaLibraryEntry; surname: AresriaLibraryEntry; rarity: GachaRarity } {
+  for (const band of nearestBands(rarity)) {
+    const combos = buildBandCombos(library, band);
+    const picked = pickWeightedCombo(rng, combos);
+    if (picked) {
+      return { race: picked.race, job: picked.job, surname: picked.surname, rarity: band };
+    }
+  }
+  // Absolute last resort: any city entries ignoring band
+  const races = cityPool(library.races);
+  const jobs = cityPool(library.occupations);
+  const surnames = cityPool(library.surnames);
+  if (!races.length || !jobs.length || !surnames.length) {
+    throw new Error("资料库没有可用的种族/职业/姓氏");
+  }
+  const race = races[Math.floor(rng() * races.length)]!;
+  const job = jobs[Math.floor(rng() * jobs.length)]!;
+  const surname = surnames[Math.floor(rng() * surnames.length)]!;
+  const total = Number(race.score) + Number(job.score) + Number(surname.score);
+  return { race, job, surname, rarity: rarityForTotal(total) };
+}
+
+export interface DrawCharacterPoolOptions {
+  seed?: number;
+  pity?: CharacterPoolPity;
+}
+
+/**
+ * Character creation pool: roll rarity with WW-like rates + pity, then pick a
+ * library combination in that 出身总分 band.
+ */
 export function drawCharacterPool(
   library: AresriaLibrary,
   count: GachaPullCount,
-  seed?: number
+  seedOrOpts?: number | DrawCharacterPoolOptions
 ): GachaDrawResult {
   if (!isGachaPullCount(count)) {
     return { ok: false, error: "抽取次数只能是 1 或 10" };
   }
-  const actual = actualSeed(seed);
+  const opts: DrawCharacterPoolOptions =
+    typeof seedOrOpts === "number" || seedOrOpts === undefined
+      ? { seed: seedOrOpts }
+      : seedOrOpts || {};
+  const actual = actualSeed(opts.seed);
   const rng = mulberry32(actual);
-  const weights = library.scoreWeights || {};
   const races = cityPool(library.races);
   const jobs = cityPool(library.occupations);
   const surnames = cityPool(library.surnames);
   if (!races.length) return { ok: false, error: "资料库没有可用的种族" };
   if (!jobs.length) return { ok: false, error: "资料库没有可用的职业" };
   if (!surnames.length) return { ok: false, error: "资料库没有可用的姓氏" };
-  try {
-    const rc = drawColumnConstrained(rng, races, weights, count);
-    const jc = drawColumnConstrained(rng, jobs, weights, count);
-    const sc = drawColumnConstrained(rng, surnames, weights, count);
-    const cards: GachaCard[] = [];
-    for (let i = 0; i < count; i++) {
-      cards.push(rosterRowToGachaCard(toEphemeralRow(rc[i]!, jc[i]!, sc[i]!), "character"));
+
+  const lower = lowerTierWeightsFromLibrary(library);
+  let pity = { ...(opts.pity || emptyCharacterPity()) };
+  const cards: GachaCard[] = [];
+  const bandCache = new Map<GachaRarity, WeightedCombo[]>();
+  const comboFromCache = (rarity: GachaRarity) => {
+    for (const band of nearestBands(rarity)) {
+      let combos = bandCache.get(band);
+      if (!combos) {
+        combos = buildBandCombos(library, band);
+        bandCache.set(band, combos);
+      }
+      const picked = pickWeightedCombo(rng, combos);
+      if (picked) {
+        return { race: picked.race, job: picked.job, surname: picked.surname, rarity: band };
+      }
     }
-    return { ok: true, pool: "character", cards, seed: actual, count };
+    return pickCombinationForRarity(rng, library, rarity);
+  };
+  try {
+    for (let i = 0; i < count; i++) {
+      const rolled = rollCharacterRarity(rng, pity, lower);
+      pity = rolled.pity;
+      const combo = comboFromCache(rolled.rarity);
+      const card = rosterRowToGachaCard(
+        toEphemeralRow(combo.race, combo.job, combo.surname),
+        "character"
+      );
+      // Prefer combination band when fallback had to leave the rolled rarity.
+      card.rarity = combo.rarity === rolled.rarity ? rolled.rarity : combo.rarity;
+      cards.push(card);
+    }
+    return {
+      ok: true,
+      pool: "character",
+      cards,
+      seed: actual,
+      count,
+      characterPity: pity,
+    };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "角色创作卡池抽取失败" };
   }
@@ -417,7 +612,12 @@ export interface PoolRarityRate {
 export interface CharacterPoolPreview {
   pool: "character";
   note: string;
+  /** Soft/hard pity rules shown in the UI. */
+  pityRules: string[];
+  /** Published base + consolidated rates (not library-derived rarity totals). */
   rarityRates: PoolRarityRate[];
+  /** N/R/SR share of the 93.2% lower tier (library-derived proportions). */
+  lowerTierSplit: { rarity: "N" | "R" | "SR"; shareOfLower: number; absoluteBase: number }[];
   races: PoolEntryRate[];
   occupations: PoolEntryRate[];
   surnames: PoolEntryRate[];
@@ -463,9 +663,9 @@ function sortedRates(list: PoolEntryRate[]): PoolEntryRate[] {
 
 /**
  * Character-creation preview:
- * - Per-entry draw probabilities via entryProbabilities (same as generate).
- * - Rarity = P(total in band) over independent race×occupation×surname product.
- * Does not enumerate every triple in the UI — only column rates + rarity totals.
+ * - Rarity rows use WW-like base rates (UR 0.8%, SSR 6%, lower 93.2% split).
+ * - Shows consolidated 1.8% / 12% and pity rules (soft pity = community estimate).
+ * - Column tables are library entry weights used after rarity is chosen.
  */
 export function previewCharacterPool(library: AresriaLibrary): CharacterPoolPreview {
   const weights = library.scoreWeights || {};
@@ -475,26 +675,65 @@ export function previewCharacterPool(library: AresriaLibrary): CharacterPoolPrev
   const pr = entryProbabilities(races, weights, 1);
   const pj = entryProbabilities(jobs, weights, 1);
   const ps = entryProbabilities(surnames, weights, 1);
+  const lower = lowerTierWeightsFromLibrary(library);
 
-  const rarityAcc: Record<GachaRarity, number> = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
-  for (const r of races) {
-    const prR = pr.get(r) || 0;
-    if (prR <= 0) continue;
-    for (const j of jobs) {
-      const prJ = pj.get(j) || 0;
-      if (prJ <= 0) continue;
-      for (const s of surnames) {
-        const prS = ps.get(s) || 0;
-        if (prS <= 0) continue;
-        const total = Number(r.score) + Number(j.score) + Number(s.score);
-        rarityAcc[rarityForTotal(total)] += prR * prJ * prS;
-      }
-    }
-  }
+  const rarityRates: PoolRarityRate[] = [
+    {
+      rarity: "UR",
+      rate: UR_BASE_RATE,
+      rule:
+        "五星基础 " +
+        (UR_BASE_RATE * 100).toFixed(1) +
+        "%；综合约 " +
+        (UR_CONSOLIDATED_RATE * 100).toFixed(1) +
+        "%（含保底）",
+    },
+    {
+      rarity: "SSR",
+      rate: SSR_BASE_RATE,
+      rule:
+        "四星基础 " +
+        (SSR_BASE_RATE * 100).toFixed(1) +
+        "%；综合约 " +
+        (SSR_CONSOLIDATED_RATE * 100).toFixed(1) +
+        "%（含十连保底）",
+    },
+    {
+      rarity: "SR",
+      rate: LOWER_BASE_RATE * lower.SR,
+      rule: "与 R/N 共占余下 " + (LOWER_BASE_RATE * 100).toFixed(1) + "%，按资料库比例分配",
+    },
+    {
+      rarity: "R",
+      rate: LOWER_BASE_RATE * lower.R,
+      rule: "与 SR/N 共占余下 " + (LOWER_BASE_RATE * 100).toFixed(1) + "%，按资料库比例分配",
+    },
+    {
+      rarity: "N",
+      rate: LOWER_BASE_RATE * lower.N,
+      rule: "与 SR/R 共占余下 " + (LOWER_BASE_RATE * 100).toFixed(1) + "%，按资料库比例分配",
+    },
+  ];
 
-  const rarityRates = emptyRarityRates().map((x) => ({
-    ...x,
-    rate: rarityAcc[x.rarity] || 0,
+  const pityRules = [
+    "UR（五星）硬保底：" + UR_HARD_PITY + " 抽内必出",
+    "UR 软保底（社群估计，非官方公布）：第 1–" +
+      (UR_SOFT_PITY_START - 1) +
+      " 抽维持 " +
+      (UR_BASE_RATE * 100).toFixed(1) +
+      "%，自第 " +
+      UR_SOFT_PITY_START +
+      " 抽起大约每抽 +" +
+      (UR_SOFT_PITY_STEP * 100).toFixed(0) +
+      "%",
+    "SSR（四星）及以上：每 " + SSR_PITY + " 抽必出（UR 也算满足）",
+    "本卡池无 UP / 50/50：每次都是新的资料库组合",
+  ];
+
+  const lowerTierSplit = (["SR", "R", "N"] as const).map((rarity) => ({
+    rarity,
+    shareOfLower: lower[rarity],
+    absoluteBase: LOWER_BASE_RATE * lower[rarity],
   }));
 
   const toCol = (
@@ -518,8 +757,11 @@ export function previewCharacterPool(library: AresriaLibrary): CharacterPoolPrev
 
   return {
     pool: "character",
-    note: "每次抽取会独立抽出种族、职业、姓氏各一项组成一条结果；下方列出各列自身抽取概率与组合稀有度概率，不枚举全部组合。",
+    note:
+      "先按二游式稀有度概率（含保底）抽出稀有度，再在对应出身总分段内按资料库权重抽取种族·职业·姓氏组合。下方列权重是选定稀有度后的组合参考，不是旧的独立列边际概率。",
+    pityRules,
     rarityRates,
+    lowerTierSplit,
     races: toCol("race", races, pr),
     occupations: toCol("occupation", jobs, pj),
     surnames: toCol("surname", surnames, ps),

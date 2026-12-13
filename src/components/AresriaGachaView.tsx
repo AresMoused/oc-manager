@@ -34,6 +34,18 @@ interface HistoryEntry {
   seed: number;
 }
 
+interface WalletInfo {
+  coins: number;
+  freeTenPullsRemaining: number;
+  dailyFreeTenPulls: number;
+  coinsPerPublish: number;
+  freeTenPullsDate: string;
+  characterPity: { ur: number; ssr: number };
+  coinName: string;
+  coinsPerPull: number;
+  coinsPerTenPull: number;
+}
+
 function pct(rate: number): string {
   if (!Number.isFinite(rate) || rate <= 0) return "0%";
   const p = rate * 100;
@@ -210,6 +222,25 @@ function PreviewPanel({
   return (
     <div className="space-y-4 text-sm">
       <p className="text-neutral-300">{preview.note}</p>
+      {preview.pool === "character" && "pityRules" in preview && Array.isArray(preview.pityRules) && (
+        <ul className="list-disc space-y-1 rounded-lg border border-amber-900/50 bg-amber-950/20 px-5 py-2 text-amber-100/90">
+          {preview.pityRules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+      )}
+      {preview.pool === "character" && "lowerTierSplit" in preview && Array.isArray(preview.lowerTierSplit) && (
+        <div className="rounded-lg border border-neutral-700 px-3 py-2 text-xs text-neutral-400">
+          <p className="mb-1 font-medium text-neutral-300">低稀有度（N/R/SR）在 93.2% 内的资料库比例</p>
+          <div className="flex flex-wrap gap-3">
+            {preview.lowerTierSplit.map((x) => (
+              <span key={x.rarity}>
+                {x.rarity}: {(x.shareOfLower * 100).toFixed(2)}% 段内 · 基础约 {(x.absoluteBase * 100).toFixed(2)}%
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
       {"closedReason" in preview && preview.closedReason && (
         <div className="rounded-lg border border-amber-800/60 bg-amber-950/30 px-3 py-2 text-amber-100">
           {preview.closedReason}
@@ -336,6 +367,7 @@ export default function AresriaGachaView() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [bands] = useState(() => rarityBandDescriptions());
   const [isAdmin, setIsAdmin] = useState(false);
+  const [wallet, setWallet] = useState<WalletInfo | null>(null);
   const skipRef = useRef(false);
   const timers = useRef<number[]>([]);
 
@@ -370,6 +402,7 @@ export default function AresriaGachaView() {
       if (!res.ok) throw new Error(j.error || "加载失败");
       if (Array.isArray(j.pools)) setPools(j.pools);
       setPreview(j.preview || null);
+      if (j.wallet) setWallet(j.wallet as WalletInfo);
     } catch (e) {
       setError(e instanceof Error ? e.message : "加载几率预览失败");
     } finally {
@@ -441,6 +474,7 @@ export default function AresriaGachaView() {
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "抽取失败");
       const nextCards = j.cards as GachaCard[];
+      if (j.wallet) setWallet(j.wallet as WalletInfo);
       setHistory((h) =>
         [
           {
@@ -545,6 +579,33 @@ export default function AresriaGachaView() {
       {error && (
         <div className="mb-3 rounded-lg border border-rose-800 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">
           {error}
+        </div>
+      )}
+
+      {wallet && (
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-800/40 bg-[#0c1410] px-4 py-3 text-sm">
+          <div>
+            <span className="text-neutral-400">{wallet.coinName}</span>{" "}
+            <span className="font-mono text-lg font-semibold text-emerald-200">{wallet.coins}</span>
+          </div>
+          <div className="text-neutral-400">
+            今日免费十连{" "}
+            <span className="font-mono text-amber-200">
+              {wallet.freeTenPullsRemaining}/{wallet.dailyFreeTenPulls}
+            </span>
+            <span className="ml-2 text-[11px] text-neutral-500">香港日 {wallet.freeTenPullsDate}</span>
+          </div>
+          <div className="text-xs text-neutral-500">
+            单抽 {wallet.coinsPerPull} 币 · 十连 {wallet.coinsPerTenPull} 币（优先消耗免费十连）
+          </div>
+          <div className="text-xs text-neutral-500">
+            发布到 Aresria 获得 {wallet.coinsPerPublish} 币/角色
+          </div>
+          {activePool === "character" && (
+            <div className="text-xs text-violet-300/90">
+              角色池保底：UR 垫 {wallet.characterPity.ur}/80 · SSR+ 垫 {wallet.characterPity.ssr}/10
+            </div>
+          )}
         </div>
       )}
 
@@ -668,7 +729,7 @@ export default function AresriaGachaView() {
               <div className="relative z-10 mt-4 flex flex-wrap items-end justify-between gap-3">
                 <p className="max-w-sm text-xs text-amber-950/70">
                   {activePool === "character"
-                    ? "角色创作卡池每次生成新的种族·职业·姓氏组合，仅占位图，不创建角色卡。"
+                    ? "角色创作卡池按二游式稀有度与保底抽取新组合，仅占位图，不创建角色卡。"
                     : activePool === "image"
                       ? "图片创作卡池从已认领角色卡抽取；有图则显示，抽卡结束后可按权限打开角色卡。"
                       : "活动限定卡池由管理员设定开始时间与各角色出现权重。"}
@@ -676,19 +737,33 @@ export default function AresriaGachaView() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={pulling || !poolOpen}
+                    disabled={pulling || !poolOpen || (wallet != null && wallet.coins < (wallet.coinsPerPull || 1))}
                     onClick={() => void pull(1)}
                     className="rounded-full bg-gradient-to-b from-white to-amber-100 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg ring-2 ring-amber-700/40 disabled:opacity-50"
                   >
                     抽取 1 次
+                    <span className="ml-1 text-[11px] font-medium opacity-70">
+                      ({wallet?.coinsPerPull ?? 1}币)
+                    </span>
                   </button>
                   <button
                     type="button"
-                    disabled={pulling || !poolOpen}
+                    disabled={
+                      pulling ||
+                      !poolOpen ||
+                      (wallet != null &&
+                        wallet.freeTenPullsRemaining <= 0 &&
+                        wallet.coins < (wallet.coinsPerTenPull || 10))
+                    }
                     onClick={() => void pull(10)}
                     className="rounded-full bg-gradient-to-b from-rose-400 to-amber-400 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg ring-2 ring-rose-700/30 disabled:opacity-50"
                   >
                     抽取 10 次
+                    <span className="ml-1 text-[11px] font-medium opacity-70">
+                      {wallet && wallet.freeTenPullsRemaining > 0
+                        ? "(免费)"
+                        : "(" + String(wallet?.coinsPerTenPull ?? 10) + "币)"}
+                    </span>
                   </button>
                 </div>
               </div>

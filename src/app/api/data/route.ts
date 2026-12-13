@@ -7,9 +7,37 @@ import {
 } from "@/lib/serverStore";
 import { mergeAresriaServerState } from "@/lib/aresriaMerge";
 import type { Character } from "@/lib/types";
+import {
+  applyPublishRewards,
+} from "@/lib/aresriaGachaEconomy";
+import {
+  readGachaEconomyConfig,
+  readUserGachaState,
+  writeUserGachaStateIfRevision,
+} from "@/lib/aresriaGachaEconomyServer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+/**
+ * Server-side 凑币 grant when a character first appears in the Aresria world.
+ * Wallet lives outside the client-owned character list; stale clients cannot mint.
+ */
+async function syncAresriaPublishRewards(userId: string, characters: Character[]) {
+  const config = await readGachaEconomyConfig();
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const state = await readUserGachaState(userId);
+    const result = applyPublishRewards(state, config, characters);
+    const unchanged =
+      result.granted === 0 &&
+      result.newlyRewardedIds.length === 0 &&
+      result.state.publishInitialized === state.publishInitialized &&
+      result.state.rewardedCharacterIds.length === state.rewardedCharacterIds.length;
+    if (unchanged) return;
+    const saved = await writeUserGachaStateIfRevision(userId, state.revision, result.state);
+    if (saved) return;
+  }
+}
 
 /** GET current user's dataset */
 export async function GET() {
@@ -51,14 +79,16 @@ export async function PUT(req: NextRequest) {
       return mergeAresriaServerState(incoming, current.characters || [], deletedIds);
     };
     if (body.replace === true) {
+      const characters = await mergeChars(body.characters);
       const data = await writeUserAppData(userId, {
-        characters: await mergeChars(body.characters),
+        characters,
         worlds: body.worlds || [],
         catalog: body.catalog || {},
         lore: body.lore || {},
         storyboards: body.storyboards || [],
         updatedAt: new Date().toISOString(),
       });
+      await syncAresriaPublishRewards(userId, data.characters || []);
       return NextResponse.json(data);
     }
     const partial: Record<string, unknown> = {};
@@ -68,6 +98,9 @@ export async function PUT(req: NextRequest) {
     if ("lore" in body) partial.lore = body.lore;
     if ("storyboards" in body) partial.storyboards = body.storyboards;
     const data = await patchUserAppData(userId, partial);
+    if ("characters" in body) {
+      await syncAresriaPublishRewards(userId, data.characters || []);
+    }
     return NextResponse.json(data);
   } catch (e) {
     console.error(e);
