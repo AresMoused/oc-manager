@@ -12,6 +12,7 @@ import {
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +36,10 @@ export async function GET(req: NextRequest) {
       revision: roster.revision || 0,
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "find failed" },
@@ -109,6 +114,10 @@ export async function PATCH(req: NextRequest) {
       roster: saved,
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "admin edit failed" },

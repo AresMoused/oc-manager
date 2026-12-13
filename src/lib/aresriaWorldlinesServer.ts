@@ -3,7 +3,7 @@
  */
 import { promises as fs } from "fs";
 import path from "path";
-import { isR2Configured, r2GetJson, r2PutJson } from "@/lib/r2";
+import { isR2Configured, r2Exists, r2GetJson, r2PutJson } from "@/lib/r2";
 import {
   FANTASY_WORLDLINE_ID,
   createWorldlineInCatalog,
@@ -11,6 +11,11 @@ import {
   emptyCatalog,
   findWorldline,
   normalizeCatalog,
+  normalizeRetiredEntry,
+  usedWorldNumbers,
+  worldlineIdForNumber,
+  WORLD_NUMBER_MIN,
+  WORLD_NUMBER_MAX,
   type CreateWorldlineInput,
   type DeleteWorldlineInput,
   type GachaWorldline,
@@ -95,6 +100,34 @@ export async function requireWorldline(worldId: string): Promise<GachaWorldline>
   return w;
 }
 
+const STORAGE_FILES = ["library.json", "roster.json", "event-pool.json", "gacha-economy.json"];
+
+async function localExists(fp: string): Promise<boolean> {
+  try {
+    await fs.access(fp);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** True if any gacha file (including per-user wallets) exists for this worldline id. */
+export async function worldlineStorageExists(worldId: string): Promise<boolean> {
+  const scope = resolveGachaStorageScope(worldId);
+  if (scope.isLegacyAresria) return true;
+  if (isR2Configured()) {
+    for (const f of STORAGE_FILES) {
+      if (await r2Exists(scopeR2Key(scope, f))) return true;
+    }
+    return false;
+  }
+  if (await localExists(scope.localDir)) return true;
+  for (const f of STORAGE_FILES) {
+    if (await localExists(scopeLocalFile(scope, f))) return true;
+  }
+  return false;
+}
+
 async function readSeedLibrary(): Promise<StoredLibrary> {
   const seedPath = path.join(process.cwd(), "aresria", "library", "aresria-library.json");
   const raw = await fs.readFile(seedPath, "utf8");
@@ -143,20 +176,21 @@ export async function bootstrapWorldlineStorage(
     updatedAt: now,
   };
 
-  async function ensureJson(r2Key: string, localFile: string, data: unknown) {
-    if (isR2Configured()) {
-      const existing = await r2GetJson(r2Key);
-      if (!existing) await r2PutJson(r2Key, data);
-    } else {
-      const existing = await readLocalJson(localFile);
-      if (!existing) await writeLocal(localFile, data);
-    }
+  // A freshly numbered world must start clean. Leftover files (e.g. from a world
+  // deleted before numbers were retired) are never inherited.
+  if (await worldlineStorageExists(worldline.id)) {
+    throw new Error("worldline storage already exists for " + worldline.id);
   }
 
-  await ensureJson(libKey, scopeLocalFile(scope, "library.json"), library);
-  await ensureJson(rosterKey, scopeLocalFile(scope, "roster.json"), roster);
-  await ensureJson(eventKey, scopeLocalFile(scope, "event-pool.json"), eventPool);
-  await ensureJson(econKey, scopeLocalFile(scope, "gacha-economy.json"), economy);
+  async function putJson(r2Key: string, localFile: string, data: unknown) {
+    if (isR2Configured()) await r2PutJson(r2Key, data);
+    else await writeLocal(localFile, data);
+  }
+
+  await putJson(libKey, scopeLocalFile(scope, "library.json"), library);
+  await putJson(rosterKey, scopeLocalFile(scope, "roster.json"), roster);
+  await putJson(eventKey, scopeLocalFile(scope, "event-pool.json"), eventPool);
+  await putJson(econKey, scopeLocalFile(scope, "gacha-economy.json"), economy);
 }
 
 export async function createWorldline(
@@ -165,20 +199,36 @@ export async function createWorldline(
   | { ok: true; worldline: GachaWorldline; catalog: GachaWorldlineCatalog }
   | { ok: false; error: string; status?: number }
 > {
-  const current = await readWorldlineCatalog();
+  let current = await readWorldlineCatalog();
   if (
     typeof input.expectedRevision === "number" &&
     (current.revision || 0) !== input.expectedRevision
   ) {
     return { ok: false, error: "conflict", status: 409 };
   }
-  const created = createWorldlineInCatalog(current, input);
-  if (!created.ok) return { ok: false, error: created.error, status: 400 };
-  // createWorldlineInCatalog already bumped revision; write as-is
-  const saved = await writeWorldlineCatalog(created.catalog);
-  const worldline = saved.worldlines.find((w) => w.id === created.worldline.id)!;
-  await bootstrapWorldlineStorage(worldline);
-  return { ok: true, worldline, catalog: saved };
+  // createWorldlineInCatalog already bumps revision; write as-is.
+  let working = current;
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const created = createWorldlineInCatalog(working, input);
+    if (!created.ok) return { ok: false, error: created.error, status: 400 };
+    const worldline = created.worldline;
+    // Leftover storage from a world deleted before numbers were retired:
+    // retire that number and draw again, so old data is never inherited.
+    if (await worldlineStorageExists(worldline.id)) {
+      working = {
+        ...working,
+        retired: [
+          ...(working.retired || []),
+          normalizeRetiredEntry(worldline),
+        ],
+      };
+      continue;
+    }
+    const saved = await writeWorldlineCatalog(created.catalog);
+    await bootstrapWorldlineStorage(worldline);
+    return { ok: true, worldline, catalog: saved };
+  }
+  return { ok: false, error: "无法分配世界号，请重试", status: 409 };
 }
 
 export async function deleteWorldline(
@@ -197,8 +247,8 @@ export async function deleteWorldline(
   const deleted = deleteWorldlineFromCatalog(current, input);
   if (!deleted.ok) return deleted;
   const saved = await writeWorldlineCatalog(deleted.catalog);
-  // Best-effort: leave orphan storage; wiping R2 from here is risky.
-  // Admin can recreate a different number; same id won't be reused (number-based ids).
+  // Stored files are left in place; the number is retired in the catalog so it is
+  // never reassigned and the old data can never be inherited by a new world.
   return { ok: true, removed: deleted.removed, catalog: saved };
 }
 

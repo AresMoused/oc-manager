@@ -32,6 +32,7 @@ import {
   type GachaPullCount,
 } from "@/lib/aresriaGacha";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -141,6 +142,10 @@ export async function GET(req: NextRequest) {
         "三个卡池共用凑币与每日免费十连。角色创作卡池按二游式稀有度与保底抽取；抽卡不写入名单、不认领。",
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "failed" },
@@ -251,6 +256,10 @@ export async function POST(req: NextRequest) {
       { status: 409 }
     );
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "draw failed" },

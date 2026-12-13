@@ -139,3 +139,32 @@ test("walletPublicView refreshes free pulls for display", () => {
   assert.equal(view.coins, 12);
   assert.equal(view.coinName, "凑币");
 });
+
+test("publish rewards are per worldline: each world pays only its own characters", () => {
+  const cfg = normalizeEconomyConfig({ coinsPerPublish: 100, dailyFreeTenPulls: 1 });
+  const chars = [
+    { id: "a-old", world: "Aresria" },
+    { id: "b-old", world: "星海" },
+  ];
+  // First sync of each world's wallet grandfathers characters already in that world.
+  const fa = applyPublishRewards(emptyUserGachaState(), cfg, chars, new Date(), "Aresria");
+  const fb = applyPublishRewards(emptyUserGachaState(), cfg, chars, new Date(), "星海");
+  assert.equal(fa.granted, 0);
+  assert.equal(fb.granted, 0);
+  assert.deepEqual(fa.state.rewardedCharacterIds, ["a-old"]);
+  assert.deepEqual(fb.state.rewardedCharacterIds, ["b-old"]);
+
+  const later = [...chars, { id: "a-new", world: "Aresria" }, { id: "b-new", world: "星海" }];
+  const pa = applyPublishRewards(fa.state, cfg, later, new Date(), "Aresria");
+  const pb = applyPublishRewards(fb.state, cfg, later, new Date(), "星海");
+  assert.equal(pa.granted, 100);
+  assert.deepEqual(pa.newlyRewardedIds, ["a-new"]);
+  assert.equal(pb.granted, 100);
+  assert.deepEqual(pb.newlyRewardedIds, ["b-new"]);
+  assert.equal(pa.state.coins, 100);
+  assert.equal(pb.state.coins, 100);
+
+  // Publishing again pays nothing more in either world.
+  assert.equal(applyPublishRewards(pa.state, cfg, later, new Date(), "Aresria").granted, 0);
+  assert.equal(applyPublishRewards(pb.state, cfg, later, new Date(), "星海").granted, 0);
+});

@@ -13,6 +13,7 @@ import {
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -86,6 +87,10 @@ export async function POST(req: NextRequest) {
           characters: (cur.characters || []).filter((c) => c.id !== characterId),
         });
       } catch (e) {
+        {
+          const missing = worldlineNotFoundResponse(e);
+          if (missing) return missing;
+        }
         console.error("aresria claim rollback failed", e);
       }
     };
@@ -105,6 +110,10 @@ export async function POST(req: NextRequest) {
     try {
       saved = await writeAresriaRosterIfRevision(expectedRevision, claimed.roster, worldId);
     } catch (e) {
+      {
+        const missing = worldlineNotFoundResponse(e);
+        if (missing) return missing;
+      }
       await rollback();
       throw e;
     }
@@ -130,6 +139,10 @@ export async function POST(req: NextRequest) {
       characterWorld,
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "claim failed" },

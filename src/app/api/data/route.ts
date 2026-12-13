@@ -15,27 +15,47 @@ import {
   readUserGachaState,
   writeUserGachaStateIfRevision,
 } from "@/lib/aresriaGachaEconomyServer";
+import { readWorldlineCatalog } from "@/lib/aresriaWorldlinesServer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Server-side 凑币 grant when a character first appears in the Aresria world.
- * Wallet lives outside the client-owned character list; stale clients cannot mint.
+ * Server-side 凑币 grant when a character first appears in a gacha worldline's
+ * character world. Runs once per current worldline, against that worldline's own
+ * wallet, matching only that worldline's characterWorld. Wallet lives outside the
+ * client-owned character list; stale clients cannot mint.
  */
-async function syncAresriaPublishRewards(userId: string, characters: Character[]) {
-  const config = await readGachaEconomyConfig();
+async function syncWorldlinePublishRewards(
+  userId: string,
+  worldId: string,
+  characterWorld: string,
+  characters: Character[]
+) {
+  const config = await readGachaEconomyConfig(worldId);
   for (let attempt = 0; attempt < 8; attempt++) {
-    const state = await readUserGachaState(userId);
-    const result = applyPublishRewards(state, config, characters);
+    const state = await readUserGachaState(userId, worldId);
+    const result = applyPublishRewards(state, config, characters, new Date(), characterWorld);
     const unchanged =
       result.granted === 0 &&
       result.newlyRewardedIds.length === 0 &&
       result.state.publishInitialized === state.publishInitialized &&
       result.state.rewardedCharacterIds.length === state.rewardedCharacterIds.length;
     if (unchanged) return;
-    const saved = await writeUserGachaStateIfRevision(userId, state.revision, result.state);
+    const saved = await writeUserGachaStateIfRevision(userId, state.revision, result.state, worldId);
     if (saved) return;
+  }
+}
+
+async function syncAresriaPublishRewards(userId: string, characters: Character[]) {
+  const catalog = await readWorldlineCatalog();
+  for (const w of catalog.worldlines) {
+    try {
+      await syncWorldlinePublishRewards(userId, w.id, w.characterWorld, characters);
+    } catch (e) {
+      // One world's wallet failing must not block the others or the save itself.
+      console.error("publish reward sync failed for worldline", w.id, e);
+    }
   }
 }
 
