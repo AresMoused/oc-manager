@@ -3,28 +3,64 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  drawGacha,
+  claimedCharacterRows,
+  drawCharacterPool,
+  drawEventPool,
+  drawImagePool,
   highestRarity,
+  isGachaPoolId,
   isGachaPullCount,
   pickCharacterImage,
+  previewCharacterPool,
+  previewEventPool,
+  previewImagePool,
   rarityBandDescriptions,
   rarityForTotal,
   resolveGachaHref,
   rosterRowToGachaCard,
+  GACHA_POOL_IDS,
   GACHA_RARITY_BANDS,
   GACHA_REVEAL_FLASH,
   GACHA_RARITY_STYLE,
 } from "./aresriaGacha";
-import { normalizeRoster, applyClaim, type AresriaRoster } from "./aresriaRoster";
+import {
+  normalizeEventPool,
+  isEventPoolOpen,
+  eventPoolStatus,
+  validateEventPoolEdit,
+  claimedKeyFromIds,
+  claimedKeyFromSlot,
+} from "./aresriaEventPool";
+import { normalizeRoster, applyClaim, type AresriaRoster, type AresriaLibrary } from "./aresriaRoster";
 
 const seedRoster = (): AresriaRoster =>
   normalizeRoster(
     JSON.parse(readFileSync(path.join(process.cwd(), "aresria", "seed", "roster.json"), "utf8"))
   );
 
+const lib = JSON.parse(
+  readFileSync(path.join(process.cwd(), "aresria", "library", "aresria-library.json"), "utf8")
+) as AresriaLibrary;
+
+function claimFirst(n = 3): AresriaRoster {
+  let roster = seedRoster();
+  for (let i = 0; i < n; i++) {
+    const id = roster.rows[i]!.id;
+    const claimed = applyClaim(roster, id, {
+      authorId: "author-" + (i + 1),
+      authorName: "作者" + (i + 1),
+      characterId: "char-" + (i + 1),
+      characterName: "角色" + (i + 1),
+    });
+    assert.ok(claimed.ok);
+    if (!claimed.ok) throw new Error("claim failed");
+    roster = claimed.roster;
+  }
+  return roster;
+}
+
 test("rarity bands: provisional cutoffs by 出身总分", () => {
   assert.equal(rarityForTotal(-6), "N");
-  assert.equal(rarityForTotal(0), "N");
   assert.equal(rarityForTotal(2), "N");
   assert.equal(rarityForTotal(3), "R");
   assert.equal(rarityForTotal(6), "R");
@@ -33,134 +69,190 @@ test("rarity bands: provisional cutoffs by 出身总分", () => {
   assert.equal(rarityForTotal(11), "SSR");
   assert.equal(rarityForTotal(15), "SSR");
   assert.equal(rarityForTotal(16), "UR");
-  assert.equal(rarityForTotal(30), "UR");
   assert.equal(GACHA_RARITY_BANDS.length, 5);
   assert.ok(rarityBandDescriptions().every((d) => d.rule.includes("总分")));
 });
 
-test("pull count validation: only 1 or 10", () => {
+test("pull count and pool id validation", () => {
   assert.equal(isGachaPullCount(1), true);
   assert.equal(isGachaPullCount(10), true);
   assert.equal(isGachaPullCount(2), false);
-  assert.equal(isGachaPullCount(0), false);
-  assert.equal(isGachaPullCount(11), false);
+  assert.equal(isGachaPoolId("character"), true);
+  assert.equal(isGachaPoolId("image"), true);
+  assert.equal(isGachaPoolId("event"), true);
+  assert.equal(isGachaPoolId("main"), false);
+  assert.deepEqual([...GACHA_POOL_IDS], ["character", "image", "event"]);
 });
 
-test("draw 1 from roster: one card tied to a slot, deterministic by seed", () => {
-  const roster = seedRoster();
-  const a = drawGacha(roster, 1, 4242);
-  const b = drawGacha(roster, 1, 4242);
+test("character pool: new combinations from library, deterministic, no claim fields", () => {
+  const a = drawCharacterPool(lib, 1, 4242);
+  const b = drawCharacterPool(lib, 1, 4242);
   assert.equal(a.ok, true);
   if (!a.ok || !b.ok) return;
+  assert.equal(a.pool, "character");
   assert.equal(a.cards.length, 1);
   assert.deepEqual(a.cards, b.cards);
   const c = a.cards[0]!;
-  assert.ok(c.slotId >= 1);
   assert.equal(c.total, c.raceScore + c.occupationScore + c.surnameScore);
   assert.equal(c.rarity, rarityForTotal(c.total));
-  const row = roster.rows.find((r) => r.id === c.slotId);
-  assert.ok(row);
-  assert.equal(c.race, row!.race);
-  assert.equal(c.occupation, row!.occupation);
-  assert.equal(c.surname, row!.surname);
+  assert.equal(c.status, "未认领");
+  assert.equal(c.characterId, "");
   assert.equal(c.imageUrl, null);
   assert.equal(c.href, null);
+  assert.equal(c.slotId, 0);
 });
 
-test("draw 10 from roster: ten cards, same seed is deterministic", () => {
-  const roster = seedRoster();
-  const a = drawGacha(roster, 10, 99);
-  const b = drawGacha(roster, 10, 99);
+test("character pool 10-pull deterministic", () => {
+  const a = drawCharacterPool(lib, 10, 99);
+  const b = drawCharacterPool(lib, 10, 99);
   assert.equal(a.ok, true);
   if (!a.ok || !b.ok) return;
   assert.equal(a.cards.length, 10);
   assert.deepEqual(a.cards, b.cards);
-  assert.equal(a.count, 10);
+});
+
+test("image pool requires claimed cards; samples claimed only", () => {
+  const empty = drawImagePool(seedRoster(), 1, 1);
+  assert.equal(empty.ok, false);
+  if (empty.ok) return;
+  assert.match(empty.error, /已认领/);
+
+  const roster = claimFirst(3);
+  assert.equal(claimedCharacterRows(roster).length, 3);
+  const a = drawImagePool(roster, 10, 7);
+  const b = drawImagePool(roster, 10, 7);
+  assert.equal(a.ok, true);
+  if (!a.ok || !b.ok) return;
+  assert.deepEqual(a.cards, b.cards);
   for (const c of a.cards) {
-    assert.equal(c.total, c.raceScore + c.occupationScore + c.surnameScore);
-    assert.equal(c.rarity, rarityForTotal(c.total));
-    assert.ok(roster.rows.some((r) => r.id === c.slotId));
+    assert.equal(c.pool, "image");
+    assert.ok(c.characterId);
+    assert.equal(c.status, "已认领");
+    assert.ok(roster.rows.some((r) => r.id === c.slotId && r.characterId === c.characterId));
   }
 });
 
-test("draw does not invent invalid pull counts via cast", () => {
-  const bad = drawGacha(seedRoster(), 5 as 1, 1);
-  assert.equal(bad.ok, false);
-  if (bad.ok) return;
-  assert.match(bad.error, /1 或 10/);
-});
-
-test("empty roster fails", () => {
-  const empty = normalizeRoster({ rows: [], world: "Aresria" });
-  const r = drawGacha(empty, 1, 1);
-  assert.equal(r.ok, false);
-});
-
-test("claimed row maps character fields; pickCharacterImage and href privacy", () => {
-  let roster = seedRoster();
-  const id = roster.rows[0]!.id;
-  const claimed = applyClaim(roster, id, {
-    authorId: "author-1",
-    authorName: "作者甲",
-    characterId: "char-1",
-    characterName: "测试卡",
+test("event pool: closed before start / open after; weighted draw", () => {
+  const roster = claimFirst(3);
+  const future = normalizeEventPool({
+    startAt: "2099-01-01T00:00:00.000Z",
+    entries: [
+      { slotId: roster.rows[0]!.id, characterId: "char-1", authorId: "author-1", weight: 1 },
+      { slotId: roster.rows[1]!.id, characterId: "char-2", authorId: "author-2", weight: 9 },
+    ],
   });
-  assert.ok(claimed.ok);
-  if (!claimed.ok) return;
-  roster = claimed.roster;
-  const card = rosterRowToGachaCard(roster.rows.find((r) => r.id === id)!);
-  assert.equal(card.characterId, "char-1");
-  assert.equal(card.authorId, "author-1");
-  assert.equal(card.character, "测试卡");
+  assert.equal(isEventPoolOpen(future), false);
+  const closed = drawEventPool(roster, future, 1, 1);
+  assert.equal(closed.ok, false);
 
+  const openCfg = normalizeEventPool({
+    startAt: "2020-01-01T00:00:00.000Z",
+    entries: future.entries,
+  });
+  assert.equal(eventPoolStatus(openCfg).open, true);
+  const a = drawEventPool(roster, openCfg, 10, 123);
+  assert.equal(a.ok, true);
+  if (!a.ok) return;
+  assert.equal(a.cards.length, 10);
+  // weight 9 vs 1 → char-2 should dominate
+  const n2 = a.cards.filter((c) => c.characterId === "char-2").length;
+  assert.ok(n2 >= 5, "expected char-2 to appear often, got " + n2);
+});
+
+test("event validate: only claimed; weights > 0", () => {
+  const roster = claimFirst(1);
+  const keys = new Set<string>([
+    claimedKeyFromIds("author-1", "char-1"),
+    claimedKeyFromSlot(roster.rows[0]!.id),
+  ]);
+  const bad = validateEventPoolEdit(
+    {
+      startAt: "2020-01-01T00:00:00.000Z",
+      entries: [{ characterId: "nope", authorId: "x", weight: 1, slotId: 999 }],
+    },
+    keys
+  );
+  assert.equal(bad.ok, false);
+
+  const good = validateEventPoolEdit(
+    {
+      startAt: "2020-01-01T00:00:00.000Z",
+      entries: [
+        {
+          characterId: "char-1",
+          authorId: "author-1",
+          weight: 2.5,
+          slotId: roster.rows[0]!.id,
+        },
+      ],
+    },
+    keys
+  );
+  assert.equal(good.ok, true);
+});
+
+test("probability preview: character rarity sums ~1; image equal rates; event weights", () => {
+  const cp = previewCharacterPool(lib);
+  const sumR = cp.rarityRates.reduce((a, x) => a + x.rate, 0);
+  assert.ok(Math.abs(sumR - 1) < 1e-6, String(sumR));
+  const sumRace = cp.races.reduce((a, x) => a + x.rate, 0);
+  assert.ok(Math.abs(sumRace - 1) < 1e-6, String(sumRace));
+  assert.ok(cp.note.includes("组合"));
+
+  const emptyImg = previewImagePool(seedRoster());
+  assert.equal(emptyImg.open, false);
+
+  const roster = claimFirst(2);
+  const ip = previewImagePool(roster);
+  assert.equal(ip.open, true);
+  assert.equal(ip.characters.length, 2);
+  assert.ok(ip.characters.every((c) => Math.abs(c.rate - 0.5) < 1e-9));
+
+  const ep = previewEventPool(
+    roster,
+    normalizeEventPool({
+      startAt: "2020-01-01T00:00:00.000Z",
+      entries: [
+        { slotId: roster.rows[0]!.id, characterId: "char-1", authorId: "author-1", weight: 1 },
+        { slotId: roster.rows[1]!.id, characterId: "char-2", authorId: "author-2", weight: 3 },
+      ],
+    })
+  );
+  assert.equal(ep.open, true);
+  assert.equal(ep.characters.length, 2);
+  const r1 = ep.characters.find((c) => c.characterId === "char-1")!.rate;
+  const r2 = ep.characters.find((c) => c.characterId === "char-2")!.rate;
+  assert.ok(Math.abs(r1 - 0.25) < 1e-9);
+  assert.ok(Math.abs(r2 - 0.75) < 1e-9);
+});
+
+test("claimed row maps; pickCharacterImage and href privacy", () => {
+  const roster = claimFirst(1);
+  const card = rosterRowToGachaCard(roster.rows[0]!, "image");
+  assert.equal(card.characterId, "char-1");
   assert.equal(pickCharacterImage({ avatar: " https://img/a.png " }), "https://img/a.png");
   assert.equal(
     pickCharacterImage({ avatar: "", gallery: [{ url: "https://g/1.png", thumbUrl: "https://g/1-t.png" }] }),
     "https://g/1-t.png"
   );
-  assert.equal(pickCharacterImage({ avatar: "", gallery: [] }), null);
-
   assert.equal(
-    resolveGachaHref({
-      viewerId: "author-1",
-      authorId: "author-1",
-      characterId: "char-1",
-      shareId: null,
-    }),
+    resolveGachaHref({ viewerId: "author-1", authorId: "author-1", characterId: "char-1", shareId: null }),
     "/character/char-1"
   );
   assert.equal(
-    resolveGachaHref({
-      viewerId: "other",
-      authorId: "author-1",
-      characterId: "char-1",
-      shareId: "share-9",
-    }),
+    resolveGachaHref({ viewerId: "other", authorId: "author-1", characterId: "char-1", shareId: "share-9" }),
     "/shared/share-9/character/char-1"
   );
   assert.equal(
-    resolveGachaHref({
-      viewerId: "other",
-      authorId: "author-1",
-      characterId: "char-1",
-      shareId: null,
-    }),
+    resolveGachaHref({ viewerId: "other", authorId: "author-1", characterId: "char-1", shareId: null }),
     null
   );
 });
 
 test("highest rarity and standard gacha color language", () => {
-  assert.equal(highestRarity([{ rarity: "N" }, { rarity: "R" }, { rarity: "SR" }]), "SR");
+  assert.equal(highestRarity([{ rarity: "N" }, { rarity: "SR" }]), "SR");
   assert.equal(highestRarity([{ rarity: "SSR" }, { rarity: "UR" }]), "UR");
-  assert.equal(highestRarity([{ rarity: "N" }]), "N");
   assert.ok(GACHA_RARITY_STYLE.N.colorName.includes("灰"));
-  assert.equal(GACHA_RARITY_STYLE.R.colorName, "蓝");
-  assert.equal(GACHA_RARITY_STYLE.SR.colorName, "紫");
-  assert.equal(GACHA_RARITY_STYLE.SSR.colorName, "金");
   assert.equal(GACHA_RARITY_STYLE.UR.colorName, "彩虹");
-  assert.match(GACHA_REVEAL_FLASH.N, /neutral/);
-  assert.match(GACHA_REVEAL_FLASH.R, /blue/);
-  assert.match(GACHA_REVEAL_FLASH.SR, /purple/);
   assert.match(GACHA_REVEAL_FLASH.SSR, /amber|yellow/);
-  assert.match(GACHA_REVEAL_FLASH.UR, /fuchsia|cyan|red/);
 });

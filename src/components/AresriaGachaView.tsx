@@ -3,29 +3,44 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  GACHA_POOL_META,
   GACHA_RARITY_STYLE,
   GACHA_REVEAL_FLASH,
   highestRarity,
   rarityBandDescriptions,
   type GachaCard,
+  type GachaPoolId,
   type GachaPullCount,
   type GachaRarity,
+  type PoolPreview,
 } from "@/lib/aresriaGacha";
 
 type Phase = "banner" | "revealing" | "results";
 
+interface PoolInfo {
+  id: GachaPoolId;
+  title: string;
+  subtitle: string;
+  accent: string;
+  open: boolean;
+  closedReason?: string;
+}
+
 interface HistoryEntry {
   at: string;
+  pool: GachaPoolId;
   count: GachaPullCount;
   cards: GachaCard[];
   seed: number;
 }
 
-const BANNERS = [
-  { id: "main", title: "居民出身池", subtitle: "常驻 · 按出身总分分稀有度", accent: "#fbbf24" },
-  { id: "city", title: "城市常住池", subtitle: "仅抽取城市常住条目", accent: "#a78bfa" },
-  { id: "event", title: "活动预告", subtitle: "占位 · 暂无限定池", accent: "#38bdf8" },
-];
+function pct(rate: number): string {
+  if (!Number.isFinite(rate) || rate <= 0) return "0%";
+  const p = rate * 100;
+  if (p >= 10) return p.toFixed(2).replace(/\.?0+$/, "") + "%";
+  if (p >= 1) return p.toFixed(3).replace(/\.?0+$/, "") + "%";
+  return p.toFixed(4).replace(/\.?0+$/, "") + "%";
+}
 
 function PlaceholderArt({
   label,
@@ -48,11 +63,7 @@ function PlaceholderArt({
     >
       {imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={imageUrl}
-          alt={label}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <img src={imageUrl} alt={label} className="absolute inset-0 h-full w-full object-cover" />
       ) : (
         <>
           <div
@@ -77,9 +88,7 @@ function PlaceholderArt({
         </>
       )}
       {rarity && (
-        <span
-          className={`relative z-10 mt-2 rounded px-2 py-0.5 text-xs font-bold ${style?.badge}`}
-        >
+        <span className={`relative z-10 mt-2 rounded px-2 py-0.5 text-xs font-bold ${style?.badge}`}>
           {rarity}
         </span>
       )}
@@ -113,6 +122,7 @@ function ResultCard({
 }) {
   const style = GACHA_RARITY_STYLE[card.rarity];
   const delay = reducedMotion ? 0 : index * 80;
+  const isCharacterPool = card.pool === "character";
   return (
     <div
       className={`relative flex flex-col overflow-hidden rounded-xl border-2 bg-[#121018] ${style.border} shadow-lg ${style.glow} ${
@@ -120,7 +130,7 @@ function ResultCard({
       }`}
       style={animate && !reducedMotion ? { animationDelay: `${delay}ms` } : undefined}
     >
-            <PlaceholderArt
+      <PlaceholderArt
         label={card.character || card.surname + "·" + card.race}
         rarity={card.rarity}
         imageUrl={card.imageUrl}
@@ -141,31 +151,191 @@ function ResultCard({
           {card.occupation}
         </p>
         <p className="mt-auto text-[10px] text-neutral-500">
-          #{card.slotId} · 种 {card.raceScore} / 职 {card.occupationScore} / 姓 {card.surnameScore}
+          {isCharacterPool
+            ? `新组合 · 种 ${card.raceScore} / 职 ${card.occupationScore} / 姓 ${card.surnameScore}`
+            : `#${card.slotId} · 种 ${card.raceScore} / 职 ${card.occupationScore} / 姓 ${card.surnameScore}`}
         </p>
         {card.character ? (
           <p className="truncate text-[10px] text-violet-300/90">
             {card.character}
             {card.href ? " · 点击图片打开角色卡" : card.imageUrl ? " · 角色卡在作者账号中" : ""}
           </p>
+        ) : isCharacterPool ? (
+          <p className="text-[10px] text-neutral-500">仅预览组合，不创建角色卡</p>
         ) : null}
       </div>
     </div>
   );
 }
 
+function RarityRateTable({ rates }: { rates: { rarity: GachaRarity; rate: number; rule: string }[] }) {
+  return (
+    <div className="overflow-x-auto rounded-lg border border-neutral-700">
+      <table className="w-full text-sm">
+        <thead className="bg-neutral-900/80 text-neutral-400">
+          <tr>
+            <th className="px-3 py-2 text-left font-medium">稀有度</th>
+            <th className="px-3 py-2 text-left font-medium">规则</th>
+            <th className="px-3 py-2 text-right font-medium">出现概率</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rates.map((r) => (
+            <tr key={r.rarity} className="border-t border-neutral-800">
+              <td className="px-3 py-2">
+                <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${GACHA_RARITY_STYLE[r.rarity].badge}`}>
+                  {r.rarity}
+                </span>
+              </td>
+              <td className="px-3 py-2 text-neutral-400">{r.rule}</td>
+              <td className="px-3 py-2 text-right font-mono text-amber-100">{pct(r.rate)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PreviewPanel({
+  preview,
+  loading,
+}: {
+  preview: PoolPreview | null;
+  loading: boolean;
+}) {
+  if (loading) return <p className="text-sm text-neutral-500">加载几率预览…</p>;
+  if (!preview) return <p className="text-sm text-neutral-500">暂无预览数据。</p>;
+
+  return (
+    <div className="space-y-4 text-sm">
+      <p className="text-neutral-300">{preview.note}</p>
+      {"closedReason" in preview && preview.closedReason && (
+        <div className="rounded-lg border border-amber-800/60 bg-amber-950/30 px-3 py-2 text-amber-100">
+          {preview.closedReason}
+        </div>
+      )}
+      {"startAt" in preview && (
+        <p className="text-neutral-400">
+          开始时间：{" "}
+          <span className="text-sky-200">
+            {preview.startAt
+              ? new Date(preview.startAt).toLocaleString("zh-CN", { hour12: false, timeZone: "Asia/Hong_Kong" }) + "（香港时间）"
+              : "未设定"}
+          </span>
+        </p>
+      )}
+
+      <div>
+        <h3 className="mb-2 font-medium text-white">稀有度概率</h3>
+        <RarityRateTable rates={preview.rarityRates} />
+      </div>
+
+      {preview.pool === "character" && (
+        <>
+          {(
+            [
+              ["种族抽取概率", preview.races],
+              ["职业抽取概率", preview.occupations],
+              ["姓氏抽取概率", preview.surnames],
+            ] as const
+          ).map(([title, rows]) => (
+            <div key={title}>
+              <h3 className="mb-2 font-medium text-white">{title}</h3>
+              <div className="max-h-56 overflow-auto rounded-lg border border-neutral-700">
+                <table className="w-full text-xs">
+                  <thead className="sticky top-0 bg-neutral-900 text-neutral-400">
+                    <tr>
+                      <th className="px-2 py-1.5 text-left">名称</th>
+                      <th className="px-2 py-1.5 text-right">分数</th>
+                      <th className="px-2 py-1.5 text-right">概率</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.id + r.name} className="border-t border-neutral-800">
+                        <td className="px-2 py-1 text-neutral-200">{r.name}</td>
+                        <td className="px-2 py-1 text-right text-neutral-400">{r.score}</td>
+                        <td className="px-2 py-1 text-right font-mono text-amber-100/90">{pct(r.rate)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+
+      {(preview.pool === "image" || preview.pool === "event") && (
+        <div>
+          <h3 className="mb-2 font-medium text-white">
+            {preview.pool === "event" ? "活动角色出现几率" : "卡池角色（等概率）"}
+          </h3>
+          <div className="max-h-72 overflow-auto rounded-lg border border-neutral-700">
+            <table className="w-full text-xs">
+              <thead className="sticky top-0 bg-neutral-900 text-neutral-400">
+                <tr>
+                  <th className="px-2 py-1.5 text-left">稀有度</th>
+                  <th className="px-2 py-1.5 text-left">角色</th>
+                  <th className="px-2 py-1.5 text-left">作者</th>
+                  <th className="px-2 py-1.5 text-right">总分</th>
+                  {preview.pool === "event" && (
+                    <th className="px-2 py-1.5 text-right">权重</th>
+                  )}
+                  <th className="px-2 py-1.5 text-right">概率</th>
+                </tr>
+              </thead>
+              <tbody>
+                {preview.characters.map((c) => (
+                  <tr key={(c.slotId || 0) + ":" + (c.characterId || c.id)} className="border-t border-neutral-800">
+                    <td className="px-2 py-1">
+                      {c.rarity && (
+                        <span className={`rounded px-1 py-0.5 text-[10px] font-bold ${GACHA_RARITY_STYLE[c.rarity].badge}`}>
+                          {c.rarity}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-2 py-1 text-neutral-200">
+                      {c.name}
+                      {c.slotId ? <span className="text-neutral-500"> #{c.slotId}</span> : null}
+                    </td>
+                    <td className="px-2 py-1 text-neutral-400">{c.author || "—"}</td>
+                    <td className="px-2 py-1 text-right text-neutral-400">{c.score ?? "—"}</td>
+                    {preview.pool === "event" && (
+                      <td className="px-2 py-1 text-right text-neutral-400">{c.weight ?? "—"}</td>
+                    )}
+                    <td className="px-2 py-1 text-right font-mono text-amber-100/90">{pct(c.rate)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AresriaGachaView() {
   const [phase, setPhase] = useState<Phase>("banner");
-  const [activeBanner, setActiveBanner] = useState(BANNERS[0]!.id);
+  const [pools, setPools] = useState<PoolInfo[]>(
+    (Object.values(GACHA_POOL_META) as PoolInfo[]).map((p) => ({ ...p, open: true }))
+  );
+  const [activePool, setActivePool] = useState<GachaPoolId>("character");
   const [pulling, setPulling] = useState(false);
   const [error, setError] = useState("");
   const [cards, setCards] = useState<GachaCard[]>([]);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
+  const [preview, setPreview] = useState<PoolPreview | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
   const [revealFlash, setRevealFlash] = useState<GachaRarity | null>(null);
   const [skipRequested, setSkipRequested] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [bands] = useState(() => rarityBandDescriptions());
+  const [isAdmin, setIsAdmin] = useState(false);
   const skipRef = useRef(false);
   const timers = useRef<number[]>([]);
 
@@ -183,6 +353,34 @@ export default function AresriaGachaView() {
     };
   }, []);
 
+  useEffect(() => {
+    void fetch("/api/aresria/roster", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j && typeof j.isAdmin === "boolean") setIsAdmin(!!j.isAdmin);
+      })
+      .catch(() => {});
+  }, []);
+
+  const loadPreview = useCallback(async (pool: GachaPoolId) => {
+    setPreviewLoading(true);
+    try {
+      const res = await fetch("/api/aresria/gacha?pool=" + pool, { cache: "no-store" });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "加载失败");
+      if (Array.isArray(j.pools)) setPools(j.pools);
+      setPreview(j.preview || null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "加载几率预览失败");
+    } finally {
+      setPreviewLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadPreview(activePool);
+  }, [activePool, loadPreview]);
+
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
@@ -195,6 +393,8 @@ export default function AresriaGachaView() {
     });
 
   const bestRarity = useMemo(() => highestRarity(cards), [cards]);
+  const banner = pools.find((b) => b.id === activePool) || pools[0]!;
+  const poolOpen = banner?.open !== false;
 
   const runReveal = useCallback(
     async (nextCards: GachaCard[]) => {
@@ -228,7 +428,7 @@ export default function AresriaGachaView() {
   );
 
   const pull = async (count: GachaPullCount) => {
-    if (pulling) return;
+    if (pulling || !poolOpen) return;
     setPulling(true);
     setError("");
     setShowHistory(false);
@@ -236,20 +436,23 @@ export default function AresriaGachaView() {
       const res = await fetch("/api/aresria/gacha", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ count }),
+        body: JSON.stringify({ pool: activePool, count }),
       });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "抽取失败");
       const nextCards = j.cards as GachaCard[];
-      setHistory((h) => [
-        {
-          at: new Date().toISOString(),
-          count,
-          cards: nextCards,
-          seed: j.seed,
-        },
-        ...h,
-      ].slice(0, 30));
+      setHistory((h) =>
+        [
+          {
+            at: new Date().toISOString(),
+            pool: activePool,
+            count,
+            cards: nextCards,
+            seed: j.seed,
+          },
+          ...h,
+        ].slice(0, 30)
+      );
       await runReveal(nextCards);
     } catch (e) {
       setError(e instanceof Error ? e.message : "抽取失败");
@@ -267,8 +470,6 @@ export default function AresriaGachaView() {
     setPhase("results");
   };
 
-  const banner = BANNERS.find((b) => b.id === activeBanner) || BANNERS[0]!;
-
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4">
       <style>{`
@@ -285,38 +486,33 @@ export default function AresriaGachaView() {
           0% { background-position: 0% 50%; }
           100% { background-position: 200% 50%; }
         }
-        .gacha-card-in {
-          animation: gacha-card-in 0.45s ease-out both;
-        }
-        .gacha-flash-layer {
-          animation: gacha-flash 0.9s ease-out both;
-        }
+        .gacha-card-in { animation: gacha-card-in 0.45s ease-out both; }
+        .gacha-flash-layer { animation: gacha-flash 0.9s ease-out both; }
         .gacha-shimmer {
           background-size: 200% 200%;
           animation: gacha-shimmer 2.4s linear infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-          .gacha-card-in, .gacha-flash-layer, .gacha-shimmer {
-            animation: none !important;
-          }
+          .gacha-card-in, .gacha-flash-layer, .gacha-shimmer { animation: none !important; }
         }
       `}</style>
 
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Aresria 抽卡</h1>
+          <h1 className="text-2xl font-semibold text-white">Aresria 卡池</h1>
           <p className="mt-1 text-sm text-neutral-400">
-            从居民资料库抽取出身组合 · 稀有度按出身总分 ·{" "}
-            <span className="text-amber-200/90">不写入名单、不认领空位</span>
+            三个卡池独立抽取 · 稀有度按出身总分 ·{" "}
+            <span className="text-amber-200/90">不写入名单、不认领、无货币消耗</span>
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href="/aresria"
-            className="rounded-lg border border-neutral-700 px-3 py-1.5 text-sm text-neutral-300 hover:text-white"
+          <button
+            type="button"
+            onClick={() => setShowPreview((v) => !v)}
+            className="rounded-lg border border-sky-700/60 bg-sky-950/30 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-900/40"
           >
-            返回名单
-          </Link>
+            {showPreview ? "收起几率预览" : "几率预览"}
+          </button>
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
@@ -324,6 +520,14 @@ export default function AresriaGachaView() {
           >
             抽取记录
           </button>
+          {isAdmin && (
+            <Link
+              href="/aresria/admin"
+              className="rounded-lg border border-violet-700 bg-violet-950/40 px-3 py-1.5 text-sm text-violet-200 hover:bg-violet-900/40"
+            >
+              管理
+            </Link>
+          )}
         </div>
       </div>
 
@@ -348,11 +552,7 @@ export default function AresriaGachaView() {
         <div className="mb-4 max-h-56 overflow-auto rounded-xl border border-neutral-700 bg-[#121018] p-3 text-sm">
           <div className="mb-2 flex items-center justify-between">
             <span className="font-medium text-neutral-200">本次会话抽取记录</span>
-            <button
-              type="button"
-              className="text-xs text-neutral-400 hover:text-white"
-              onClick={() => setHistory([])}
-            >
+            <button type="button" className="text-xs text-neutral-400 hover:text-white" onClick={() => setHistory([])}>
               清空
             </button>
           </div>
@@ -364,6 +564,7 @@ export default function AresriaGachaView() {
                 <li key={`${h.at}-${i}`} className="border-t border-neutral-800 pt-2 first:border-0 first:pt-0">
                   <div className="flex flex-wrap gap-2 text-xs text-neutral-400">
                     <span>{new Date(h.at).toLocaleString("zh-CN", { hour12: false })}</span>
+                    <span>{GACHA_POOL_META[h.pool]?.title || h.pool}</span>
                     <span>×{h.count}</span>
                     <span>seed {h.seed}</span>
                   </div>
@@ -384,18 +585,38 @@ export default function AresriaGachaView() {
         </div>
       )}
 
-      {/* Banner stage */}
+      {showPreview && (
+        <div className="mb-4 rounded-xl border border-sky-800/50 bg-[#0c1218] p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold text-white">
+              卡池几率预览 · {banner?.title || ""}
+            </h2>
+            <button
+              type="button"
+              onClick={() => void loadPreview(activePool)}
+              className="text-xs text-sky-300 hover:underline"
+            >
+              刷新
+            </button>
+          </div>
+          <PreviewPanel preview={preview} loading={previewLoading} />
+        </div>
+      )}
+
       {phase === "banner" && (
         <div className="overflow-hidden rounded-2xl border border-amber-500/40 bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 shadow-[0_0_40px_rgba(251,191,36,0.25)]">
           <div className="grid min-h-[420px] grid-cols-1 md:grid-cols-[200px_1fr]">
             <aside className="flex flex-row gap-2 overflow-x-auto bg-black/25 p-3 md:flex-col md:overflow-y-auto">
-              {BANNERS.map((b) => (
+              {pools.map((b) => (
                 <button
                   key={b.id}
                   type="button"
-                  onClick={() => setActiveBanner(b.id)}
+                  onClick={() => {
+                    setActivePool(b.id);
+                    setPhase("banner");
+                  }}
                   className={`min-w-[140px] rounded-lg border p-2 text-left transition ${
-                    activeBanner === b.id
+                    activePool === b.id
                       ? "border-white/80 bg-black/40 text-white"
                       : "border-black/20 bg-black/20 text-black/80 hover:bg-black/30"
                   }`}
@@ -403,6 +624,9 @@ export default function AresriaGachaView() {
                   <PlaceholderArt label={b.title} className="mb-2 aspect-video w-full rounded-md border-neutral-500/50" />
                   <div className="text-xs font-semibold">{b.title}</div>
                   <div className="text-[10px] opacity-80">{b.subtitle}</div>
+                  {!b.open && (
+                    <div className="mt-1 text-[10px] font-medium text-rose-200">未开放</div>
+                  )}
                 </button>
               ))}
             </aside>
@@ -423,21 +647,36 @@ export default function AresriaGachaView() {
                   {banner.title}
                 </h2>
                 <p className="text-sm text-amber-950/80">{banner.subtitle}</p>
+                {!poolOpen && banner.closedReason && (
+                  <p className="mt-2 rounded-lg bg-black/30 px-2 py-1 text-xs text-rose-100">
+                    {banner.closedReason}
+                  </p>
+                )}
               </div>
 
               <PlaceholderArt
-                label="角色立绘占位图"
+                label={
+                  activePool === "character"
+                    ? "组合预览占位图"
+                    : activePool === "image"
+                      ? "角色立绘（有图时结果卡显示）"
+                      : "活动角色立绘"
+                }
                 className="relative z-10 mx-auto aspect-[4/5] w-full max-w-sm flex-1 border-amber-800/40 bg-gradient-to-b from-amber-100/30 to-amber-900/20"
               />
 
               <div className="relative z-10 mt-4 flex flex-wrap items-end justify-between gap-3">
                 <p className="max-w-sm text-xs text-amber-950/70">
-                  图片均为占位图，不含任何二游原画或角色。抽取结果仅供娱乐预览。
+                  {activePool === "character"
+                    ? "角色创作卡池每次生成新的种族·职业·姓氏组合，仅占位图，不创建角色卡。"
+                    : activePool === "image"
+                      ? "图片创作卡池从已认领角色卡抽取；有图则显示，抽卡结束后可按权限打开角色卡。"
+                      : "活动限定卡池由管理员设定开始时间与各角色出现权重。"}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={pulling}
+                    disabled={pulling || !poolOpen}
                     onClick={() => void pull(1)}
                     className="rounded-full bg-gradient-to-b from-white to-amber-100 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg ring-2 ring-amber-700/40 disabled:opacity-50"
                   >
@@ -445,7 +684,7 @@ export default function AresriaGachaView() {
                   </button>
                   <button
                     type="button"
-                    disabled={pulling}
+                    disabled={pulling || !poolOpen}
                     onClick={() => void pull(10)}
                     className="rounded-full bg-gradient-to-b from-rose-400 to-amber-400 px-5 py-2.5 text-sm font-bold text-amber-950 shadow-lg ring-2 ring-rose-700/30 disabled:opacity-50"
                   >
@@ -458,7 +697,6 @@ export default function AresriaGachaView() {
         </div>
       )}
 
-      {/* Reveal overlay */}
       {phase === "revealing" && (
         <div className="relative flex min-h-[420px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-neutral-700 bg-black">
           <div
@@ -487,23 +725,24 @@ export default function AresriaGachaView() {
         </div>
       )}
 
-      {/* Results */}
       {phase === "results" && (
         <div className="rounded-2xl border border-neutral-700 bg-[#0c0b10] p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold text-white">
                 抽取结果 · {cards.length} 张
-                <span className="ml-2 text-sm font-normal text-neutral-400">
-                  最高 {bestRarity}
-                </span>
+                <span className="ml-2 text-sm font-normal text-neutral-400">最高 {bestRarity}</span>
               </h2>
-              <p className="text-xs text-neutral-500">卡片立绘均为占位图</p>
+              <p className="text-xs text-neutral-500">
+                {activePool === "character"
+                  ? "角色创作结果为新组合占位图"
+                  : "已认领角色有图时显示角色图；点图片可按权限打开角色卡"}
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                disabled={pulling}
+                disabled={pulling || !poolOpen}
                 onClick={() => void pull(1)}
                 className="rounded-lg border border-amber-600/50 bg-amber-950/40 px-3 py-1.5 text-sm text-amber-100 disabled:opacity-50"
               >
@@ -511,7 +750,7 @@ export default function AresriaGachaView() {
               </button>
               <button
                 type="button"
-                disabled={pulling}
+                disabled={pulling || !poolOpen}
                 onClick={() => void pull(10)}
                 className="rounded-lg border border-rose-600/50 bg-rose-950/40 px-3 py-1.5 text-sm text-rose-100 disabled:opacity-50"
               >
@@ -539,7 +778,7 @@ export default function AresriaGachaView() {
           >
             {cards.map((c, i) => (
               <ResultCard
-                key={`${i}-${c.surname}-${c.race}-${c.occupation}-${c.total}`}
+                key={`${i}-${c.pool}-${c.surname}-${c.race}-${c.occupation}-${c.characterId}-${c.total}`}
                 card={c}
                 index={i}
                 animate

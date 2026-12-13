@@ -1,39 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { readAresriaRoster } from "@/lib/aresriaRosterServer";
+import { readAresriaLibrary } from "@/lib/aresriaLibraryServer";
+import { readAresriaEventPool } from "@/lib/aresriaEventPoolServer";
 import { ARESRIA_WORLD } from "@/lib/aresriaRoster";
 import { listShares, readUserAppData } from "@/lib/serverStore";
 import {
-  drawGacha,
+  drawCharacterPool,
+  drawEventPool,
+  drawImagePool,
+  isGachaPoolId,
   isGachaPullCount,
   pickCharacterImage,
+  poolAvailability,
+  previewCharacterPool,
+  previewEventPool,
+  previewImagePool,
   rarityBandDescriptions,
   resolveGachaHref,
+  GACHA_POOL_META,
   type GachaCard,
+  type GachaPoolId,
   type GachaPullCount,
 } from "@/lib/aresriaGacha";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-export async function GET() {
-  try {
-    const session = await getSession();
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-    }
-    return NextResponse.json({
-      bands: rarityBandDescriptions(),
-      note: "稀有度按名单行出身总分划分（暂定规则）。抽卡从名单抽样，不写入名单、不认领空位。认领后的角色若有图会显示。",
-    });
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json(
-      { error: e instanceof Error ? e.message : "failed" },
-      { status: 500 }
-    );
-  }
-}
 
 async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaCard[]> {
   const shares = await listShares();
@@ -69,7 +61,6 @@ async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaC
             s.ownerId === card.authorId &&
             (s.worldName === ARESRIA_WORLD || s.worldId === ARESRIA_WORLD)
         ) || null;
-      // Only offer a shared link if the character actually belongs to that shared world.
       let shareId: string | null = null;
       if (share && character) {
         const worldName =
@@ -90,10 +81,62 @@ async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaC
   return out;
 }
 
+/** GET — pool list + probability preview for ?pool= */
+export async function GET(req: NextRequest) {
+  try {
+    const session = await getSession();
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+    }
+    const poolParam = req.nextUrl.searchParams.get("pool") || "character";
+    const pool: GachaPoolId = isGachaPoolId(poolParam) ? poolParam : "character";
+
+    const [library, roster, eventCfg] = await Promise.all([
+      readAresriaLibrary(),
+      readAresriaRoster(),
+      readAresriaEventPool(),
+    ]);
+
+    const availability = {
+      character: poolAvailability("character", roster, eventCfg),
+      image: poolAvailability("image", roster, eventCfg),
+      event: poolAvailability("event", roster, eventCfg),
+    };
+
+    let preview;
+    if (pool === "character") preview = previewCharacterPool(library);
+    else if (pool === "image") preview = previewImagePool(roster);
+    else preview = previewEventPool(roster, eventCfg);
+
+    return NextResponse.json({
+      pools: GACHA_POOL_IDS_PAYLOAD(availability),
+      bands: rarityBandDescriptions(),
+      pool,
+      preview,
+      note: "抽卡不写入名单、不认领、不消耗货币；稀有度按出身总分（暂定规则）。",
+    });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : "failed" },
+      { status: 500 }
+    );
+  }
+}
+
+function GACHA_POOL_IDS_PAYLOAD(
+  availability: Record<GachaPoolId, { open: boolean; reason: string }>
+) {
+  return (["character", "image", "event"] as GachaPoolId[]).map((id) => ({
+    ...GACHA_POOL_META[id],
+    open: availability[id].open,
+    closedReason: availability[id].reason || undefined,
+  }));
+}
+
 /**
- * POST { count: 1 | 10, seed? }
- * Sample roster rows; enrich claimed rows with display image + click href.
- * Never writes roster / never claims. Only returns display media fields.
+ * POST { pool: "character"|"image"|"event", count: 1|10, seed? }
+ * Never writes roster / never claims.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -102,6 +145,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const body = await req.json().catch(() => ({}));
+    const pool = body.pool;
+    if (!isGachaPoolId(pool)) {
+      return NextResponse.json({ error: "请选择有效卡池" }, { status: 400 });
+    }
     const count = Number(body.count);
     if (!isGachaPullCount(count)) {
       return NextResponse.json({ error: "抽取次数只能是 1 或 10" }, { status: 400 });
@@ -110,13 +157,24 @@ export async function POST(req: NextRequest) {
     if (body.seed !== undefined && body.seed !== null && body.seed !== "") {
       seed = Math.trunc(Number(body.seed)) >>> 0;
     }
-    const roster = await readAresriaRoster();
-    const result = drawGacha(roster, count as GachaPullCount, seed);
+
+    const [library, roster, eventCfg] = await Promise.all([
+      readAresriaLibrary(),
+      readAresriaRoster(),
+      readAresriaEventPool(),
+    ]);
+
+    let result;
+    if (pool === "character") result = drawCharacterPool(library, count as GachaPullCount, seed);
+    else if (pool === "image") result = drawImagePool(roster, count as GachaPullCount, seed);
+    else result = drawEventPool(roster, eventCfg, count as GachaPullCount, seed);
+
     if (!result.ok) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
     const cards = await enrichCards(result.cards, session.user.id);
     return NextResponse.json({
+      pool: result.pool,
       cards,
       seed: result.seed,
       count: result.count,

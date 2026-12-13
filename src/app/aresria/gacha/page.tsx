@@ -1,5 +1,5 @@
-import AresriaGachaView from "@/components/AresriaGachaView";
+import { redirect } from "next/navigation";
 
 export default function AresriaGachaPage() {
-  return <AresriaGachaView />;
+  redirect("/aresria");
 }
