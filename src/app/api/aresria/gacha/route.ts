@@ -6,6 +6,15 @@ import { readAresriaEventPool } from "@/lib/aresriaEventPoolServer";
 import { ARESRIA_WORLD } from "@/lib/aresriaRoster";
 import { listShares, readUserAppData } from "@/lib/serverStore";
 import {
+  loadUserGachaStateForPull,
+  writeUserGachaStateIfRevision,
+} from "@/lib/aresriaGachaEconomyServer";
+import {
+  planPullCharge,
+  walletPublicView,
+  type UserGachaState,
+} from "@/lib/aresriaGachaEconomy";
+import {
   drawCharacterPool,
   drawEventPool,
   drawImagePool,
@@ -81,7 +90,17 @@ async function enrichCards(cards: GachaCard[], viewerId: string): Promise<GachaC
   return out;
 }
 
-/** GET — pool list + probability preview for ?pool= */
+function GACHA_POOL_IDS_PAYLOAD(
+  availability: Record<GachaPoolId, { open: boolean; reason: string }>
+) {
+  return (["character", "image", "event"] as GachaPoolId[]).map((id) => ({
+    ...GACHA_POOL_META[id],
+    open: availability[id].open,
+    closedReason: availability[id].reason || undefined,
+  }));
+}
+
+/** GET — pool list + probability preview + wallet for ?pool= */
 export async function GET(req: NextRequest) {
   try {
     const session = await getSession();
@@ -91,10 +110,11 @@ export async function GET(req: NextRequest) {
     const poolParam = req.nextUrl.searchParams.get("pool") || "character";
     const pool: GachaPoolId = isGachaPoolId(poolParam) ? poolParam : "character";
 
-    const [library, roster, eventCfg] = await Promise.all([
+    const [library, roster, eventCfg, economy] = await Promise.all([
       readAresriaLibrary(),
       readAresriaRoster(),
       readAresriaEventPool(),
+      loadUserGachaStateForPull(session.user.id),
     ]);
 
     const availability = {
@@ -113,7 +133,9 @@ export async function GET(req: NextRequest) {
       bands: rarityBandDescriptions(),
       pool,
       preview,
-      note: "抽卡不写入名单、不认领、不消耗货币；稀有度按出身总分（暂定规则）。",
+      wallet: walletPublicView(economy.state, economy.config),
+      note:
+        "三个卡池共用凑币与每日免费十连。角色创作卡池按二游式稀有度与保底抽取；抽卡不写入名单、不认领。",
     });
   } catch (e) {
     console.error(e);
@@ -124,19 +146,12 @@ export async function GET(req: NextRequest) {
   }
 }
 
-function GACHA_POOL_IDS_PAYLOAD(
-  availability: Record<GachaPoolId, { open: boolean; reason: string }>
-) {
-  return (["character", "image", "event"] as GachaPoolId[]).map((id) => ({
-    ...GACHA_POOL_META[id],
-    open: availability[id].open,
-    closedReason: availability[id].reason || undefined,
-  }));
-}
+const MAX_CAS_RETRIES = 8;
 
 /**
  * POST { pool: "character"|"image"|"event", count: 1|10, seed? }
- * Never writes roster / never claims.
+ * Charges free 10-pull or 凑币 for all open pools. Never writes roster / never claims.
+ * Does not charge if the draw fails or the pool is closed.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -144,6 +159,7 @@ export async function POST(req: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
+    const userId = session.user.id;
     const body = await req.json().catch(() => ({}));
     const pool = body.pool;
     if (!isGachaPoolId(pool)) {
@@ -164,22 +180,70 @@ export async function POST(req: NextRequest) {
       readAresriaEventPool(),
     ]);
 
-    let result;
-    if (pool === "character") result = drawCharacterPool(library, count as GachaPullCount, seed);
-    else if (pool === "image") result = drawImagePool(roster, count as GachaPullCount, seed);
-    else result = drawEventPool(roster, eventCfg, count as GachaPullCount, seed);
-
-    if (!result.ok) {
-      return NextResponse.json({ error: result.error }, { status: 400 });
+    const availability = poolAvailability(pool, roster, eventCfg);
+    if (!availability.open) {
+      return NextResponse.json({ error: availability.reason || "卡池未开放" }, { status: 400 });
     }
-    const cards = await enrichCards(result.cards, session.user.id);
-    return NextResponse.json({
-      pool: result.pool,
-      cards,
-      seed: result.seed,
-      count: result.count,
-      bands: rarityBandDescriptions(),
-    });
+
+    for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
+      const { state, config } = await loadUserGachaStateForPull(userId);
+      const charge = planPullCharge(state, config, count as GachaPullCount);
+      if (!charge.ok) {
+        return NextResponse.json(
+          { error: charge.error, wallet: walletPublicView(state, config) },
+          { status: 400 }
+        );
+      }
+
+      let result;
+      if (pool === "character") {
+        result = drawCharacterPool(library, count as GachaPullCount, {
+          seed,
+          pity: state.characterPity,
+        });
+      } else if (pool === "image") {
+        result = drawImagePool(roster, count as GachaPullCount, seed);
+      } else {
+        result = drawEventPool(roster, eventCfg, count as GachaPullCount, seed);
+      }
+
+      if (!result.ok) {
+        return NextResponse.json(
+          { error: result.error, wallet: walletPublicView(state, config) },
+          { status: 400 }
+        );
+      }
+
+      let next: UserGachaState = {
+        ...charge.next,
+        updatedAt: new Date().toISOString(),
+      };
+      if (pool === "character" && result.characterPity) {
+        next = { ...next, characterPity: result.characterPity };
+      }
+
+      const saved = await writeUserGachaStateIfRevision(userId, state.revision, next);
+      if (!saved) continue;
+
+      const cards = await enrichCards(result.cards, userId);
+      return NextResponse.json({
+        pool: result.pool,
+        cards,
+        seed: result.seed,
+        count: result.count,
+        bands: rarityBandDescriptions(),
+        wallet: walletPublicView(saved, config),
+        charged: {
+          useFreeTenPull: charge.useFreeTenPull,
+          coinCost: charge.coinCost,
+        },
+      });
+    }
+
+    return NextResponse.json(
+      { error: "抽卡繁忙，请稍后重试（并发冲突）" },
+      { status: 409 }
+    );
   } catch (e) {
     console.error(e);
     return NextResponse.json(
