@@ -74,7 +74,7 @@ export default function AresriaEconomyPanel({ worldId }: { worldId: string }) {
         <div>
           <h2 className="text-lg font-semibold text-white">凑币与免费十连</h2>
           <p className="text-xs text-neutral-400">
-            默认每日 1 次免费十连；每在 Aresria 世界首次发布一个角色获得 100 凑币。10 凑币 = 一次十连，1 凑币 = 单抽。修订 {revision}
+            默认每日 1 次免费十连；每在 Aresria 世界首次发布一个角色获得 100 凑币。角色卡必须有图片（头像或图库）才结算凑币，之后补上图片时再发放，每张卡仍只发一次。10 凑币 = 一次十连，1 凑币 = 单抽。修订 {revision}
           </p>
         </div>
         <button

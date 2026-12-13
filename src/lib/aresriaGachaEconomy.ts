@@ -364,16 +364,56 @@ export function matchesGachaCharacterWorld(
   return String(world || "").trim() === String(characterWorld || "").trim();
 }
 
+/** Image fields of a character card that count for the publish-reward image check. */
+export interface PublishRewardImageSource {
+  avatar?: string | null;
+  gallery?: { url?: string | null; thumbUrl?: string | null }[] | null;
+}
+
+/**
+ * A stored image reference: http(s) URL, app upload path (/uploads/...), or an
+ * inline data:image URL. Empty strings, plain text, and placeholder-only values
+ * (e.g. placeholder image services) do not count.
+ */
+export function isRealCharacterImageRef(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  const v = value.trim();
+  if (!v) return false;
+  const isRef =
+    /^https?:\/\/[^\s/]+/i.test(v) ||
+    /^\/uploads\/[^\s]+/i.test(v) ||
+    /^data:image\/[a-z0-9.+-]+[;,]/i.test(v);
+  if (!isRef) return false;
+  if (/placeholder|placehold\.(co|it)|dummyimage|no[-_ ]?avatar|default[-_ ]?avatar/i.test(v)) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * True when the character has an image: a real `avatar`, or a gallery entry with a
+ * real `url` / `thumbUrl`. Same fields the gacha uses for a card's picture.
+ */
+export function characterHasPublishImage(c: PublishRewardImageSource | null | undefined): boolean {
+  if (!c) return false;
+  if (isRealCharacterImageRef(c.avatar)) return true;
+  const gallery = Array.isArray(c.gallery) ? c.gallery : [];
+  return gallery.some((g) => g && (isRealCharacterImageRef(g.url) || isRealCharacterImageRef(g.thumbUrl)));
+}
+
 /**
  * Detect first-time appearances in a gacha characterWorld and award coins.
  * On first init: mark existing matching characters as already rewarded (no pay).
  * Later: each new character id in that world pays coinsPerPublish once.
- * Edits do not re-pay. Returns updated state + how many coins were granted this call.
+ * Edits do not re-pay.
+ * Image rule: a character with no image is not paid and is NOT recorded as
+ * rewarded, so adding an image later (while still in that world) pays once.
+ * Isekai copies are recorded without paying regardless of image. Returns updated state + how many coins were granted this call.
  */
 export function applyPublishRewards(
   state: UserGachaState,
   config: GachaEconomyConfig,
-  characters: { id: string; world?: string }[],
+  characters: ({ id: string; world?: string } & PublishRewardImageSource)[],
   now = new Date(),
   characterWorld = "Aresria",
   /**
@@ -413,6 +453,8 @@ export function applyPublishRewards(
     }
     if (!match(c.world)) continue;
     if (rewarded.has(c.id)) continue;
+    // No image yet: do not pay and do not record, so a later image can still pay once.
+    if (!characterHasPublishImage(c)) continue;
     rewarded.add(c.id);
     newlyRewardedIds.push(c.id);
     granted += config.coinsPerPublish;

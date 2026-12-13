@@ -250,7 +250,7 @@ export default function SharedWorldlineCollectionPage({
             </h2>
             <p className="text-xs text-neutral-500">
               卡会写到你账号里，character.world =「{worldline.characterWorld}
-              」。首次进入该世界线角色卡世界仍按现有规则发放凑币。
+              」。首次进入该世界线角色卡世界仍按现有规则发放凑币；角色卡需有图片才结算凑币，之后补上图片时再发放。
             </p>
             <input
               autoFocus

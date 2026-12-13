@@ -134,3 +134,27 @@ test("isekai copies do not grant 凑币, normal new cards still do", () => {
   );
   assert.equal(srcWallet.granted, 0);
 });
+
+test("isekai copy with an image still never gets 凑币, even after later saves", () => {
+  const cfg = { ...ECONOMY_DEFAULT, coinsPerPublish: 100 };
+  const base = { ...emptyUserGachaState(), publishInitialized: true };
+  const src = card("c1", "Aresria");
+  const copy = buildIsekaiCopy(src, lines[1]!, "isekai-img", now);
+  assert.ok(copy.avatar);
+  const exempt = isekaiExemptIds([src, copy]);
+  const r = applyPublishRewards(base, cfg, [src, copy], new Date(), "科幻世界线", exempt);
+  assert.equal(r.granted, 0);
+  assert.ok(r.state.rewardedCharacterIds.includes("isekai-img"));
+  const changed = { ...copy, avatar: "https://cdn.example/new.png" };
+  const again = applyPublishRewards(r.state, cfg, [src, changed], new Date(), "科幻世界线", isekaiExemptIds([src, changed]));
+  assert.equal(again.granted, 0);
+  assert.equal(again.state.coins, 0);
+
+  // Copy without an image is still recorded, so adding an image later pays nothing.
+  const bare = { ...copy, id: "isekai-bare", avatar: "", gallery: [] };
+  const b1 = applyPublishRewards(base, cfg, [src, bare], new Date(), "科幻世界线", isekaiExemptIds([src, bare]));
+  assert.equal(b1.granted, 0);
+  const imaged = { ...bare, avatar: "https://cdn.example/late.png" };
+  const b2 = applyPublishRewards(b1.state, cfg, [src, imaged], new Date(), "科幻世界线", isekaiExemptIds([src, imaged]));
+  assert.equal(b2.granted, 0);
+});
