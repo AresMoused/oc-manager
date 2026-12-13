@@ -13,6 +13,7 @@ import {
   rollCharacterRarity,
   urRateForPity,
   urSoftPityRate,
+  characterHasPublishImage,
   validateEconomyEdit,
   walletPublicView,
 } from "./aresriaGachaEconomy";
@@ -105,14 +106,14 @@ test("publish rewards: grandfather existing, pay once per new id", () => {
 
   const pay = applyPublishRewards(state, cfg, [
     { id: "old-1", world: "Aresria" },
-    { id: "new-2", world: "Aresria" },
-    { id: "new-2", world: "Aresria" },
+    { id: "new-2", avatar: "https://cdn.example/x.png", world: "Aresria" },
+    { id: "new-2", avatar: "https://cdn.example/x.png", world: "Aresria" },
   ]);
   assert.equal(pay.granted, 100);
   assert.deepEqual(pay.newlyRewardedIds, ["new-2"]);
   assert.equal(pay.state.coins, 100);
 
-  const again = applyPublishRewards(pay.state, cfg, [{ id: "new-2", world: "Aresria" }]);
+  const again = applyPublishRewards(pay.state, cfg, [{ id: "new-2", avatar: "https://cdn.example/x.png", world: "Aresria" }]);
   assert.equal(again.granted, 0);
   assert.equal(again.state.coins, 100);
 });
@@ -154,7 +155,7 @@ test("publish rewards are per worldline: each world pays only its own characters
   assert.deepEqual(fa.state.rewardedCharacterIds, ["a-old"]);
   assert.deepEqual(fb.state.rewardedCharacterIds, ["b-old"]);
 
-  const later = [...chars, { id: "a-new", world: "Aresria" }, { id: "b-new", world: "星海" }];
+  const later = [...chars, { id: "a-new", avatar: "https://cdn.example/x.png", world: "Aresria" }, { id: "b-new", avatar: "https://cdn.example/x.png", world: "星海" }];
   const pa = applyPublishRewards(fa.state, cfg, later, new Date(), "Aresria");
   const pb = applyPublishRewards(fb.state, cfg, later, new Date(), "星海");
   assert.equal(pa.granted, 100);
@@ -167,4 +168,66 @@ test("publish rewards are per worldline: each world pays only its own characters
   // Publishing again pays nothing more in either world.
   assert.equal(applyPublishRewards(pa.state, cfg, later, new Date(), "Aresria").granted, 0);
   assert.equal(applyPublishRewards(pb.state, cfg, later, new Date(), "星海").granted, 0);
+});
+
+test("publish rewards require an image: no image means no coins and not recorded", () => {
+  const cfg = normalizeEconomyConfig({ coinsPerPublish: 100, dailyFreeTenPulls: 1 });
+  const base = { ...emptyUserGachaState(), publishInitialized: true };
+  const r = applyPublishRewards(base, cfg, [
+    { id: "no-img", world: "Aresria" },
+    { id: "empty-img", world: "Aresria", avatar: "   ", gallery: [] },
+    {
+      id: "placeholder",
+      world: "Aresria",
+      avatar: "https://via.placeholder.com/150",
+      gallery: [{ url: "placeholder" }],
+    },
+    { id: "with-img", world: "Aresria", avatar: "/uploads/abc.png" },
+  ]);
+  assert.equal(r.granted, 100);
+  assert.deepEqual(r.newlyRewardedIds, ["with-img"]);
+  for (const id of ["no-img", "empty-img", "placeholder"]) {
+    assert.ok(!r.state.rewardedCharacterIds.includes(id));
+  }
+
+  // Adding an image later, while still in the worldline's character world, pays once.
+  const later = applyPublishRewards(r.state, cfg, [
+    { id: "no-img", world: "Aresria", gallery: [{ url: "https://cdn.example/g.png" }] },
+    { id: "empty-img", world: "Aresria", avatar: "https://cdn.example/a.png" },
+    { id: "placeholder", world: "Elsewhere", avatar: "https://cdn.example/p.png" },
+  ]);
+  assert.equal(later.granted, 200);
+  assert.deepEqual(later.newlyRewardedIds.sort(), ["empty-img", "no-img"]);
+  assert.equal(later.state.coins, 300);
+
+  // Already rewarded: never paid twice, even if the image changes or is removed.
+  const again = applyPublishRewards(later.state, cfg, [
+    { id: "no-img", world: "Aresria", avatar: "https://cdn.example/other.png" },
+    { id: "with-img", world: "Aresria" },
+  ]);
+  assert.equal(again.granted, 0);
+  assert.equal(again.state.coins, 300);
+
+  // Image added after leaving the world does not pay until back in that world.
+  const moved = applyPublishRewards(later.state, cfg, [
+    { id: "placeholder", world: "星海", avatar: "https://cdn.example/p.png" },
+  ]);
+  assert.equal(moved.granted, 0);
+  const back = applyPublishRewards(moved.state, cfg, [
+    { id: "placeholder", world: "Aresria", avatar: "https://cdn.example/p.png" },
+  ]);
+  assert.equal(back.granted, 100);
+});
+
+test("characterHasPublishImage: avatar or gallery image counts; empty/placeholder do not", () => {
+  assert.equal(characterHasPublishImage({}), false);
+  assert.equal(characterHasPublishImage({ avatar: "", gallery: [] }), false);
+  assert.equal(characterHasPublishImage({ avatar: "https://placehold.co/600x400" }), false);
+  assert.equal(characterHasPublishImage({ avatar: "some text" }), false);
+  assert.equal(characterHasPublishImage({ avatar: " https://cdn.example/a.png " }), true);
+  assert.equal(characterHasPublishImage({ avatar: "data:image/png;base64,AAAA" }), true);
+  assert.equal(
+    characterHasPublishImage({ avatar: "", gallery: [{ url: "", thumbUrl: "/uploads/t.webp" }] }),
+    true
+  );
 });

@@ -618,7 +618,7 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
             单抽 {wallet.coinsPerPull} 币 · 十连 {wallet.coinsPerTenPull} 币（优先消耗免费十连）
           </div>
           <div className="text-xs text-neutral-500">
-            发布到 Aresria 获得 {wallet.coinsPerPublish} 币/角色
+            发布到 Aresria 获得 {wallet.coinsPerPublish} 币/角色（角色卡需有图片，补上图片后发放）
           </div>
           {activePool === "character" && (
             <div className="text-xs text-violet-300/90">
