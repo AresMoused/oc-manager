@@ -10,6 +10,7 @@ import {
   validateScoreAdjustment,
   type AresriaScoreState,
 } from "@/lib/aresriaScore";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -74,6 +75,10 @@ export async function GET(req: NextRequest) {
       saved: loaded.exists,
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "read failed" },
@@ -124,6 +129,10 @@ export async function PUT(req: NextRequest) {
       saved: true,
     });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "save failed" },

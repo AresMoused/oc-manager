@@ -27,11 +27,22 @@ export interface GachaWorldline {
   updatedAt: string;
 }
 
+/** A deleted worldline. Its number and characterWorld are never reassigned. */
+export interface RetiredGachaWorldline {
+  id: string;
+  name: string;
+  worldNumber: number;
+  characterWorld: string;
+  deletedAt: string;
+}
+
 export interface GachaWorldlineCatalog {
   version: 1;
   revision: number;
   updatedAt: string;
   worldlines: GachaWorldline[];
+  /** Deleted worldlines, kept so their numbers / characterWorld values are not reused. */
+  retired: RetiredGachaWorldline[];
 }
 
 export function formatWorldNumber(n: number): string {
@@ -70,6 +81,7 @@ export function emptyCatalog(now = new Date().toISOString()): GachaWorldlineCata
     revision: 0,
     updatedAt: now,
     worldlines: [fantasyWorldline(now)],
+    retired: [],
   };
 }
 
@@ -138,16 +150,94 @@ export function normalizeCatalog(
     seen.add(w.id);
     worldlines.push(w);
   }
+  const retired: RetiredGachaWorldline[] = [];
+  const retiredSeen = new Set<number>();
+  const rawRetired = (raw as { retired?: unknown } | null | undefined)?.retired;
+  if (Array.isArray(rawRetired)) {
+    for (const item of rawRetired) {
+      if (!item || typeof item !== "object") continue;
+      const r = item as Partial<RetiredGachaWorldline>;
+      const n = parseWorldNumber(r.worldNumber);
+      if (n == null || n === FANTASY_WORLD_NUMBER || retiredSeen.has(n)) continue;
+      retiredSeen.add(n);
+      const id = String(r.id || "").trim() || worldlineIdForNumber(n);
+      const name = String(r.name || "").trim() || "世界" + formatWorldNumber(n);
+      retired.push({
+        id,
+        name,
+        worldNumber: n,
+        characterWorld: String(r.characterWorld || "").trim() || name,
+        deletedAt: String(r.deletedAt || new Date(0).toISOString()),
+      });
+    }
+  }
   return {
     version: 1,
     revision: Number(raw?.revision) || 0,
     updatedAt: String(raw?.updatedAt || now),
     worldlines,
+    retired,
   };
 }
 
+export function normalizeRetiredEntry(
+  w: GachaWorldline,
+  deletedAt = new Date().toISOString()
+): RetiredGachaWorldline {
+  return {
+    id: w.id,
+    name: w.name,
+    worldNumber: w.worldNumber,
+    characterWorld: w.characterWorld,
+    deletedAt,
+  };
+}
+
+/** Numbers in use plus retired (deleted) numbers, which are never reassigned. */
 export function usedWorldNumbers(catalog: GachaWorldlineCatalog): Set<number> {
-  return new Set(catalog.worldlines.map((w) => w.worldNumber));
+  const used = new Set(catalog.worldlines.map((w) => w.worldNumber));
+  for (const r of catalog.retired || []) used.add(r.worldNumber);
+  return used;
+}
+
+function normName(s: unknown): string {
+  return String(s ?? "").trim();
+}
+
+/** characterWorld values taken by current or retired worldlines, plus "Aresria". */
+export function reservedCharacterWorlds(catalog: GachaWorldlineCatalog): Set<string> {
+  const set = new Set<string>([FANTASY_CHARACTER_WORLD]);
+  for (const w of catalog.worldlines) set.add(normName(w.characterWorld));
+  for (const r of catalog.retired || []) set.add(normName(r.characterWorld));
+  return set;
+}
+
+export type WorldlineNameCheck =
+  | { ok: true; name: string }
+  | { ok: false; error: string };
+
+/**
+ * Validate an admin-entered worldline name (blank allowed; blank is labelled by number later).
+ * Rejects "Aresria" and any name equal to a current/retired world's characterWorld or display name.
+ */
+export function checkNewWorldlineName(
+  catalog: GachaWorldlineCatalog,
+  enteredName: string | null | undefined
+): WorldlineNameCheck {
+  const name = normName(enteredName);
+  if (!name) return { ok: true, name: "" };
+  if (name.length > 60) return { ok: false, error: "世界线名称过长（最多 60 个字符）" };
+  if (name === FANTASY_CHARACTER_WORLD) {
+    return { ok: false, error: "不能使用名称「Aresria」，该名称属于奇幻世界线的角色卡世界" };
+  }
+  const reserved = reservedCharacterWorlds(catalog);
+  const displayNames = new Set<string>();
+  for (const w of catalog.worldlines) displayNames.add(normName(w.name));
+  for (const r of catalog.retired || []) displayNames.add(normName(r.name));
+  if (reserved.has(name) || displayNames.has(name)) {
+    return { ok: false, error: "已有世界线（或已删除的世界线）使用名称「" + name + "」，请换一个名称" };
+  }
+  return { ok: true, name };
 }
 
 /**
@@ -196,20 +286,37 @@ export function createWorldlineInCatalog(
   catalog: GachaWorldlineCatalog,
   input: CreateWorldlineInput = {}
 ): CreateWorldlineResult {
+  const nameCheck = checkNewWorldlineName(catalog, input.name);
+  if (!nameCheck.ok) return { ok: false, error: nameCheck.error };
+  const entered = nameCheck.name;
   const used = usedWorldNumbers(catalog);
+  const retiredIds = new Set((catalog.retired || []).map((r) => r.id));
+  const reserved = reservedCharacterWorlds(catalog);
+  // Skip numbers whose id was retired, and (for blank names) numbers whose default
+  // label 世界XXXX would collide with an existing characterWorld.
+  for (let n = WORLD_NUMBER_MIN; n <= WORLD_NUMBER_MAX; n++) {
+    if (used.has(n)) continue;
+    if (retiredIds.has(worldlineIdForNumber(n))) {
+      used.add(n);
+      continue;
+    }
+    if (!entered && reserved.has(resolveWorldlineName("", n))) used.add(n);
+  }
   const worldNumber = pickUnusedWorldNumber(used, input.rng || Math.random);
   if (worldNumber == null) {
     return { ok: false, error: "已无可用世界号（1–9999 已满）" };
   }
   const now = input.now || new Date().toISOString();
-  const name = resolveWorldlineName(input.name, worldNumber);
+  const name = resolveWorldlineName(entered, worldNumber);
   const id = worldlineIdForNumber(worldNumber);
-  if (catalog.worldlines.some((w) => w.id === id)) {
+  if (catalog.worldlines.some((w) => w.id === id) || retiredIds.has(id)) {
     return { ok: false, error: "世界线 id 冲突，请重试" };
   }
+  if (reserved.has(name)) {
+    return { ok: false, error: "已有世界线使用名称「" + name + "」，请换一个名称" };
+  }
   // character.world uses the display name so cards stay readable; fantasy keeps "Aresria".
-  const characterWorld =
-    worldNumber === FANTASY_WORLD_NUMBER ? FANTASY_CHARACTER_WORLD : name;
+  const characterWorld = name;
   const worldline: GachaWorldline = {
     id,
     name,
@@ -277,6 +384,10 @@ export function deleteWorldlineFromCatalog(
       revision: (catalog.revision || 0) + 1,
       updatedAt: now,
       worldlines: catalog.worldlines.filter((w) => w.id !== worldId),
+      retired: [
+        ...(catalog.retired || []).filter((r) => r.worldNumber !== target.worldNumber),
+        normalizeRetiredEntry(target, now),
+      ],
     },
   };
 }

@@ -7,6 +7,7 @@ import {
   writeAresriaLibraryIfRevision,
 } from "@/lib/aresriaLibraryServer";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,10 @@ export async function GET(req: NextRequest) {
     const library = await readAresriaLibrary(worldId);
     return NextResponse.json({ library, scoreOptions: libraryScoreOptions(library) });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "library read failed" },
@@ -73,6 +78,10 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ changes, library: saved, scoreOptions: libraryScoreOptions(saved) });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "library save failed" },

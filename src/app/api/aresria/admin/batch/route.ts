@@ -11,6 +11,7 @@ import {
   writeAresriaRosterIfRevision,
 } from "@/lib/aresriaRosterServer";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,6 +60,10 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ changes: result.changes, roster: saved });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "batch edit failed" },

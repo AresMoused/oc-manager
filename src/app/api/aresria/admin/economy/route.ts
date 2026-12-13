@@ -7,6 +7,7 @@ import {
 } from "@/lib/aresriaGachaEconomyServer";
 import { normalizeEconomyConfig, validateEconomyEdit } from "@/lib/aresriaGachaEconomy";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,10 @@ export async function GET(req: NextRequest) {
     const config = await readGachaEconomyConfig(worldId);
     return NextResponse.json({ config, revision: config.revision || 0 });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "economy read failed" },
@@ -71,6 +76,10 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ config: saved, revision: saved.revision || 0 });
   } catch (e) {
+    {
+      const missing = worldlineNotFoundResponse(e);
+      if (missing) return missing;
+    }
     console.error(e);
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "economy save failed" },
