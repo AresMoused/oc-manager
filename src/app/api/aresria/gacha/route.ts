@@ -32,6 +32,12 @@ import {
   type GachaPullCount,
 } from "@/lib/aresriaGacha";
 import { resolveWorldlineFromRequest } from "@/lib/aresriaWorldId";
+import { isAdminUser } from "@/lib/admin";
+import { readAdminGachaSettings } from "@/lib/aresriaAdminGachaServer";
+import {
+  adminUnlimitedApplies,
+  planAdminUnlimitedPull,
+} from "@/lib/aresriaAdminGacha";
 import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 
 export const runtime = "nodejs";
@@ -112,15 +118,18 @@ export async function GET(req: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
+    const viewerIsAdmin = isAdminUser(session.user);
     const poolParam = req.nextUrl.searchParams.get("pool") || "character";
     const pool: GachaPoolId = isGachaPoolId(poolParam) ? poolParam : "character";
 
-    const [library, roster, eventCfg, economy] = await Promise.all([
+    const [library, roster, eventCfg, economy, adminSettings] = await Promise.all([
       readAresriaLibrary(worldId),
       readAresriaRoster(worldId),
       readAresriaEventPool(worldId),
       loadUserGachaStateForPull(session.user.id, worldId),
+      viewerIsAdmin ? readAdminGachaSettings(worldId) : Promise.resolve(null),
     ]);
+    const adminUnlimited = adminUnlimitedApplies(viewerIsAdmin, adminSettings);
 
     const availability = {
       character: poolAvailability("character", roster, eventCfg),
@@ -139,6 +148,8 @@ export async function GET(req: NextRequest) {
       pool,
       preview,
       wallet: walletPublicView(economy.state, economy.config),
+      // True only for an authenticated admin while this worldline's switch is ON.
+      adminUnlimited,
       note:
         "三个卡池共用凑币与每日免费十连。角色创作卡池按二游式稀有度与保底抽取；抽卡不写入名单、不认领。",
     });
@@ -169,6 +180,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const userId = session.user.id;
+    const viewerIsAdmin = isAdminUser(session.user);
     const body = await req.json().catch(() => ({}));
     const worldline = await resolveWorldlineFromRequest(req, body);
     const worldId = worldline.id;
@@ -197,9 +209,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: availability.reason || "卡池未开放" }, { status: 400 });
     }
 
+    // Admin-exclusive unlimited mode: decided on the server from the session's
+    // admin identity and this worldline's stored switch. Client flags are ignored.
+    const adminUnlimited = viewerIsAdmin
+      ? adminUnlimitedApplies(true, await readAdminGachaSettings(worldId))
+      : false;
+
     for (let attempt = 0; attempt < MAX_CAS_RETRIES; attempt++) {
       const { state, config } = await loadUserGachaStateForPull(userId, worldId);
-      const charge = planPullCharge(state, config, count as GachaPullCount);
+      const charge = adminUnlimited
+        ? planAdminUnlimitedPull(state, config)
+        : planPullCharge(state, config, count as GachaPullCount);
       if (!charge.ok) {
         return NextResponse.json(
           { error: charge.error, wallet: walletPublicView(state, config) },
@@ -248,7 +268,9 @@ export async function POST(req: NextRequest) {
         charged: {
           useFreeTenPull: charge.useFreeTenPull,
           coinCost: charge.coinCost,
+          adminUnlimited,
         },
+        adminUnlimited,
       });
     }
 
