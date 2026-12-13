@@ -4,6 +4,8 @@ import { aresriaUrl, withWorldBody } from "@/lib/aresriaClient";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import GachaCardModal, { type GachaCardModalTarget } from "@/components/GachaCardModal";
+import { useAppData } from "@/context/AppDataContext";
 import {
   GACHA_POOL_META,
   GACHA_RARITY_STYLE,
@@ -128,18 +130,24 @@ function ResultCard({
   index,
   animate,
   reducedMotion,
+  onOpen,
+  opened,
 }: {
   card: GachaCard;
   index: number;
   animate: boolean;
   reducedMotion: boolean;
+  onOpen?: () => void;
+  opened?: boolean;
 }) {
   const style = GACHA_RARITY_STYLE[card.rarity];
   const delay = reducedMotion ? 0 : index * 80;
   const isCharacterPool = card.pool === "character";
   return (
     <div
-      className={`relative flex flex-col overflow-hidden rounded-xl border-2 bg-[#121018] ${style.border} shadow-lg ${style.glow} ${
+      onClick={onOpen}
+      title={onOpen ? "点击并确认后弹窗打开角色卡" : undefined}
+      className={`${onOpen ? "cursor-pointer transition hover:-translate-y-0.5 " : ""}relative flex flex-col overflow-hidden rounded-xl border-2 bg-[#121018] ${style.border} shadow-lg ${style.glow} ${
         animate && !reducedMotion ? "gacha-card-in" : ""
       }`}
       style={animate && !reducedMotion ? { animationDelay: `${delay}ms` } : undefined}
@@ -148,7 +156,6 @@ function ResultCard({
         label={card.character || card.surname + "·" + card.race}
         rarity={card.rarity}
         imageUrl={card.imageUrl}
-        href={card.href}
         className="aspect-[3/4] w-full rounded-none border-0 border-b border-dashed"
       />
       <div className="flex flex-1 flex-col gap-1 p-2.5">
@@ -170,13 +177,21 @@ function ResultCard({
             : `#${card.slotId} · 种 ${card.raceScore} / 职 ${card.occupationScore} / 姓 ${card.surnameScore}`}
         </p>
         {card.character ? (
-          <p className="truncate text-[10px] text-violet-300/90">
-            {card.character}
-            {card.href ? " · 点击图片打开角色卡" : card.imageUrl ? " · 角色卡在作者账号中" : ""}
-          </p>
-        ) : isCharacterPool ? (
-          <p className="text-[10px] text-neutral-500">仅预览组合，不创建角色卡</p>
+          <p className="truncate text-[10px] text-violet-300/90">{card.character}</p>
         ) : null}
+        {onOpen && (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="mt-1 rounded-lg border border-amber-600/50 bg-amber-950/30 px-2 py-1 text-[11px] text-amber-100 hover:bg-amber-900/40"
+          >
+            {opened
+              ? "再次打开角色卡"
+              : isCharacterPool
+                ? "创建并打开角色卡"
+                : "打开角色卡"}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -374,6 +389,15 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
   const [wallet, setWallet] = useState<WalletInfo | null>(null);
   /** Server says: viewer is an admin and this worldline's admin unlimited switch is ON. */
   const [adminUnlimited, setAdminUnlimited] = useState(false);
+  const [resultSeed, setResultSeed] = useState(0);
+  /** Result index awaiting confirmation. */
+  const [pendingOpen, setPendingOpen] = useState<number | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [openError, setOpenError] = useState("");
+  const [cardModal, setCardModal] = useState<GachaCardModalTarget | null>(null);
+  /** Result indexes already opened in this draw (button label only). */
+  const [openedIdx, setOpenedIdx] = useState<number[]>([]);
+  const { reload: reloadAppData } = useAppData();
   const skipRef = useRef(false);
   const timers = useRef<number[]>([]);
 
@@ -486,6 +510,9 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "抽取失败");
       const nextCards = j.cards as GachaCard[];
+      setResultSeed(Number(j.seed) >>> 0);
+      setOpenedIdx([]);
+      setPendingOpen(null);
       if (j.wallet) setWallet(j.wallet as WalletInfo);
       if (typeof j.adminUnlimited === "boolean") setAdminUnlimited(j.adminUnlimited);
       setHistory((h) =>
@@ -509,6 +536,67 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
     }
   };
 
+  const confirmOpen = async () => {
+    if (pendingOpen == null || opening) return;
+    const index = pendingOpen;
+    const card = cards[index];
+    if (!card) return;
+    setOpening(true);
+    setOpenError("");
+    try {
+      const res = await fetch("/api/aresria/gacha/open-card", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          withWorldBody(worldId, {
+            pool: card.pool,
+            resultKey: card.pool + ":" + String(resultSeed) + ":" + String(index),
+            card: {
+              slotId: card.slotId,
+              race: card.race,
+              occupation: card.occupation,
+              surname: card.surname,
+              surnameEn: card.surnameEn,
+              raceScore: card.raceScore,
+              occupationScore: card.occupationScore,
+              surnameScore: card.surnameScore,
+              total: card.total,
+              rarity: card.rarity,
+              characterId: card.characterId,
+              authorId: card.authorId,
+            },
+          })
+        ),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "打开角色卡失败");
+      if (j.mode === "readonly") {
+        setCardModal({
+          mode: "readonly",
+          ownerId: String(j.ownerId || ""),
+          ownerName: String(j.ownerName || ""),
+          character: j.character,
+          characterWorld: String(j.characterWorld || ""),
+          worldlineId: worldId,
+        });
+      } else {
+        if (j.created) await reloadAppData();
+        setCardModal({
+          mode: "edit",
+          characterId: String(j.characterId),
+          created: j.created === true,
+          characterWorld: String(j.characterWorld || ""),
+        });
+      }
+      setOpenedIdx((prev) => (prev.includes(index) ? prev : [...prev, index]));
+      setPendingOpen(null);
+    } catch (e) {
+      setOpenError(e instanceof Error ? e.message : "打开角色卡失败");
+    } finally {
+      setOpening(false);
+    }
+  };
+
   const skipReveal = () => {
     skipRef.current = true;
     setSkipRequested(true);
@@ -517,8 +605,60 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
     setPhase("results");
   };
 
+  const pendingCard = pendingOpen != null ? cards[pendingOpen] : undefined;
+
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4">
+      {pendingCard && (
+        <div className="fixed inset-0 z-[65] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md space-y-3 rounded-xl border border-neutral-700 bg-[#111] p-5">
+            <h3 className="text-lg font-semibold text-white">
+              {pendingCard.pool === "character" ? "用这个抽卡结果创建角色卡？" : "打开这张角色卡？"}
+            </h3>
+            <div className="rounded-lg border border-neutral-800 bg-[#0c0c0c] px-3 py-2 text-sm text-neutral-200">
+              <div className="flex items-center gap-2">
+                <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${GACHA_RARITY_STYLE[pendingCard.rarity].badge}`}>
+                  {pendingCard.rarity}
+                </span>
+                <span className="font-medium">
+                  {pendingCard.character || pendingCard.surname + "·" + pendingCard.race}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-neutral-400">
+                种族 {pendingCard.race} · 职业 {pendingCard.occupation} · 姓氏 {pendingCard.surname} · 总分 {pendingCard.total}
+              </p>
+              {pendingCard.author && pendingCard.pool !== "character" && (
+                <p className="mt-1 text-xs text-neutral-500">作者：{pendingCard.author}</p>
+              )}
+            </div>
+            <p className="text-xs text-neutral-400">
+              {pendingCard.pool === "character"
+                ? "确认后会在本世界线的角色卡世界中新建一张你的角色卡（预填种族、职业、姓氏），并以弹窗打开，可用 AI 辅助填写。不会写入名单、不会认领；新卡没有图片，暂不发放凑币。"
+                : "确认后以弹窗打开这张角色卡。如果是你自己的卡，可以直接编辑并用 AI 辅助填写；如果是其他作者的卡，只能查看。"}
+            </p>
+            {openError && <p className="break-all text-xs text-rose-400">{openError}</p>}
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={opening}
+                onClick={() => setPendingOpen(null)}
+                className="px-4 py-2 text-sm text-neutral-400 hover:text-white"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                disabled={opening}
+                onClick={() => void confirmOpen()}
+                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-amber-950 hover:bg-amber-400 disabled:opacity-50"
+              >
+                {opening ? "打开中…" : "确认并打开"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {cardModal && <GachaCardModal target={cardModal} onClose={() => setCardModal(null)} />}
       <style>{`
         @keyframes gacha-flash {
           0% { opacity: 0; transform: scale(0.92); }
@@ -761,9 +901,9 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
               <div className="relative z-10 mt-4 flex flex-wrap items-end justify-between gap-3">
                 <p className="max-w-sm text-xs text-amber-950/70">
                   {activePool === "character"
-                    ? "角色创作卡池按二游式稀有度与保底抽取新组合，仅占位图，不创建角色卡。"
+                    ? "角色创作卡池按二游式稀有度与保底抽取新组合；抽完后可点结果，确认后弹窗创建并打开角色卡。"
                     : activePool === "image"
-                      ? "图片创作卡池从已认领角色卡抽取；有图则显示，抽卡结束后可按权限打开角色卡。"
+                      ? "图片创作卡池从已认领角色卡抽取；有图则显示，抽卡结束后可点结果，确认后弹窗打开角色卡。"
                       : "活动限定卡池由管理员设定开始时间与各角色出现权重。"}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -849,8 +989,8 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
               </h2>
               <p className="text-xs text-neutral-500">
                 {activePool === "character"
-                  ? "角色创作结果为新组合占位图"
-                  : "已认领角色有图时显示角色图；点图片可按权限打开角色卡"}
+                  ? "角色创作结果为新组合占位图；点「创建并打开角色卡」并确认后，会弹窗打开角色卡并用 AI 辅助填写"
+                  : "已认领角色有图时显示角色图；点「打开角色卡」并确认后弹窗打开，自己的卡可编辑，别人的卡只读"}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -897,6 +1037,11 @@ export default function AresriaGachaView({ worldId }: { worldId: string }) {
                 index={i}
                 animate
                 reducedMotion={reducedMotion}
+                onOpen={() => {
+                  setOpenError("");
+                  setPendingOpen(i);
+                }}
+                opened={openedIdx.includes(i)}
               />
             ))}
           </div>
