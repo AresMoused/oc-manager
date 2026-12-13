@@ -37,7 +37,7 @@ import { worldlineNotFoundResponse } from "@/lib/aresriaWorldlineErrors";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function enrichCards(cards: GachaCard[], viewerId: string, characterWorld: string): Promise<GachaCard[]> {
+async function enrichCards(cards: GachaCard[], viewerId: string, characterWorld: string, worldlineId: string): Promise<GachaCard[]> {
   const shares = await listShares();
   const authorCache = new Map<string, Awaited<ReturnType<typeof readUserAppData>> | null>();
 
@@ -84,6 +84,7 @@ async function enrichCards(cards: GachaCard[], viewerId: string, characterWorld:
         authorId: card.authorId,
         characterId: card.characterId,
         shareId,
+        sharedWorldlineId: worldlineId,
       });
     }
     out.push({ ...card, imageUrl, href });
@@ -236,7 +237,7 @@ export async function POST(req: NextRequest) {
       const saved = await writeUserGachaStateIfRevision(userId, state.revision, next, worldId);
       if (!saved) continue;
 
-      const cards = await enrichCards(result.cards, userId, characterWorld);
+      const cards = await enrichCards(result.cards, userId, characterWorld, worldId);
       return NextResponse.json({
         pool: result.pool,
         cards,

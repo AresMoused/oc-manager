@@ -515,6 +515,11 @@ export function resolveGachaHref(input: {
   authorId: string;
   characterId: string;
   shareId: string | null;
+  /**
+   * When no share exists, link other authors' cards to the shared collection
+   * for this gacha worldline (e.g. /shared-aresria/aresria/character/...).
+   */
+  sharedWorldlineId?: string | null;
 }): string | null {
   const { viewerId, authorId, characterId, shareId } = input;
   if (!characterId) return null;
@@ -523,6 +528,17 @@ export function resolveGachaHref(input: {
   }
   if (shareId) {
     return "/shared/" + shareId + "/character/" + characterId;
+  }
+  const worldlineId = String(input.sharedWorldlineId || "").trim();
+  if (worldlineId && authorId) {
+    return (
+      "/shared-aresria/" +
+      encodeURIComponent(worldlineId) +
+      "/character/" +
+      encodeURIComponent(authorId) +
+      "/" +
+      encodeURIComponent(characterId)
+    );
   }
   return null;
 }

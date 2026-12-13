@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -15,6 +15,12 @@ import {
 } from "@/lib/storage";
 import { useWorldCatalog } from "@/hooks/useWorldCatalog";
 import { useAppData } from "@/context/AppDataContext";
+import {
+  SHARED_ARESRIA_COLOR,
+  SHARED_ARESRIA_PATH,
+  SHARED_ARESRIA_WORLD_ID,
+  isWorldlineCharacterWorldEntry,
+} from "@/lib/sharedAresria";
 
 export default function WorldsHomePage() {
   const router = useRouter();
@@ -32,26 +38,81 @@ export default function WorldsHomePage() {
   const [editName, setEditName] = useState("");
   const [editColor, setEditColor] = useState("");
   const [editSystem, setEditSystem] = useState<WorldSystem>("generic");
+  const [sharedWorldlineCount, setSharedWorldlineCount] = useState<number | null>(null);
+  const [worldlineCharacterWorlds, setWorldlineCharacterWorlds] = useState<
+    { characterWorld: string }[]
+  >([]);
 
   const worldNames = useMemo(
     () => new Set(worlds.map((w) => w.name.trim()).filter(Boolean)),
     [worlds]
   );
 
+  /** Hide personal worlds that duplicate a live worldline characterWorld. */
+  const personalWorlds = useMemo(
+    () =>
+      worlds.filter(
+        (w) => !isWorldlineCharacterWorldEntry(w, worldlineCharacterWorlds)
+      ),
+    [worlds, worldlineCharacterWorlds]
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/shared-aresria", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return;
+        const lines = Array.isArray(d.worldlines) ? d.worldlines : [];
+        setWorldlineCharacterWorlds(
+          lines.map((w: { characterWorld?: string }) => ({
+            characterWorld: String(w.characterWorld || ""),
+          }))
+        );
+        if (typeof d.totalWorldlines === "number") {
+          setSharedWorldlineCount(d.totalWorldlines);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [loaded]);
+
   const countInWorld = (worldName: string) =>
     characters.filter((c) => c.world?.trim() === worldName).length;
+
+  const reservedCharacterWorlds = useMemo(
+    () =>
+      new Set(
+        worldlineCharacterWorlds
+          .map((w) => w.characterWorld.trim())
+          .filter(Boolean)
+      ),
+    [worldlineCharacterWorlds]
+  );
 
   const unassigned = useMemo(
     () =>
       characters.filter((c) => {
         const w = c.world?.trim() || "";
+        // Worldline characterWorlds are covered by the Aresria entrance.
+        if (w && reservedCharacterWorlds.has(w)) return false;
         return !w || !worldNames.has(w);
       }),
-    [characters, worldNames]
+    [characters, worldNames, reservedCharacterWorlds]
   );
 
   const handleCreate = () => {
     if (!name.trim()) return;
+    if (reservedCharacterWorlds.has(name.trim())) {
+      alert(
+        "「" +
+          name.trim() +
+          "」是抽卡世界线的角色卡世界，请从首页 Aresria 入口进入对应世界线，不能新建同名私人世界。"
+      );
+      return;
+    }
     addWorld(name.trim(), color, system);
     setName("");
     setSystem("generic");
@@ -67,6 +128,14 @@ export default function WorldsHomePage() {
 
   const saveEdit = () => {
     if (!editingId || !editName.trim()) return;
+    if (reservedCharacterWorlds.has(editName.trim())) {
+      alert(
+        "不能改名为「" +
+          editName.trim() +
+          "」：那是抽卡世界线的共用角色卡世界，请走 Aresria 入口。"
+      );
+      return;
+    }
     updateWorld(editingId, {
       name: editName.trim(),
       color: editColor,
@@ -159,23 +228,43 @@ export default function WorldsHomePage() {
           <div className="text-center py-20 text-neutral-500">Loading...</div>
         ) : (
           <>
-            {worlds.length === 0 ? (
-              <div className="text-center py-16 border border-dashed border-neutral-800 rounded-xl mb-10">
-                <p className="text-4xl mb-3">🌍</p>
-                <p className="text-neutral-400 mb-1">还没有世界</p>
-                <p className="text-neutral-600 text-sm mb-6">
-                  创建一个世界开始管理角色与关系
-                </p>
-                <button
-                  onClick={() => setShowCreate(true)}
-                  className="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-white"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                {/* Shared Aresria — always visible, one entry for everyone */}
+                <div
+                  key={SHARED_ARESRIA_WORLD_ID}
+                  className="group bg-[#111] border border-violet-800/50 rounded-xl overflow-hidden hover:border-violet-500 transition"
                 >
-                  Create first world
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-                {worlds.map((w) => (
+                  <button
+                    type="button"
+                    onClick={() => router.push(SHARED_ARESRIA_PATH)}
+                    className="w-full text-left p-5 space-y-3"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-3 h-3 rounded-full shrink-0"
+                        style={{ backgroundColor: SHARED_ARESRIA_COLOR }}
+                      />
+                      <h3 className="font-semibold text-white truncate text-lg">
+                        Aresria
+                      </h3>
+                      <span className="text-[10px] text-violet-300 bg-violet-950/70 border border-violet-800/60 px-1.5 py-0.5 rounded shrink-0">
+                        入口
+                      </span>
+                    </div>
+                    <p className="text-xs text-neutral-500">
+                      {sharedWorldlineCount == null
+                        ? "…"
+                        : sharedWorldlineCount}{" "}
+                      条世界线 · 按世界线收纳共用角色卡
+                    </p>
+                  </button>
+                  <div className="px-5 pb-4">
+                    <p className="text-[11px] text-neutral-600">
+                      特殊入口；进入后选择世界线查看与发布
+                    </p>
+                  </div>
+                </div>
+                {personalWorlds.map((w) => (
                   <div
                     key={w.id}
                     className="group bg-[#111] border border-neutral-800 rounded-xl overflow-hidden hover:border-neutral-600 transition"
@@ -239,6 +328,11 @@ export default function WorldsHomePage() {
                   </div>
                 ))}
               </div>
+
+            {personalWorlds.length === 0 && (
+              <p className="text-center text-sm text-neutral-600 -mt-6 mb-10">
+                还可以创建私人世界；抽卡世界线的角色卡请走 Aresria 入口。
+              </p>
             )}
 
             <section className="space-y-4">

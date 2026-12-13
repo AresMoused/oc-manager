@@ -259,6 +259,26 @@ test("claimed row maps; pickCharacterImage and href privacy", () => {
     resolveGachaHref({ viewerId: "other", authorId: "author-1", characterId: "char-1", shareId: null }),
     null
   );
+  assert.equal(
+    resolveGachaHref({
+      viewerId: "other",
+      authorId: "author-1",
+      characterId: "char-1",
+      shareId: null,
+      sharedWorldlineId: "w-sci",
+    }),
+    "/shared-aresria/w-sci/character/author-1/char-1"
+  );
+  assert.equal(
+    resolveGachaHref({
+      viewerId: "other",
+      authorId: "author-1",
+      characterId: "char-1",
+      shareId: null,
+      sharedWorldlineId: "aresria",
+    }),
+    "/shared-aresria/aresria/character/author-1/char-1"
+  );
 });
 
 test("highest rarity and standard gacha color language", () => {
