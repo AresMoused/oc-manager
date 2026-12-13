@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { AiApiConfig, AiModelParams, ChatMessage } from "@/lib/aiConfig";
 import { completeChat, fetchModels } from "@/lib/aiConfig";
@@ -51,6 +51,7 @@ import { illustrateReply } from "@/lib/chatImage";
 import type { Character, GalleryImage } from "@/lib/types";
 import ChatMsgBar from "@/components/ChatMsgBar";
 import { useDockGeo } from "@/hooks/useDockGeo";
+import { getAiAssistTarget, subscribeAiAssistTarget } from "@/lib/aiAssistTarget";
 
 type Panel = "none" | "settings" | "history";
 type Tab = "api" | "params" | "persona" | "preset" | "types" | "features";
@@ -121,7 +122,10 @@ export default function ZhiHuiJiDock() {
     saveChatParams(n);
   };
 
-  const charId = pathname.match(/^\/character\/([^/]+)/)?.[1];
+  const routeCharId = pathname.match(/^\/character\/([^/]+)/)?.[1];
+  // A card opened in an in-page popup (gacha result) counts as the current character.
+  const popupCharId = useSyncExternalStore(subscribeAiAssistTarget, getAiAssistTarget, () => "");
+  const charId = routeCharId || popupCharId || undefined;
   const pageChar = charId ? characters.find((c) => c.id === charId) : undefined;
   const onShare = pathname.startsWith("/shared/");
 
