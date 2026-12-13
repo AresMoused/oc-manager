@@ -359,7 +359,7 @@ export default function AresriaGachaView() {
   const [cards, setCards] = useState<GachaCard[]>([]);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState(false);
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
   const [preview, setPreview] = useState<PoolPreview | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [revealFlash, setRevealFlash] = useState<GachaRarity | null>(null);
@@ -536,7 +536,7 @@ export default function AresriaGachaView() {
           <h1 className="text-2xl font-semibold text-white">Aresria 卡池</h1>
           <p className="mt-1 text-sm text-neutral-400">
             三个卡池独立抽取 · 稀有度按出身总分 ·{" "}
-            <span className="text-amber-200/90">不写入名单、不认领、无货币消耗</span>
+            <span className="text-amber-200/90">不写入名单、不认领 · 消耗每日免费十连或凑币</span>
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
