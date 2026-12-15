@@ -1,0 +1,1389 @@
+{
+  "world": "赛博朋克世界线",
+  "purpose": "赛博朋克世界线抽卡资料库。出身/改造谱系、职业与姓氏参考 Cyberpunk RED 的角色定位与夜城气质原创填写，不含规则书原文。",
+  "preset": "cyberpunk-red-inspired",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
+  "scoreWeights": {
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "-2": 4,
+    "-1": 12
+  },
+  "weightNote": "权重属于分数档，不属于单条资料。",
+  "drawRule": [
+    "只从 cityResident 为 true 的条目里抽。",
+    "先按 scoreWeights 抽出一个分数。",
+    "再从该分数的条目里均匀抽出一条。",
+    "出身、职业、姓氏分开抽，互不影响。",
+    "出身总分 = 出身分 + 职业分 + 姓氏分。"
+  ],
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "street-kid",
+      "name": "街头小子",
+      "nameEn": "Street Kid",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在霓虹街区长大，熟悉黑市与帮派潜规则"
+    },
+    {
+      "id": "corp-brat",
+      "name": "企业子弟",
+      "nameEn": "Corp Brat",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "从小在企业园区长大，懂流程与人脉"
+    },
+    {
+      "id": "nomad-blood",
+      "name": "流浪氏族",
+      "nameEn": "Nomad Blood",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "车队与氏族出身，重信义与生存"
+    },
+    {
+      "id": "boostergang",
+      "name": "强化帮成员",
+      "nameEn": "Booster",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "靠外骨骼和激素混街头的狠角色"
+    },
+    {
+      "id": "chrome-light",
+      "name": "轻度改造者",
+      "nameEn": "Light Chrome",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "义眼、接口等基础改造，仍像普通人"
+    },
+    {
+      "id": "chrome-heavy",
+      "name": "重度改造者",
+      "nameEn": "Heavy Chrome",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "四肢与器官大量义体化，战斗向"
+    },
+    {
+      "id": "full-borg",
+      "name": "全义体",
+      "nameEn": "Full Borg",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "肉体所剩无几，机体维护成本极高"
+    },
+    {
+      "id": "net-touched",
+      "name": "网域触感者",
+      "nameEn": "Net-Touched",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "长期潜网，神经接口异常灵敏"
+    },
+    {
+      "id": "ripperdoc-patient",
+      "name": "魔改诊所常客",
+      "nameEn": "Clinic Regular",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在地下诊所反复升级身体"
+    },
+    {
+      "id": "ex-militech",
+      "name": "军用企业退役",
+      "nameEn": "Ex-Militech",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "受过企业或军方战术训练"
+    },
+    {
+      "id": "ex-trauma",
+      "name": "创伤小组退役",
+      "nameEn": "Ex-Trauma Team",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "急救与火力掩护经验丰富"
+    },
+    {
+      "id": "fixer-spawn",
+      "name": "中间人学徒",
+      "nameEn": "Fixer Spawn",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "从小跟中间人跑腿，消息灵通"
+    },
+    {
+      "id": "media-brat",
+      "name": "媒体新血",
+      "nameEn": "Media Brat",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "习惯镜头与舆论战"
+    },
+    {
+      "id": "techie-alley",
+      "name": "技师巷出身",
+      "nameEn": "Tech Alley",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在废件堆里学会拆装一切"
+    },
+    {
+      "id": "exec-ladder",
+      "name": "企业梯队",
+      "nameEn": "Exec Track",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "被当作干部苗子培养"
+    },
+    {
+      "id": "lawman-family",
+      "name": "执法世家",
+      "nameEn": "Lawman Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "家族世代吃警徽这碗饭"
+    },
+    {
+      "id": "rocker-scene",
+      "name": "摇滚圈遗孤",
+      "nameEn": "Rocker Scene",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在地下演出与粉丝暴动中长大"
+    },
+    {
+      "id": "combat-junkie",
+      "name": "战斗成瘾者",
+      "nameEn": "Combat Junkie",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "为肾上腺素活着的街头拳手"
+    },
+    {
+      "id": "synth-curious",
+      "name": "合成体亲和",
+      "nameEn": "Synth-Affinity",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "与仿生/AI 相处自然"
+    },
+    {
+      "id": "dust-runner",
+      "name": "灰区跑手",
+      "nameEn": "Dust Runner",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "来自城市边缘废土补给线"
+    },
+    {
+      "id": "night-market",
+      "name": "夜市孩子",
+      "nameEn": "Night Market Kid",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在违禁品摊位间穿梭长大"
+    },
+    {
+      "id": "arcology-born",
+      "name": "巨型都市体居民",
+      "nameEn": "Arcology Born",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "垂直城市上层的封闭生活"
+    },
+    {
+      "id": "subway-tribe",
+      "name": "地铁部族",
+      "nameEn": "Subway Tribe",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "地下轨道网络中的流浪群体"
+    },
+    {
+      "id": "chrome-purist",
+      "name": "肉体纯粹派",
+      "nameEn": "Flesh Purist",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "尽量少装义体，靠技巧吃饭"
+    },
+    {
+      "id": "delta-clone",
+      "name": "量产克隆体",
+      "nameEn": "Delta Clone",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "企业流水线生物资产出身"
+    },
+    {
+      "id": "data-ghost",
+      "name": "数据幽灵后裔",
+      "nameEn": "Data Ghost Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "家族传说与失联网跑者有关"
+    },
+    {
+      "id": "pacifica-wreck",
+      "name": "帕西菲卡废墟民",
+      "nameEn": "Pacifica Wreck",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在废弃度假区求生"
+    },
+    {
+      "id": "watson-rat",
+      "name": "沃森区老鼠",
+      "nameEn": "Watson Rat",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "高密度贫民区生存专家"
+    },
+    {
+      "id": "westbrook-glitter",
+      "name": "西溪光鲜族",
+      "nameEn": "Westbrook Glitter",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "娱乐区光鲜外表下的投机者"
+    },
+    {
+      "id": "heywood-heart",
+      "name": "海伍德硬汉",
+      "nameEn": "Heywood Heart",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "街区忠诚与家族面子优先"
+    },
+    {
+      "id": "santo-smoke",
+      "name": "桑托烟气民",
+      "nameEn": "Santo Domingo",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "工业区烟尘与加班文化"
+    },
+    {
+      "id": "city-center-glass",
+      "name": "市中心玻璃人",
+      "nameEn": "City Center",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "摩天楼玻璃幕墙后的精英圈"
+    },
+    {
+      "id": "badlands-scout",
+      "name": "荒原斥候",
+      "nameEn": "Badlands Scout",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "城外护送与侦察出身"
+    },
+    {
+      "id": "dock-rat",
+      "name": "码头老鼠",
+      "nameEn": "Dock Rat",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "走私集装箱里的童年"
+    },
+    {
+      "id": "clinic-orphan",
+      "name": "诊所孤儿",
+      "nameEn": "Clinic Orphan",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "被魔改医技捡回来的孩子"
+    },
+    {
+      "id": "netwatch-shadow",
+      "name": "网监阴影",
+      "nameEn": "Netwatch Shadow",
+      "score": 4,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "曾接触网域监管体系"
+    },
+    {
+      "id": "ai-touched",
+      "name": "AI 烙印者",
+      "nameEn": "AI-Touched",
+      "score": 5,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "与失控智能有过危险接触"
+    },
+    {
+      "id": "legend-blood",
+      "name": "街头传说血脉",
+      "nameEn": "Legend Blood",
+      "score": 6,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "名字能在黑墙外被提起"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "rockerboy",
+      "name": "摇滚客",
+      "nameEn": "Rockerboy",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "用演出与口号点燃人群的艺人活动家"
+    },
+    {
+      "id": "solo",
+      "name": "独行客",
+      "nameEn": "Solo",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "受雇解决暴力问题的战术专家"
+    },
+    {
+      "id": "netrunner",
+      "name": "网跑者",
+      "nameEn": "Netrunner",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "潜入网域窃取与破坏的黑客"
+    },
+    {
+      "id": "tech",
+      "name": "技师",
+      "nameEn": "Tech",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "修理义体、枪械与载具的动手派"
+    },
+    {
+      "id": "medtech",
+      "name": "医技",
+      "nameEn": "Medtech",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "战场急救与地下诊所的救命人"
+    },
+    {
+      "id": "media",
+      "name": "媒体人",
+      "nameEn": "Media",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "追踪真相或制造话题的报道者"
+    },
+    {
+      "id": "exec",
+      "name": "企业高管",
+      "nameEn": "Exec",
+      "score": 4,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "调动企业资源与团队的管理者"
+    },
+    {
+      "id": "lawman",
+      "name": "执法者",
+      "nameEn": "Lawman",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "街区警察或企业安保编制内人员"
+    },
+    {
+      "id": "fixer",
+      "name": "中间人",
+      "nameEn": "Fixer",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "撮合买卖、情报与人手的枢纽"
+    },
+    {
+      "id": "nomad",
+      "name": "流浪者",
+      "nameEn": "Nomad",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "氏族车队的驾驶员与护运者"
+    },
+    {
+      "id": "ripperdoc",
+      "name": "魔改医生",
+      "nameEn": "Ripperdoc",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "安装与拆卸义体的地下医师"
+    },
+    {
+      "id": "smuggler",
+      "name": "走私客",
+      "nameEn": "Smuggler",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在检查站与港口之间运违禁品"
+    },
+    {
+      "id": "joytoy",
+      "name": "欢乐玩具",
+      "nameEn": "Joytoy",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "夜生活产业的陪伴工作者"
+    },
+    {
+      "id": "bartender",
+      "name": "调酒员",
+      "nameEn": "Bartender",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "情报交流的酒吧台面守门人"
+    },
+    {
+      "id": "taxi-driver",
+      "name": "飞车司机",
+      "nameEn": "AV/Taxi Driver",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "夜城交通线上的老司机"
+    },
+    {
+      "id": "bodyguard",
+      "name": "保镖",
+      "nameEn": "Bodyguard",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "贴身保护客户的专职打手"
+    },
+    {
+      "id": "assassin",
+      "name": "杀手",
+      "nameEn": "Assassin",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "接精密暗杀单的冷面职业者"
+    },
+    {
+      "id": "gang-soldier",
+      "name": "帮派打手",
+      "nameEn": "Gang Soldier",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "为地盘开火的基层成员"
+    },
+    {
+      "id": "gang-lieutenant",
+      "name": "帮派副手",
+      "nameEn": "Gang Lieutenant",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "管理街区事务的中层"
+    },
+    {
+      "id": "corp-security",
+      "name": "企业安保",
+      "nameEn": "Corp Security",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "园区与塔楼的武装保安"
+    },
+    {
+      "id": "corp-analyst",
+      "name": "企业分析员",
+      "nameEn": "Corp Analyst",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "数据、市场与风险评估"
+    },
+    {
+      "id": "corp-lawyer",
+      "name": "企业律师",
+      "nameEn": "Corp Lawyer",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "合同、诉讼与灰色合规"
+    },
+    {
+      "id": "street-vendor",
+      "name": "街头摊贩",
+      "nameEn": "Street Vendor",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "卖面、芯片与流言的小生意"
+    },
+    {
+      "id": "scavenger",
+      "name": "拾荒客",
+      "nameEn": "Scavenger",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "拆废墟换零件的底层劳工"
+    },
+    {
+      "id": "courier",
+      "name": "信使",
+      "nameEn": "Courier",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "送不愿走正式渠道的包裹"
+    },
+    {
+      "id": "info-broker",
+      "name": "情报贩子",
+      "nameEn": "Info Broker",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "买卖秘密的专业户"
+    },
+    {
+      "id": "weaponsmith",
+      "name": "枪匠",
+      "nameEn": "Weaponsmith",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "改装枪械与弹药的工匠"
+    },
+    {
+      "id": "drone-op",
+      "name": "无人机操手",
+      "nameEn": "Drone Operator",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "遥控侦察与投送"
+    },
+    {
+      "id": "pilot",
+      "name": "载具驾驶员",
+      "nameEn": "Pilot",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "地面或飞行载具专家"
+    },
+    {
+      "id": "paramedic",
+      "name": "急救员",
+      "nameEn": "Paramedic",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "创伤小组式的一线救护"
+    },
+    {
+      "id": "trauma-trooper",
+      "name": "创伤队员",
+      "nameEn": "Trauma Trooper",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "持枪护航的急救武装"
+    },
+    {
+      "id": "detective",
+      "name": "侦探",
+      "nameEn": "Detective",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "私家或编制内的调查员"
+    },
+    {
+      "id": "bounty-hunter",
+      "name": "赏金猎人",
+      "nameEn": "Bounty Hunter",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "追捕逃债与通缉犯"
+    },
+    {
+      "id": "hacker-script-kiddie",
+      "name": "脚本小子",
+      "nameEn": "Script Kiddie",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "靠现成工具碰运气的业余黑客"
+    },
+    {
+      "id": "netwatch-agent",
+      "name": "网监特工",
+      "nameEn": "Netwatch Agent",
+      "score": 5,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "监管网域威胁的官方力量"
+    },
+    {
+      "id": "ai-handler",
+      "name": "AI 驯养员",
+      "nameEn": "AI Handler",
+      "score": 4,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "监控与约束智能体"
+    },
+    {
+      "id": "chromer",
+      "name": "镀铬狂",
+      "nameEn": "Chromer",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "不断堆义体的改造爱好者"
+    },
+    {
+      "id": "monk-chrome",
+      "name": "义体僧",
+      "nameEn": "Chrome Monk",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "以克制改造为修行的奇人"
+    },
+    {
+      "id": "idol",
+      "name": "偶像",
+      "nameEn": "Idol",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "企业包装的虚拟/实体明星"
+    },
+    {
+      "id": "producer",
+      "name": "制作人",
+      "nameEn": "Producer",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "操盘娱乐与脑舞内容"
+    },
+    {
+      "id": "braindance-editor",
+      "name": "脑舞剪辑师",
+      "nameEn": "BD Editor",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "编辑体验记忆的技术工"
+    },
+    {
+      "id": "architect",
+      "name": "都市建筑师",
+      "nameEn": "Architect",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "设计塔楼与封闭社区"
+    },
+    {
+      "id": "sanitation",
+      "name": "环卫工",
+      "nameEn": "Sanitation",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "清理夜城残骸的无名者"
+    },
+    {
+      "id": "dockworker",
+      "name": "码头工人",
+      "nameEn": "Dockworker",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "集装箱与装卸线劳力"
+    },
+    {
+      "id": "teacher",
+      "name": "教师",
+      "nameEn": "Teacher",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在破学校或企业培训授课"
+    },
+    {
+      "id": "priest",
+      "name": "街头牧师",
+      "nameEn": "Street Priest",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在废墟教堂给人安慰"
+    },
+    {
+      "id": "politico",
+      "name": "政客掮客",
+      "nameEn": "Politico",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "游走议会与企业游说"
+    },
+    {
+      "id": "black-marketeer",
+      "name": "黑市商",
+      "nameEn": "Black Marketeer",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "经营违禁芯片与军火摊"
+    },
+    {
+      "id": "cybersmith",
+      "name": "义体工匠",
+      "nameEn": "Cybersmith",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "定制高级义体部件"
+    },
+    {
+      "id": "infiltrator",
+      "name": "渗透者",
+      "nameEn": "Infiltrator",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "社交工程与潜入专家"
+    },
+    {
+      "id": "sniper",
+      "name": "狙击手",
+      "nameEn": "Sniper",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "远距离解决目标"
+    },
+    {
+      "id": "medic-street",
+      "name": "街头医生",
+      "nameEn": "Street Medic",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "用过期药救人的热心人"
+    },
+    {
+      "id": "racer",
+      "name": "飞车手",
+      "nameEn": "Racer",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "非法竞速的明星司机"
+    },
+    {
+      "id": "streamer",
+      "name": "直播浪人",
+      "nameEn": "Streamer",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "把危险日常卖成流量"
+    },
+    {
+      "id": "cult-speaker",
+      "name": "邪教演说者",
+      "nameEn": "Cult Speaker",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "在贫民区收割信仰"
+    },
+    {
+      "id": "relic-thief",
+      "name": "遗物窃贼",
+      "nameEn": "Relic Thief",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "专偷企业黑科技原型"
+    },
+    {
+      "id": "legend-solo",
+      "name": "传说独行客",
+      "nameEn": "Legend Solo",
+      "score": 7,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "名字能压住一整条街的传说"
+    },
+    {
+      "id": "legend-runner",
+      "name": "传说网跑",
+      "nameEn": "Legend Runner",
+      "score": 8,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "黑墙边缘存活的网域神话"
+    },
+    {
+      "id": "legend-fixer",
+      "name": "传说中间人",
+      "nameEn": "Legend Fixer",
+      "score": 6,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "能调动整座城资源的掮客"
+    }
+  ],
+  "surnames": [
+    {
+      "id": "no-surname",
+      "name": "无姓",
+      "nameEn": "No Surname",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "只用街头绰号"
+    },
+    {
+      "id": "neon",
+      "name": "霓虹",
+      "nameEn": "Neon",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "夜店与招牌感的假姓"
+    },
+    {
+      "id": "glitch",
+      "name": "毛刺",
+      "nameEn": "Glitch",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "黑客圈常用的化姓"
+    },
+    {
+      "id": "chrome",
+      "name": "铬",
+      "nameEn": "Chrome",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "改造文化里的流行姓"
+    },
+    {
+      "id": "razor",
+      "name": "剃刀",
+      "nameEn": "Razor",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "帮派刃味的姓"
+    },
+    {
+      "id": "spike",
+      "name": "刺钉",
+      "nameEn": "Spike",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "强化帮风格"
+    },
+    {
+      "id": "vapor",
+      "name": "蒸汽",
+      "nameEn": "Vapor",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "神出鬼没的跑手姓"
+    },
+    {
+      "id": "ash",
+      "name": "灰烬",
+      "nameEn": "Ash",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "废墟与火灾后的姓"
+    },
+    {
+      "id": "drift",
+      "name": "漂移",
+      "nameEn": "Drift",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "流浪氏族常见姓"
+    },
+    {
+      "id": "hawk",
+      "name": "鹰",
+      "nameEn": "Hawk",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "侦察与狙击系"
+    },
+    {
+      "id": "wolf",
+      "name": "狼",
+      "nameEn": "Wolf",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "小队作战隐喻"
+    },
+    {
+      "id": "fox",
+      "name": "狐",
+      "nameEn": "Fox",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "狡黠中间人气场"
+    },
+    {
+      "id": "crow",
+      "name": "鸦",
+      "nameEn": "Crow",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "情报与葬礼的象征"
+    },
+    {
+      "id": "stone",
+      "name": "石",
+      "nameEn": "Stone",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "硬朗工人姓"
+    },
+    {
+      "id": "steel",
+      "name": "钢",
+      "nameEn": "Steel",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "工业区与技师姓"
+    },
+    {
+      "id": "wire",
+      "name": "线缆",
+      "nameEn": "Wire",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "网跑者圈子"
+    },
+    {
+      "id": "byte",
+      "name": "字节",
+      "nameEn": "Byte",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "数据工人化名"
+    },
+    {
+      "id": "null",
+      "name": "空值",
+      "nameEn": "Null",
+      "score": -1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "刻意抹去身份"
+    },
+    {
+      "id": "kane",
+      "name": "凯恩",
+      "nameEn": "Kane",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "常见英语姓移植"
+    },
+    {
+      "id": "reyes",
+      "name": "雷耶斯",
+      "nameEn": "Reyes",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "夜城常见西语姓"
+    },
+    {
+      "id": "park",
+      "name": "朴",
+      "nameEn": "Park",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "东亚移民社区姓"
+    },
+    {
+      "id": "chen",
+      "name": "陈",
+      "nameEn": "Chen",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "常见华语姓"
+    },
+    {
+      "id": "suzuki",
+      "name": "铃木",
+      "nameEn": "Suzuki",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "常见日语姓"
+    },
+    {
+      "id": "ivanov",
+      "name": "伊万诺夫",
+      "nameEn": "Ivanov",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "东欧社群姓"
+    },
+    {
+      "id": "okafor",
+      "name": "奥卡福尔",
+      "nameEn": "Okafor",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "西非裔社区姓"
+    },
+    {
+      "id": "almeida",
+      "name": "阿尔梅达",
+      "nameEn": "Almeida",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "葡语社群姓"
+    },
+    {
+      "id": "blackwall",
+      "name": "黑墙",
+      "nameEn": "Blackwall",
+      "score": 5,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "令人不安的罕见姓"
+    },
+    {
+      "id": "arasaka",
+      "name": "荒坂",
+      "nameEn": "Arasaka",
+      "score": 8,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "与巨型企业同名的忌讳姓"
+    },
+    {
+      "id": "militech",
+      "name": "军用科技",
+      "nameEn": "Militech",
+      "score": 7,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "军工巨头同名姓，招风"
+    },
+    {
+      "id": "kang-tao",
+      "name": "康陶",
+      "nameEn": "Kang Tao",
+      "score": 6,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "武器企业联想姓"
+    },
+    {
+      "id": "sov-oil",
+      "name": "苏维石油",
+      "nameEn": "SovOil",
+      "score": 5,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "能源巨头联想姓"
+    },
+    {
+      "id": "biotechnica",
+      "name": "生物技术",
+      "nameEn": "Biotechnica",
+      "score": 5,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "生科企业联想姓"
+    },
+    {
+      "id": "trauma",
+      "name": "创伤",
+      "nameEn": "Trauma",
+      "score": 3,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "急救公司联想姓"
+    },
+    {
+      "id": "netwatch",
+      "name": "网监",
+      "nameEn": "Netwatch",
+      "score": 6,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "监管机构联想姓"
+    },
+    {
+      "id": "silverhand",
+      "name": "银手",
+      "nameEn": "Silverhand",
+      "score": 9,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "街头传说级姓氏"
+    },
+    {
+      "id": "murphy",
+      "name": "墨菲",
+      "nameEn": "Murphy",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "平凡却好记的姓"
+    },
+    {
+      "id": "vega",
+      "name": "维加",
+      "nameEn": "Vega",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "拉丁韵味街头姓"
+    },
+    {
+      "id": "night",
+      "name": "夜",
+      "nameEn": "Night",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "夜行者化姓"
+    },
+    {
+      "id": "dawn",
+      "name": "黎明",
+      "nameEn": "Dawn",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "想逃离黑夜的人"
+    },
+    {
+      "id": "orphan",
+      "name": "孤儿",
+      "nameEn": "Orphan",
+      "score": -2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "登记用的冷冰冰姓"
+    },
+    {
+      "id": "ghost",
+      "name": "鬼",
+      "nameEn": "Ghost",
+      "score": 2,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "渗透与失踪专家味"
+    },
+    {
+      "id": "echo",
+      "name": "回声",
+      "nameEn": "Echo",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "媒体与脑舞圈"
+    },
+    {
+      "id": "static",
+      "name": "静电",
+      "nameEn": "Static",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "通讯干扰感的化姓"
+    },
+    {
+      "id": "hex",
+      "name": "咒码",
+      "nameEn": "Hex",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "技术巫式网跑姓"
+    },
+    {
+      "id": "bolt",
+      "name": "栓钉",
+      "nameEn": "Bolt",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "技师与车手"
+    },
+    {
+      "id": "mason",
+      "name": "梅森",
+      "nameEn": "Mason",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "普通市民姓"
+    },
+    {
+      "id": "okada",
+      "name": "冈田",
+      "nameEn": "Okada",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "企业中层常见姓"
+    },
+    {
+      "id": "duval",
+      "name": "杜瓦尔",
+      "nameEn": "Duval",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "西溪区体面姓"
+    },
+    {
+      "id": "cruz",
+      "name": "克鲁兹",
+      "nameEn": "Cruz",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "海伍德街区姓"
+    },
+    {
+      "id": "nguyen",
+      "name": "阮",
+      "nameEn": "Nguyen",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "常见越南语姓"
+    },
+    {
+      "id": "kowalski",
+      "name": "科瓦尔斯基",
+      "nameEn": "Kowalski",
+      "score": 0,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "东欧工人姓"
+    },
+    {
+      "id": "sato",
+      "name": "佐藤",
+      "nameEn": "Sato",
+      "score": 1,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "企业职员感"
+    },
+    {
+      "id": "legend",
+      "name": "传说",
+      "nameEn": "Legend",
+      "score": 10,
+      "cityResident": true,
+      "source": "cyberpunk-red-inspired",
+      "note": "几乎没人敢真用的狂妄姓"
+    }
+  ]
+}

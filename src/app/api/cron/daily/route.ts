@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { claimMidnight } from "@/lib/discord/botStore";
 import { runMidnightJob } from "@/lib/discord/daily";
 import { hktDate } from "@/lib/inspire";
+import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,8 +32,10 @@ export async function GET(req: NextRequest) {
   }
   // Cutover: the Odysseia-Guidance bot now owns the daily bulletin/voting.
   // The old job stays disabled unless OLD_DAILY_ENABLED=1 is set (rollback switch).
+  // Keep worldline presets warm even when the old daily bulletin is disabled.
+  const preset = await ensureCyberpunkWorldlineIfConfigured();
   if (process.env.OLD_DAILY_ENABLED !== "1") {
-    return NextResponse.json({ ok: true, skipped: "disabled-cutover" });
+    return NextResponse.json({ ok: true, skipped: "disabled-cutover", cyberpunkWorldline: preset });
   }
   try {
     const force =

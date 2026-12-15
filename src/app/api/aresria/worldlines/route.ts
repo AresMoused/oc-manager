@@ -9,6 +9,7 @@ import {
   deleteWorldline,
   readWorldlineCatalog,
 } from "@/lib/aresriaWorldlinesServer";
+import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,6 +41,9 @@ export async function GET() {
     const session = await getSession();
     if (!session?.user?.id) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+    }
+    if (isAdminUser(session.user)) {
+      await ensureCyberpunkWorldlineIfConfigured();
     }
     const catalog = await readWorldlineCatalog();
     return NextResponse.json({
