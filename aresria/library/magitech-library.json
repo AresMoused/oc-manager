@@ -1,0 +1,1329 @@
+{
+  "world": "魔导科技世界线",
+  "purpose": "魔导科技世界线抽卡资料库。出身取魔法与机械结合的身世与种族，职业取魔导工匠、炼金、飞空艇等行当，姓氏取魔导科技风格，均为原创简体中文短标注。",
+  "preset": "magitech-inspired",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
+  "scoreWeights": {
+    "-2": 4,
+    "-1": 12,
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "weightNote": "权重属于分数档，不属于单条资料。",
+  "drawRule": 5,
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "origin-01",
+      "name": "魔导工匠学徒",
+      "nameEn": "Magitech Artisan Apprentice",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在工坊里学习魔导机械"
+    },
+    {
+      "id": "origin-02",
+      "name": "炼金世家",
+      "nameEn": "Alchemy Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "世代研究炼金术"
+    },
+    {
+      "id": "origin-03",
+      "name": "飞空艇船员之后",
+      "nameEn": "Airship Crew Descendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "从小在飞空艇上长大"
+    },
+    {
+      "id": "origin-04",
+      "name": "魔法学徒",
+      "nameEn": "Magic Apprentice",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在学院学习基础法术"
+    },
+    {
+      "id": "origin-05",
+      "name": "魔导人偶师之后",
+      "nameEn": "Automaton Maker Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族制作魔导人偶"
+    },
+    {
+      "id": "origin-06",
+      "name": "魔导院贵族",
+      "nameEn": "Magitech Academy Noble",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "贵族出身，在魔导院就读"
+    },
+    {
+      "id": "origin-07",
+      "name": "平民工坊出身",
+      "nameEn": "Common Workshop Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在平民工坊里打杂长大"
+    },
+    {
+      "id": "origin-08",
+      "name": "魔晶矿工之后",
+      "nameEn": "Mana Crystal Miner Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "祖辈在矿脉里采魔晶"
+    },
+    {
+      "id": "origin-09",
+      "name": "符文刻印师家族",
+      "nameEn": "Rune Engraver Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族擅长刻印符文"
+    },
+    {
+      "id": "origin-10",
+      "name": "精灵魔导工匠",
+      "nameEn": "Elven Magitech Artisan",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "精灵与人类工艺结合的工匠"
+    },
+    {
+      "id": "origin-11",
+      "name": "矮人机关师",
+      "nameEn": "Dwarven Mechanist",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "矮人出身，精通机关与锻造"
+    },
+    {
+      "id": "origin-12",
+      "name": "学院优等生",
+      "nameEn": "Academy Honor Student",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔导学院成绩优异"
+    },
+    {
+      "id": "origin-13",
+      "name": "魔像看护人",
+      "nameEn": "Golem Caretaker",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "负责照料和维修魔像"
+    },
+    {
+      "id": "origin-14",
+      "name": "浮空岛居民",
+      "nameEn": "Floating Island Resident",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "住在浮空岛上"
+    },
+    {
+      "id": "origin-15",
+      "name": "地下工坊民",
+      "nameEn": "Undercity Workshop Folk",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "住在地下工坊区"
+    },
+    {
+      "id": "origin-16",
+      "name": "教会咒术师之后",
+      "nameEn": "Church Spellcaster Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族在教会担任咒术师"
+    },
+    {
+      "id": "origin-17",
+      "name": "商会子弟",
+      "nameEn": "Guild Merchant Child",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔导商会家庭出身"
+    },
+    {
+      "id": "origin-18",
+      "name": "遗迹发掘者",
+      "nameEn": "Ruin Excavator",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "发掘古代魔导遗迹"
+    },
+    {
+      "id": "origin-19",
+      "name": "魔导兵退役者",
+      "nameEn": "Retired Magitech Soldier",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "曾在魔导部队服役"
+    },
+    {
+      "id": "origin-20",
+      "name": "元素亲和者",
+      "nameEn": "Element-attuned",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "天生亲近某种元素"
+    },
+    {
+      "id": "origin-21",
+      "name": "人造人",
+      "nameEn": "Artificial Human",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "由炼金术制造的人造生命"
+    },
+    {
+      "id": "origin-22",
+      "name": "魔导改造者",
+      "nameEn": "Magitech Augmented",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "身体装有魔导义肢"
+    },
+    {
+      "id": "origin-23",
+      "name": "图书馆世家",
+      "nameEn": "Library Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族管理魔导图书馆"
+    },
+    {
+      "id": "origin-24",
+      "name": "星象观测者之后",
+      "nameEn": "Star Observer Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族观测星象与魔力潮汐"
+    },
+    {
+      "id": "origin-25",
+      "name": "龙脉感知者",
+      "nameEn": "Leyline Sensitive",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "能感知大地龙脉"
+    },
+    {
+      "id": "origin-26",
+      "name": "边境开拓者",
+      "nameEn": "Frontier Settler",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在边境开拓新领地"
+    },
+    {
+      "id": "origin-27",
+      "name": "学院落榜生",
+      "nameEn": "Academy Dropout",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "没考上或被学院退学"
+    },
+    {
+      "id": "origin-28",
+      "name": "禁忌研究者之后",
+      "nameEn": "Forbidden Research Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族曾研究禁忌魔导"
+    },
+    {
+      "id": "origin-29",
+      "name": "钟楼守夜人之后",
+      "nameEn": "Clocktower Keeper Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族看守城市钟楼"
+    },
+    {
+      "id": "origin-30",
+      "name": "空艇港码头工之后",
+      "nameEn": "Airship Dock Worker Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在空艇港搬运货物的家庭"
+    },
+    {
+      "id": "origin-31",
+      "name": "魔药园丁之后",
+      "nameEn": "Potion Gardener Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族种植魔药草"
+    },
+    {
+      "id": "origin-32",
+      "name": "晶石雕琢世家",
+      "nameEn": "Crystal Cutter Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族雕琢魔晶"
+    },
+    {
+      "id": "origin-33",
+      "name": "王立工房出身",
+      "nameEn": "Royal Workshop Origin",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在王立工房学习或工作"
+    },
+    {
+      "id": "origin-34",
+      "name": "自由发明家",
+      "nameEn": "Independent Inventor",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "不受学院约束的发明者"
+    },
+    {
+      "id": "origin-35",
+      "name": "契约灵使之后",
+      "nameEn": "Spirit Contractor Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "家族与精灵签订契约"
+    },
+    {
+      "id": "origin-36",
+      "name": "古代遗民",
+      "nameEn": "Ancient Remnant",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "古代魔导文明的后裔"
+    },
+    {
+      "id": "origin-37",
+      "name": "流浪技师",
+      "nameEn": "Wandering Technician",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "四处替人修理魔导机械"
+    },
+    {
+      "id": "origin-38",
+      "name": "贫民窟拾荒者",
+      "nameEn": "Slum Scavenger",
+      "score": -2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在废料堆里捡魔导零件"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "occ-01",
+      "name": "魔导工匠",
+      "nameEn": "Magitech Artisan",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "制造魔导机械"
+    },
+    {
+      "id": "occ-02",
+      "name": "炼金术士",
+      "nameEn": "Alchemist",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "炼制药剂与材料"
+    },
+    {
+      "id": "occ-03",
+      "name": "飞空艇驾驶员",
+      "nameEn": "Airship Pilot",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "驾驶飞空艇"
+    },
+    {
+      "id": "occ-04",
+      "name": "飞空艇轮机师",
+      "nameEn": "Airship Engineer",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "维护飞空艇引擎"
+    },
+    {
+      "id": "occ-05",
+      "name": "飞空艇领航员",
+      "nameEn": "Airship Navigator",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "为飞空艇规划航线"
+    },
+    {
+      "id": "occ-06",
+      "name": "符文师",
+      "nameEn": "Runesmith",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "刻写符文"
+    },
+    {
+      "id": "occ-07",
+      "name": "魔导工程师",
+      "nameEn": "Magitech Engineer",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "设计魔导装置"
+    },
+    {
+      "id": "occ-08",
+      "name": "魔像师",
+      "nameEn": "Golem Maker",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "制造并操控魔像"
+    },
+    {
+      "id": "occ-09",
+      "name": "附魔师",
+      "nameEn": "Enchanter",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "给物品附加魔法"
+    },
+    {
+      "id": "occ-10",
+      "name": "魔药师",
+      "nameEn": "Potion Brewer",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "调配魔药"
+    },
+    {
+      "id": "occ-11",
+      "name": "魔晶矿工",
+      "nameEn": "Mana Crystal Miner",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "开采魔晶"
+    },
+    {
+      "id": "occ-12",
+      "name": "空艇港调度",
+      "nameEn": "Airship Port Controller",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "调度空艇港起降"
+    },
+    {
+      "id": "occ-13",
+      "name": "学院教授",
+      "nameEn": "Academy Professor",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在魔导学院授课"
+    },
+    {
+      "id": "occ-14",
+      "name": "魔导学员",
+      "nameEn": "Magitech Student",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在学院学习"
+    },
+    {
+      "id": "occ-15",
+      "name": "魔导骑士",
+      "nameEn": "Magitech Knight",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "驾驶魔导装甲作战"
+    },
+    {
+      "id": "occ-16",
+      "name": "咒文书记",
+      "nameEn": "Spell Scribe",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "抄写与整理咒文"
+    },
+    {
+      "id": "occ-17",
+      "name": "机械师",
+      "nameEn": "Mechanic",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "修理机械"
+    },
+    {
+      "id": "occ-18",
+      "name": "钟表匠",
+      "nameEn": "Clockmaker",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "制作精密钟表与机关"
+    },
+    {
+      "id": "occ-19",
+      "name": "晶石鉴定师",
+      "nameEn": "Crystal Appraiser",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "鉴定魔晶品质"
+    },
+    {
+      "id": "occ-20",
+      "name": "遗迹考古者",
+      "nameEn": "Ruin Archaeologist",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "研究古代遗迹"
+    },
+    {
+      "id": "occ-21",
+      "name": "商会代理人",
+      "nameEn": "Guild Agent",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "替商会谈生意"
+    },
+    {
+      "id": "occ-22",
+      "name": "空中商队护卫",
+      "nameEn": "Sky Caravan Guard",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "护送空中商队"
+    },
+    {
+      "id": "occ-23",
+      "name": "魔导医生",
+      "nameEn": "Magitech Physician",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "用魔导器械治病"
+    },
+    {
+      "id": "occ-24",
+      "name": "元素使",
+      "nameEn": "Elementalist",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "操控元素"
+    },
+    {
+      "id": "occ-25",
+      "name": "召唤师",
+      "nameEn": "Summoner",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "召唤魔导构装或灵体"
+    },
+    {
+      "id": "occ-26",
+      "name": "图书馆员",
+      "nameEn": "Librarian",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "管理魔导图书馆"
+    },
+    {
+      "id": "occ-27",
+      "name": "星象师",
+      "nameEn": "Astrologer",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "观测星象预测魔力潮汐"
+    },
+    {
+      "id": "occ-28",
+      "name": "魔导兵",
+      "nameEn": "Magitech Soldier",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔导部队士兵"
+    },
+    {
+      "id": "occ-29",
+      "name": "赏金猎人",
+      "nameEn": "Bounty Hunter",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "追捕通缉犯"
+    },
+    {
+      "id": "occ-30",
+      "name": "发明家",
+      "nameEn": "Inventor",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "发明新装置"
+    },
+    {
+      "id": "occ-31",
+      "name": "人偶师",
+      "nameEn": "Automaton Maker",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "制作魔导人偶"
+    },
+    {
+      "id": "occ-32",
+      "name": "结界师",
+      "nameEn": "Barrier Master",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "布设结界"
+    },
+    {
+      "id": "occ-33",
+      "name": "传送阵维护员",
+      "nameEn": "Teleport Array Keeper",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "维护传送阵"
+    },
+    {
+      "id": "occ-34",
+      "name": "魔导邮差",
+      "nameEn": "Magitech Courier",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "递送魔导邮件"
+    },
+    {
+      "id": "occ-35",
+      "name": "空艇船医",
+      "nameEn": "Airship Medic",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "飞空艇上的医生"
+    },
+    {
+      "id": "occ-36",
+      "name": "锻造师",
+      "nameEn": "Smith",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "锻造金属"
+    },
+    {
+      "id": "occ-37",
+      "name": "宝石匠",
+      "nameEn": "Jeweler",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "加工魔法宝石"
+    },
+    {
+      "id": "occ-38",
+      "name": "情报员",
+      "nameEn": "Intelligence Agent",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "收集情报"
+    },
+    {
+      "id": "occ-39",
+      "name": "宫廷魔导师",
+      "nameEn": "Court Magus",
+      "score": 5,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在宫廷服务的魔导师"
+    },
+    {
+      "id": "occ-40",
+      "name": "流浪炼金师",
+      "nameEn": "Wandering Alchemist",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "四处游历的炼金师"
+    },
+    {
+      "id": "occ-41",
+      "name": "魔导灯匠",
+      "nameEn": "Mana Lamp Maker",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "制作魔导灯"
+    },
+    {
+      "id": "occ-42",
+      "name": "飞行器修理工",
+      "nameEn": "Flyer Repairer",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "修理小型飞行器"
+    },
+    {
+      "id": "occ-43",
+      "name": "契约谈判人",
+      "nameEn": "Contract Negotiator",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "协调人与精灵的契约"
+    },
+    {
+      "id": "occ-44",
+      "name": "魔导乐师",
+      "nameEn": "Magitech Musician",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "用魔导乐器演奏"
+    },
+    {
+      "id": "occ-45",
+      "name": "魔药园丁",
+      "nameEn": "Potion Gardener",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "种植魔药草"
+    },
+    {
+      "id": "occ-46",
+      "name": "城市守卫",
+      "nameEn": "City Guard",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "守卫城市"
+    },
+    {
+      "id": "occ-47",
+      "name": "探险家",
+      "nameEn": "Explorer",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "探索未知之地"
+    },
+    {
+      "id": "occ-48",
+      "name": "制图师",
+      "nameEn": "Cartographer",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "绘制地图"
+    },
+    {
+      "id": "occ-49",
+      "name": "空贼",
+      "nameEn": "Sky Pirate",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "在天空劫掠飞空艇"
+    },
+    {
+      "id": "occ-50",
+      "name": "拾荒技师",
+      "nameEn": "Scavenger Technician",
+      "score": -2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "拆解废旧魔导机械"
+    },
+    {
+      "id": "occ-51",
+      "name": "大魔导工程师",
+      "nameEn": "Grand Magitech Engineer",
+      "score": 7,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "设计传奇魔导装置"
+    },
+    {
+      "id": "occ-52",
+      "name": "传说飞空艇船长",
+      "nameEn": "Legendary Airship Captain",
+      "score": 6,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "传说中的飞空艇船长"
+    },
+    {
+      "id": "occ-53",
+      "name": "贤者之石炼金师",
+      "nameEn": "Philosopher's Stone Alchemist",
+      "score": 8,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "据说炼成贤者之石的炼金师"
+    }
+  ],
+  "surnames": [
+    {
+      "id": "sur-01",
+      "name": "奥术",
+      "nameEn": "Arcane",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "带魔法气息的姓"
+    },
+    {
+      "id": "sur-02",
+      "name": "晶辉",
+      "nameEn": "Crystalshine",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔晶光辉"
+    },
+    {
+      "id": "sur-03",
+      "name": "齿轮",
+      "nameEn": "Gear",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "机械气息的姓"
+    },
+    {
+      "id": "sur-04",
+      "name": "黄铜",
+      "nameEn": "Brass",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "蒸汽黄铜质感"
+    },
+    {
+      "id": "sur-05",
+      "name": "星轨",
+      "nameEn": "Starorbit",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "星象气息"
+    },
+    {
+      "id": "sur-06",
+      "name": "符文",
+      "nameEn": "Rune",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "符文气息"
+    },
+    {
+      "id": "sur-07",
+      "name": "以太",
+      "nameEn": "Aether",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔力介质之名"
+    },
+    {
+      "id": "sur-08",
+      "name": "飞翼",
+      "nameEn": "Skywing",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "飞行气息"
+    },
+    {
+      "id": "sur-09",
+      "name": "炼金",
+      "nameEn": "Alchemy",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "炼金气息"
+    },
+    {
+      "id": "sur-10",
+      "name": "秘银",
+      "nameEn": "Mithril",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "贵重金属之名"
+    },
+    {
+      "id": "sur-11",
+      "name": "魔导",
+      "nameEn": "Magitech",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔导之名"
+    },
+    {
+      "id": "sur-12",
+      "name": "钟摆",
+      "nameEn": "Pendulum",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "钟表气息"
+    },
+    {
+      "id": "sur-13",
+      "name": "苍穹",
+      "nameEn": "Firmament",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "天空气息"
+    },
+    {
+      "id": "sur-14",
+      "name": "辉石",
+      "nameEn": "Glowstone",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "发光晶石"
+    },
+    {
+      "id": "sur-15",
+      "name": "齿轮心",
+      "nameEn": "Gearheart",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "机械之心"
+    },
+    {
+      "id": "sur-16",
+      "name": "蒸汽",
+      "nameEn": "Steam",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "蒸汽气息"
+    },
+    {
+      "id": "sur-17",
+      "name": "奥利弗",
+      "nameEn": "Oliver",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-18",
+      "name": "艾德温",
+      "nameEn": "Edwin",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-19",
+      "name": "格雷",
+      "nameEn": "Gray",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-20",
+      "name": "沃尔顿",
+      "nameEn": "Walton",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-21",
+      "name": "霍恩",
+      "nameEn": "Horn",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-22",
+      "name": "兰德尔",
+      "nameEn": "Randall",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-23",
+      "name": "菲茨",
+      "nameEn": "Fitz",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-24",
+      "name": "莫里斯",
+      "nameEn": "Morris",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式常见姓"
+    },
+    {
+      "id": "sur-25",
+      "name": "银叶",
+      "nameEn": "Silverleaf",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "精灵气息"
+    },
+    {
+      "id": "sur-26",
+      "name": "铁砧",
+      "nameEn": "Anvil",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "矮人气息"
+    },
+    {
+      "id": "sur-27",
+      "name": "铜须",
+      "nameEn": "Copperbeard",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "矮人气息"
+    },
+    {
+      "id": "sur-28",
+      "name": "星尘",
+      "nameEn": "Stardust",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "星象气息"
+    },
+    {
+      "id": "sur-29",
+      "name": "月辉",
+      "nameEn": "Moonlight",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "月光气息"
+    },
+    {
+      "id": "sur-30",
+      "name": "雷鸣",
+      "nameEn": "Thunder",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "元素气息"
+    },
+    {
+      "id": "sur-31",
+      "name": "霜晶",
+      "nameEn": "Frostcrystal",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "冰元素气息"
+    },
+    {
+      "id": "sur-32",
+      "name": "炎核",
+      "nameEn": "Flamecore",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "火元素气息"
+    },
+    {
+      "id": "sur-33",
+      "name": "风轮",
+      "nameEn": "Windwheel",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "风元素气息"
+    },
+    {
+      "id": "sur-34",
+      "name": "龙脉",
+      "nameEn": "Leyline",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "龙脉气息"
+    },
+    {
+      "id": "sur-35",
+      "name": "机魂",
+      "nameEn": "Machinesoul",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔导机械气息"
+    },
+    {
+      "id": "sur-36",
+      "name": "发条",
+      "nameEn": "Clockwork",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "发条气息"
+    },
+    {
+      "id": "sur-37",
+      "name": "罗盘",
+      "nameEn": "Compass",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "航行气息"
+    },
+    {
+      "id": "sur-38",
+      "name": "云港",
+      "nameEn": "Cloudport",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "空艇港气息"
+    },
+    {
+      "id": "sur-39",
+      "name": "琥珀",
+      "nameEn": "Amber",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "炼金材料"
+    },
+    {
+      "id": "sur-40",
+      "name": "石英",
+      "nameEn": "Quartz",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "晶石"
+    },
+    {
+      "id": "sur-41",
+      "name": "蓝晶",
+      "nameEn": "Bluecrystal",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "魔晶"
+    },
+    {
+      "id": "sur-42",
+      "name": "赤铜",
+      "nameEn": "Redcopper",
+      "score": 0,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "金属"
+    },
+    {
+      "id": "sur-43",
+      "name": "白塔",
+      "nameEn": "Whitetower",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "学院气息"
+    },
+    {
+      "id": "sur-44",
+      "name": "黑炉",
+      "nameEn": "Blackforge",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "工坊气息"
+    },
+    {
+      "id": "sur-45",
+      "name": "天穹",
+      "nameEn": "Skyvault",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "天空气息"
+    },
+    {
+      "id": "sur-46",
+      "name": "贤者",
+      "nameEn": "Sage",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "贤者气息"
+    },
+    {
+      "id": "sur-47",
+      "name": "永动",
+      "nameEn": "Perpetual",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "永动机传说"
+    },
+    {
+      "id": "sur-48",
+      "name": "星界",
+      "nameEn": "Astral",
+      "score": 3,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "星界气息"
+    },
+    {
+      "id": "sur-49",
+      "name": "零号",
+      "nameEn": "Zero",
+      "score": -1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "人造人编号式姓"
+    },
+    {
+      "id": "sur-50",
+      "name": "无名工坊",
+      "nameEn": "Nameless Workshop",
+      "score": -2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "没有正式姓氏，以工坊代称"
+    },
+    {
+      "id": "sur-51",
+      "name": "阿尔克莱特",
+      "nameEn": "Arclight",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "西式魔导姓"
+    },
+    {
+      "id": "sur-52",
+      "name": "冯·齿轮",
+      "nameEn": "Von Gear",
+      "score": 2,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "贵族式魔导姓"
+    },
+    {
+      "id": "sur-53",
+      "name": "斯特拉",
+      "nameEn": "Stella",
+      "score": 1,
+      "cityResident": true,
+      "source": "magitech-inspired",
+      "note": "星辰之名"
+    }
+  ]
+}
