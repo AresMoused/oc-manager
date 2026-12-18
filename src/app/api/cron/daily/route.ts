@@ -4,6 +4,7 @@ import { runMidnightJob } from "@/lib/discord/daily";
 import { hktDate } from "@/lib/inspire";
 import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
 import { ensurePresetWorldlines } from "@/lib/aresriaPresetWorldlines";
+import { ensureLibraryEnrichment } from "@/lib/aresriaLibraryEnrich";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,8 +40,18 @@ export async function GET(req: NextRequest) {
     ok: false,
     error: e instanceof Error ? e.message : String(e),
   }));
+  const libraryEnrich = await ensureLibraryEnrichment().catch((e) => ({
+    ok: false,
+    error: e instanceof Error ? e.message : String(e),
+  }));
   if (process.env.OLD_DAILY_ENABLED !== "1") {
-    return NextResponse.json({ ok: true, skipped: "disabled-cutover", cyberpunkWorldline: preset, presetWorldlines });
+    return NextResponse.json({
+      ok: true,
+      skipped: "disabled-cutover",
+      cyberpunkWorldline: preset,
+      presetWorldlines,
+      libraryEnrich,
+    });
   }
   try {
     const force =

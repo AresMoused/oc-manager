@@ -366,6 +366,447 @@
       "cityResident": true,
       "source": "wuxia-inspired",
       "note": "武林盟主的后人，身负众望"
+    },
+    {
+      "id": "origin-39",
+      "name": "客栈跑堂出身",
+      "nameEn": "Inn Waiter Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "从小在江湖客栈跑堂"
+    },
+    {
+      "id": "origin-40",
+      "name": "药铺学徒出身",
+      "nameEn": "Herb Shop Apprentice Origin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "药铺打杂长大"
+    },
+    {
+      "id": "origin-41",
+      "name": "赌坊看场出身",
+      "nameEn": "Gambling Den Bouncer Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "赌坊看场的少年"
+    },
+    {
+      "id": "origin-42",
+      "name": "戏班武行出身",
+      "nameEn": "Opera Martial Extra Origin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "戏班武行底子"
+    },
+    {
+      "id": "origin-43",
+      "name": "马队脚力出身",
+      "nameEn": "Caravan Porter Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "商队脚力出身"
+    },
+    {
+      "id": "origin-44",
+      "name": "渔村渔家",
+      "nameEn": "Fishing Village Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "渔村习水性长大"
+    },
+    {
+      "id": "origin-45",
+      "name": "猎户山民",
+      "nameEn": "Hunter Highlander",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "山中打猎为生"
+    },
+    {
+      "id": "origin-46",
+      "name": "矿洞苦力出身",
+      "nameEn": "Mine Labor Origin",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "矿洞苦力逃出江湖"
+    },
+    {
+      "id": "origin-47",
+      "name": "官宦弃子",
+      "nameEn": "Official Family Castout",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "官宦家被逐子弟"
+    },
+    {
+      "id": "origin-48",
+      "name": "商贾保镖之后",
+      "nameEn": "Merchant Escort Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "商队保镖家庭"
+    },
+    {
+      "id": "origin-49",
+      "name": "边军逃兵之后",
+      "nameEn": "Border Deserter Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "边军逃兵后裔"
+    },
+    {
+      "id": "origin-51",
+      "name": "邪教外围",
+      "nameEn": "Evil Cult Outer Ring",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔教外围听过经"
+    },
+    {
+      "id": "origin-52",
+      "name": "名门记名弟子",
+      "nameEn": "Noted Disciple",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "名门记名未入室"
+    },
+    {
+      "id": "origin-53",
+      "name": "隐世高人私生子",
+      "nameEn": "Hermit Master Lovechild",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隐世高人未认的子嗣"
+    },
+    {
+      "id": "origin-54",
+      "name": "剑冢看守之后",
+      "nameEn": "Sword Tomb Keeper Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "祖上看守剑冢"
+    },
+    {
+      "id": "origin-55",
+      "name": "毒经残页持有者血脉",
+      "nameEn": "Poison Codex Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家传毒经残页"
+    },
+    {
+      "id": "origin-56",
+      "name": "武穆遗书传闻之后",
+      "nameEn": "War Treatise Rumor Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家传与兵书传闻有关"
+    },
+    {
+      "id": "origin-57",
+      "name": "皇宫侍卫逃散之后",
+      "nameEn": "Palace Guard Scatter Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宫变后逃散侍卫之后"
+    },
+    {
+      "id": "origin-58",
+      "name": "西域商队混血",
+      "nameEn": "Western Caravan Mixed",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "西域商路混血"
+    },
+    {
+      "id": "origin-59",
+      "name": "南洋海寇旁支",
+      "nameEn": "Southern Pirate Side",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "南洋海寇旁支"
+    },
+    {
+      "id": "origin-60",
+      "name": "苗疆蛊师远亲",
+      "nameEn": "Miao Gu Master Distant",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "苗疆蛊术远亲"
+    },
+    {
+      "id": "origin-61",
+      "name": "少林俗家远戚",
+      "nameEn": "Shaolin Lay Distant",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少林俗家远戚"
+    },
+    {
+      "id": "origin-62",
+      "name": "武当散修之后",
+      "nameEn": "Wudang Loose Cultivator Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "武当散修之后"
+    },
+    {
+      "id": "origin-63",
+      "name": "峨眉门外",
+      "nameEn": "Emei Outer Gate",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "峨眉门外挂名"
+    },
+    {
+      "id": "origin-64",
+      "name": "丐帮八袋旁支",
+      "nameEn": "Beggar Clan Eight-Bag Side",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "丐帮中层旁支"
+    },
+    {
+      "id": "origin-65",
+      "name": "唐门淘汰徒",
+      "nameEn": "Tangmen Reject",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "唐门淘汰外放"
+    },
+    {
+      "id": "origin-66",
+      "name": "星宿海流浪者",
+      "nameEn": "Star Marsh Wanderer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "西北苦寒流浪"
+    },
+    {
+      "id": "origin-67",
+      "name": "长白猎户",
+      "nameEn": "Changbai Hunter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "长白山猎户"
+    },
+    {
+      "id": "origin-68",
+      "name": "江南绣庄小姐少爷",
+      "nameEn": "Jiangnan Embroidery House Heir",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "绣庄家的少爷小姐"
+    },
+    {
+      "id": "origin-69",
+      "name": "镖局少东",
+      "nameEn": "Escort Agency Young Owner",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "镖局少东家"
+    },
+    {
+      "id": "origin-70",
+      "name": "盟主远房",
+      "nameEn": "Alliance Lord Distant",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "武林盟主远房"
+    },
+    {
+      "id": "origin-71",
+      "name": "剑圣私传旁听",
+      "nameEn": "Sword Saint Audit Disciple",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剑圣座下旁听过"
+    },
+    {
+      "id": "origin-72",
+      "name": "魔教圣子圣女远支",
+      "nameEn": "Demon Cult Saint Far Branch",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔教核心远支"
+    },
+    {
+      "id": "origin-73",
+      "name": "朝廷锦衣旁系",
+      "nameEn": "Court Embroidered Side",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锦衣卫旁系流入江湖"
+    },
+    {
+      "id": "origin-74",
+      "name": "帝王微服私生子传闻",
+      "nameEn": "Imperial Rumor Child",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "江湖传闻的龙种"
+    },
+    {
+      "id": "origin-75",
+      "name": "武林神话血裔",
+      "nameEn": "Martial Myth Blood",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "只在话本里出现的血裔"
+    },
+    {
+      "id": "origin-76",
+      "name": "天机老人传人",
+      "nameEn": "Heavenly Secret Heir",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天机老人亲传余脉"
+    },
+    {
+      "id": "origin-77",
+      "name": "无名谷弃徒",
+      "nameEn": "Nameless Valley Castout",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隐谷被逐"
+    },
+    {
+      "id": "origin-78",
+      "name": "药王谷采药童",
+      "nameEn": "Medicine King Valley Herb Boy",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "药王谷采药长大"
+    },
+    {
+      "id": "origin-79",
+      "name": "剑庐磨剑童",
+      "nameEn": "Sword Hut Polisher",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剑庐磨剑杂役出身"
+    },
+    {
+      "id": "origin-80",
+      "name": "赌神弃徒",
+      "nameEn": "Gambling God Reject",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "赌术一门被逐"
+    },
+    {
+      "id": "origin-81",
+      "name": "盗圣外围",
+      "nameEn": "Thief Saint Outer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盗圣门外围"
+    },
+    {
+      "id": "origin-82",
+      "name": "乐坊琴姬琴师之后",
+      "nameEn": "Music House Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "乐坊琴艺之家"
+    },
+    {
+      "id": "origin-83",
+      "name": "画舫船娘之后",
+      "nameEn": "Painted Boat Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "秦淮画舫相关"
+    },
+    {
+      "id": "origin-84",
+      "name": "寺中杂役出身",
+      "nameEn": "Temple Labor Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "寺院扫地僧外围杂役"
+    },
+    {
+      "id": "origin-85",
+      "name": "道观火工出身",
+      "nameEn": "Daoist Temple Fire Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "道观烧火打杂"
+    },
+    {
+      "id": "origin-86",
+      "name": "牢城节级之后",
+      "nameEn": "Prison Warder Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "牢城看管之后"
+    },
+    {
+      "id": "origin-87",
+      "name": "刑部刀笔吏之后",
+      "nameEn": "Justice Ministry Clerk Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刑名刀笔之后流入江湖"
+    },
+    {
+      "id": "origin-88",
+      "name": "边市通事",
+      "nameEn": "Border Market Interpreter",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "边市翻译向导"
     }
   ],
   "occupations": [
@@ -863,6 +1304,528 @@
       "cityResident": true,
       "source": "wuxia-inspired",
       "note": "医术通神的传说医者"
+    },
+    {
+      "id": "occ-56",
+      "name": "跑堂",
+      "nameEn": "Inn Waiter",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "客栈跑堂"
+    },
+    {
+      "id": "occ-59",
+      "name": "掌柜",
+      "nameEn": "Shopkeeper",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "店铺掌柜"
+    },
+    {
+      "id": "occ-60",
+      "name": "马夫",
+      "nameEn": "Groom",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "喂马赶车"
+    },
+    {
+      "id": "occ-61",
+      "name": "轿夫",
+      "nameEn": "Sedan Porter",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抬轿"
+    },
+    {
+      "id": "occ-62",
+      "name": "更夫",
+      "nameEn": "Night Watch",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "打更巡夜"
+    },
+    {
+      "id": "occ-63",
+      "name": "稳婆",
+      "nameEn": "Midwife",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "接生"
+    },
+    {
+      "id": "occ-64",
+      "name": "剃头匠",
+      "nameEn": "Barber",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剃头修面"
+    },
+    {
+      "id": "occ-65",
+      "name": "修脚师",
+      "nameEn": "Pedicurist",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "修脚"
+    },
+    {
+      "id": "occ-67",
+      "name": "唱曲人",
+      "nameEn": "Ballad Singer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "唱曲卖艺"
+    },
+    {
+      "id": "occ-68",
+      "name": "变戏法",
+      "nameEn": "Street Magician",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "街头戏法"
+    },
+    {
+      "id": "occ-69",
+      "name": "打拳卖艺",
+      "nameEn": "Martial Street Performer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "打拳卖膏药"
+    },
+    {
+      "id": "occ-70",
+      "name": "赌档荷官",
+      "nameEn": "Gambling Dealer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "赌坊坐庄帮手"
+    },
+    {
+      "id": "occ-71",
+      "name": "看门",
+      "nameEn": "Doorkeeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "大宅看门"
+    },
+    {
+      "id": "occ-72",
+      "name": "家丁",
+      "nameEn": "House Guard",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宅门家丁"
+    },
+    {
+      "id": "occ-73",
+      "name": "侍女",
+      "nameEn": "Maid",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宅门侍女"
+    },
+    {
+      "id": "occ-74",
+      "name": "书童",
+      "nameEn": "Page Boy",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "伴读书童"
+    },
+    {
+      "id": "occ-75",
+      "name": "师爷",
+      "nameEn": "Litigation Advisor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刀笔师爷"
+    },
+    {
+      "id": "occ-76",
+      "name": "官差",
+      "nameEn": "Yamen Runner",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "州县官差"
+    },
+    {
+      "id": "occ-78",
+      "name": "牢头",
+      "nameEn": "Jail Warden",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "牢房管事"
+    },
+    {
+      "id": "occ-79",
+      "name": "刽子手",
+      "nameEn": "Executioner",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "行刑"
+    },
+    {
+      "id": "occ-80",
+      "name": "贩马人",
+      "nameEn": "Horse Trader",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贩马"
+    },
+    {
+      "id": "occ-81",
+      "name": "估衣商",
+      "nameEn": "Secondhand Clothes Dealer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "估衣"
+    },
+    {
+      "id": "occ-82",
+      "name": "当铺朝奉",
+      "nameEn": "Pawnbroker",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "当铺朝奉"
+    },
+    {
+      "id": "occ-83",
+      "name": "钱庄伙计",
+      "nameEn": "Money House Clerk",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "钱庄伙计"
+    },
+    {
+      "id": "occ-84",
+      "name": "盐枭",
+      "nameEn": "Salt Smuggler",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "走私私盐"
+    },
+    {
+      "id": "occ-85",
+      "name": "私铸匠",
+      "nameEn": "Illegal Coin Smith",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "私铸钱币"
+    },
+    {
+      "id": "occ-86",
+      "name": "盗墓贼",
+      "nameEn": "Tomb Raider",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盗掘古墓"
+    },
+    {
+      "id": "occ-87",
+      "name": "飞贼",
+      "nameEn": "Cat Burglar",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞檐走壁窃盗"
+    },
+    {
+      "id": "occ-88",
+      "name": "神偷",
+      "nameEn": "Master Thief",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盗圣级神偷"
+    },
+    {
+      "id": "occ-89",
+      "name": "毒师",
+      "nameEn": "Poisoner",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炼毒下毒"
+    },
+    {
+      "id": "occ-90",
+      "name": "解语花",
+      "nameEn": "Courtesan Confidante",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "善察言观色的花魁谋士"
+    },
+    {
+      "id": "occ-92",
+      "name": "棋待诏",
+      "nameEn": "Chess Attendant",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "陪贵人弈棋"
+    },
+    {
+      "id": "occ-94",
+      "name": "铸剑徒",
+      "nameEn": "Swordforge Apprentice",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "铸剑坊学徒"
+    },
+    {
+      "id": "occ-95",
+      "name": "磨剑人",
+      "nameEn": "Sword Polisher",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "磨剑开刃"
+    },
+    {
+      "id": "occ-96",
+      "name": "试剑人",
+      "nameEn": "Sword Tester",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以身试剑"
+    },
+    {
+      "id": "occ-97",
+      "name": "点穴师",
+      "nameEn": "Pressure-Point Specialist",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "点穴封脉"
+    },
+    {
+      "id": "occ-98",
+      "name": "接骨师",
+      "nameEn": "Bonesetter",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "接骨疗伤"
+    },
+    {
+      "id": "occ-99",
+      "name": "采药人",
+      "nameEn": "Herb Gatherer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "深山采药"
+    },
+    {
+      "id": "occ-100",
+      "name": "药王谷供奉",
+      "nameEn": "Medicine King Valley Priest",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "药王谷供奉级医者"
+    },
+    {
+      "id": "occ-101",
+      "name": "镖师副镖头",
+      "nameEn": "Vice Escort Chief",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "镖局副镖头"
+    },
+    {
+      "id": "occ-102",
+      "name": "总镖头",
+      "nameEn": "Chief Escort",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "镖局总镖头"
+    },
+    {
+      "id": "occ-103",
+      "name": "门派执事",
+      "nameEn": "Sect Steward",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "门派庶务执事"
+    },
+    {
+      "id": "occ-104",
+      "name": "门派长老",
+      "nameEn": "Sect Elder",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "门派长老"
+    },
+    {
+      "id": "occ-105",
+      "name": "门派掌门",
+      "nameEn": "Sect Leader",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "一门之主"
+    },
+    {
+      "id": "occ-106",
+      "name": "武林盟执行长",
+      "nameEn": "Alliance Executive",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "武林盟办事首脑"
+    },
+    {
+      "id": "occ-108",
+      "name": "隐世剑神",
+      "nameEn": "Hermit Sword God",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隐世不出的剑神"
+    },
+    {
+      "id": "occ-109",
+      "name": "茶博士",
+      "nameEn": "Tea Attendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "茶馆伺候"
+    },
+    {
+      "id": "occ-110",
+      "name": "酒扫",
+      "nameEn": "Temple Cleaner",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "寺观酒扫"
+    },
+    {
+      "id": "occ-111",
+      "name": "香火道人",
+      "nameEn": "Incense Keeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看管香火"
+    },
+    {
+      "id": "occ-112",
+      "name": "打更巡夜头",
+      "nameEn": "Night Watch Chief",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巡夜小头目"
+    },
+    {
+      "id": "occ-113",
+      "name": "船老大",
+      "nameEn": "Boat Boss",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "江湖船帮老大"
+    },
+    {
+      "id": "occ-114",
+      "name": "渔霸",
+      "nameEn": "Fisher Boss",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "渔港说了算的人"
+    },
+    {
+      "id": "occ-115",
+      "name": "市井闲汉",
+      "nameEn": "Idler",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市井游荡无业"
+    },
+    {
+      "id": "occ-116",
+      "name": "掮客",
+      "nameEn": "Broker",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "说合买卖人情"
+    },
+    {
+      "id": "occ-117",
+      "name": "线人",
+      "nameEn": "Informant",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "买卖江湖消息"
+    },
+    {
+      "id": "occ-118",
+      "name": "赏金打手",
+      "nameEn": "Bounty Thug",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "接赏金打架"
+    },
+    {
+      "id": "occ-119",
+      "name": "追命杀手",
+      "nameEn": "Death-Chasing Assassin",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "专接追命单的杀手"
+    },
+    {
+      "id": "occ-120",
+      "name": "影子护卫",
+      "nameEn": "Shadow Bodyguard",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "不现身的护卫"
     }
   ],
   "surnames": [
@@ -1360,6 +2323,501 @@
       "cityResident": true,
       "source": "wuxia-inspired",
       "note": "以剑为姓的怪人"
+    },
+    {
+      "id": "sur-56",
+      "name": "断刀",
+      "nameEn": "Broken Blade",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刀客常用号姓"
+    },
+    {
+      "id": "sur-57",
+      "name": "冷锋",
+      "nameEn": "Cold Edge",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "冷兵器意象姓"
+    },
+    {
+      "id": "sur-58",
+      "name": "夜雨",
+      "nameEn": "Night Rain",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜行意象"
+    },
+    {
+      "id": "sur-60",
+      "name": "白衣",
+      "nameEn": "White Robe",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "白衣剑客意象"
+    },
+    {
+      "id": "sur-61",
+      "name": "灰袍",
+      "nameEn": "Grey Robe",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "低调袍色姓"
+    },
+    {
+      "id": "sur-62",
+      "name": "赤练",
+      "nameEn": "Red Chain",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "鞭索意象"
+    },
+    {
+      "id": "sur-63",
+      "name": "金环",
+      "nameEn": "Golden Ring",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "护腕暗器意象"
+    },
+    {
+      "id": "sur-64",
+      "name": "银针",
+      "nameEn": "Silver Needle",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "医毒两用意象"
+    },
+    {
+      "id": "sur-65",
+      "name": "铁拐",
+      "nameEn": "Iron Crutch",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "丐帮意象"
+    },
+    {
+      "id": "sur-66",
+      "name": "竹杖",
+      "nameEn": "Bamboo Staff",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "游方意象"
+    },
+    {
+      "id": "sur-67",
+      "name": "蒲扇",
+      "nameEn": "Cattail Fan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "散人意象"
+    },
+    {
+      "id": "sur-68",
+      "name": "酒葫芦",
+      "nameEn": "Wine Gourd",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "酒鬼侠客意象"
+    },
+    {
+      "id": "sur-69",
+      "name": "棋子",
+      "nameEn": "Chess Piece",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "棋局江湖"
+    },
+    {
+      "id": "sur-70",
+      "name": "残谱",
+      "nameEn": "Broken Manual",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "残缺秘籍意象"
+    },
+    {
+      "id": "sur-71",
+      "name": "无图",
+      "nameEn": "Cloud Chart",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天机意象"
+    },
+    {
+      "id": "sur-72",
+      "name": "星轨",
+      "nameEn": "Star Track",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "观星意象"
+    },
+    {
+      "id": "sur-73",
+      "name": "剑冢",
+      "nameEn": "Sword Tomb",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剑冢相关"
+    },
+    {
+      "id": "sur-74",
+      "name": "刀峰",
+      "nameEn": "Blade Peak",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刀峰试剑"
+    },
+    {
+      "id": "sur-75",
+      "name": "枪魂",
+      "nameEn": "Spear Soul",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "枪法执念"
+    },
+    {
+      "id": "sur-76",
+      "name": "鞭影",
+      "nameEn": "Whip Shadow",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "软鞭意象"
+    },
+    {
+      "id": "sur-77",
+      "name": "索命",
+      "nameEn": "Life-Taking",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "杀手名号姓"
+    },
+    {
+      "id": "sur-78",
+      "name": "无痕",
+      "nameEn": "No Trace",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神偷意象"
+    },
+    {
+      "id": "sur-79",
+      "name": "听潮",
+      "nameEn": "Tide Listener",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "海边江湖"
+    },
+    {
+      "id": "sur-80",
+      "name": "踏雪",
+      "nameEn": "Snow Walker",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "北地江湖"
+    },
+    {
+      "id": "sur-81",
+      "name": "飞花",
+      "nameEn": "Flying Petal",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轻功意象"
+    },
+    {
+      "id": "sur-82",
+      "name": "落叶",
+      "nameEn": "Fallen Leaf",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飘零意象"
+    },
+    {
+      "id": "sur-83",
+      "name": "孤烟",
+      "nameEn": "Lone Smoke",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "大漠意象"
+    },
+    {
+      "id": "sur-84",
+      "name": "长河",
+      "nameEn": "Long River",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "江河意象"
+    },
+    {
+      "id": "sur-85",
+      "name": "绝崖",
+      "nameEn": "Sheer Cliff",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "绝境修行"
+    },
+    {
+      "id": "sur-86",
+      "name": "隐雾",
+      "nameEn": "Hidden Mist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隐世意象"
+    },
+    {
+      "id": "sur-87",
+      "name": "玄机",
+      "nameEn": "Mysterious Mechanism",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "机关门姓"
+    },
+    {
+      "id": "sur-88",
+      "name": "毒经",
+      "nameEn": "Poison Canon",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "毒门姓"
+    },
+    {
+      "id": "sur-89",
+      "name": "医仙",
+      "nameEn": "Medical Immortal",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "医道夸称姓"
+    },
+    {
+      "id": "sur-90",
+      "name": "剑意",
+      "nameEn": "Sword Intent",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剑道玄姓"
+    },
+    {
+      "id": "sur-91",
+      "name": "刀意",
+      "nameEn": "Blade Intent",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刀道玄姓"
+    },
+    {
+      "id": "sur-92",
+      "name": "拳极",
+      "nameEn": "Fist Apex",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "拳学极致姓"
+    },
+    {
+      "id": "sur-93",
+      "name": "掌门",
+      "nameEn": "Sect Gate",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "掌门相关僭姓"
+    },
+    {
+      "id": "sur-94",
+      "name": "盟誓",
+      "nameEn": "Alliance Oath",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盟约姓"
+    },
+    {
+      "id": "sur-95",
+      "name": "天机",
+      "nameEn": "Heavenly Secret",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天机门姓"
+    },
+    {
+      "id": "sur-96",
+      "name": "神话",
+      "nameEn": "Myth",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "话本神话姓"
+    },
+    {
+      "id": "sur-97",
+      "name": "无敌",
+      "nameEn": "Invincible",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "狂妄姓"
+    },
+    {
+      "id": "sur-98",
+      "name": "无我",
+      "nameEn": "No-Self",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "至高心法姓"
+    },
+    {
+      "id": "sur-99",
+      "name": "一剑",
+      "nameEn": "One Sword",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "一剑破万法意象"
+    },
+    {
+      "id": "sur-100",
+      "name": "万法",
+      "nameEn": "Ten Thousand Ways",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "博学门派姓"
+    },
+    {
+      "id": "sur-101",
+      "name": "清风",
+      "nameEn": "Clear Wind",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "散修雅姓"
+    },
+    {
+      "id": "sur-102",
+      "name": "明月",
+      "nameEn": "Bright Moon",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "月下侠意象"
+    },
+    {
+      "id": "sur-103",
+      "name": "狂沙",
+      "nameEn": "Wild Sand",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "边塞姓"
+    },
+    {
+      "id": "sur-104",
+      "name": "碧血",
+      "nameEn": "Jade Blood",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "忠烈意象"
+    },
+    {
+      "id": "sur-105",
+      "name": "丹心",
+      "nameEn": "Crimson Heart",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "忠义意象"
+    },
+    {
+      "id": "sur-106",
+      "name": "寒光",
+      "nameEn": "Cold Gleam",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "兵刃寒光"
+    },
+    {
+      "id": "sur-107",
+      "name": "惊鸿",
+      "nameEn": "Startled Swan",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "身法意象"
+    },
+    {
+      "id": "sur-108",
+      "name": "游龙",
+      "nameEn": "Wandering Dragon",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "枪走游龙"
+    },
+    {
+      "id": "sur-109",
+      "name": "潜蛟",
+      "nameEn": "Hidden Flood-Dragon",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "潜龙意象"
+    },
+    {
+      "id": "sur-110",
+      "name": "凤凰",
+      "nameEn": "Phoenix",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "凤舞门意象"
+    },
+    {
+      "id": "sur-111",
+      "name": "麒麟",
+      "nameEn": "Qilin",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "祥瑞门姓"
     }
   ]
 }

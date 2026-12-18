@@ -366,6 +366,456 @@
       "cityResident": true,
       "source": "magitech-inspired",
       "note": "在废料堆里捡魔导零件"
+    },
+    {
+      "id": "origin-39",
+      "name": "魔导学院退学",
+      "nameEn": "Magitech Academy Dropout",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导学院中途退学"
+    },
+    {
+      "id": "origin-40",
+      "name": "飞空艇锅炉舱长大",
+      "nameEn": "Airship Boiler-deck Raised",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锅炉舱杂役环境长大"
+    },
+    {
+      "id": "origin-41",
+      "name": "轨道站平民舱",
+      "nameEn": "Orbital Station Common Deck",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轨道站平民舱出身"
+    },
+    {
+      "id": "origin-42",
+      "name": "地下蒸汽管网住户",
+      "nameEn": "Steam Tunnel Dweller",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "住在城市蒸汽管网"
+    },
+    {
+      "id": "origin-43",
+      "name": "符文印刷厂子弟",
+      "nameEn": "Rune Printshop Kid",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文印刷厂家庭"
+    },
+    {
+      "id": "origin-44",
+      "name": "魔晶矿镇孩子",
+      "nameEn": "Mana Crystal Mining Town",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔晶矿镇长大"
+    },
+    {
+      "id": "origin-45",
+      "name": "炼金废水区",
+      "nameEn": "Alchemy Waste District",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炼金排污区长大"
+    },
+    {
+      "id": "origin-46",
+      "name": "魔导义肢试验体旁系",
+      "nameEn": "Magitech Prosthesis Test Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "义肢试验计划旁系"
+    },
+    {
+      "id": "origin-47",
+      "name": "构装伴侣抚养",
+      "nameEn": "Construct Companion Raised",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "由构装伴侣协助抚养"
+    },
+    {
+      "id": "origin-48",
+      "name": "元素压缩罐事故幸存家系",
+      "nameEn": "Element Canister Accident Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "工业元素事故幸存家庭"
+    },
+    {
+      "id": "origin-49",
+      "name": "法术专利书记之后",
+      "nameEn": "Spell Patent Clerk Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法术专利局书记家庭"
+    },
+    {
+      "id": "origin-50",
+      "name": "魔导铁路扳道工之后",
+      "nameEn": "Magitech Rail Switchman Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导铁路扳道家庭"
+    },
+    {
+      "id": "origin-51",
+      "name": "空中花园园丁之后",
+      "nameEn": "Sky Garden Gardener Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "浮空花园园丁家庭"
+    },
+    {
+      "id": "origin-52",
+      "name": "以太灯塔守望之后",
+      "nameEn": "Aether Lighthouse Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以太灯塔守望家庭"
+    },
+    {
+      "id": "origin-53",
+      "name": "魔导骑士扈从之后",
+      "nameEn": "Magitech Knight Squire Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导骑士扈从家庭"
+    },
+    {
+      "id": "origin-54",
+      "name": "议会速记员之后",
+      "nameEn": "Council Stenographer Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导议会议事速记家庭"
+    },
+    {
+      "id": "origin-55",
+      "name": "符文审查官之后",
+      "nameEn": "Rune Censor Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文出版物审查家庭"
+    },
+    {
+      "id": "origin-56",
+      "name": "魔导银行柜员之后",
+      "nameEn": "Magibank Teller Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导银行柜员家庭"
+    },
+    {
+      "id": "origin-57",
+      "name": "飞空舰队军属",
+      "nameEn": "Air Fleet Dependent",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空舰队军属"
+    },
+    {
+      "id": "origin-58",
+      "name": "构装军团技师之后",
+      "nameEn": "Construct Legion Tech Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "构装军团技师家庭"
+    },
+    {
+      "id": "origin-59",
+      "name": "炼金贵族私生子",
+      "nameEn": "Alchemy Noble Lovechild",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炼金贵族未认子嗣"
+    },
+    {
+      "id": "origin-60",
+      "name": "魔导财阀旁支",
+      "nameEn": "Magitech Conglomerate Side",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导财阀旁支"
+    },
+    {
+      "id": "origin-61",
+      "name": "贤者塔旁听生",
+      "nameEn": "Sage Tower Auditor",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贤者塔旁听资格"
+    },
+    {
+      "id": "origin-62",
+      "name": "星象演算家系",
+      "nameEn": "Astro-Calculation Line",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "星象工业演算家系"
+    },
+    {
+      "id": "origin-63",
+      "name": "虚空裂缝封闭工之后",
+      "nameEn": "Rift Sealer Kin",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "参与封闭虚空裂缝的家庭"
+    },
+    {
+      "id": "origin-64",
+      "name": "泰坦心脏工程遗族",
+      "nameEn": "Titan Heart Project Kin",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "泰坦心脏工程相关遗族"
+    },
+    {
+      "id": "origin-65",
+      "name": "第一台魔导脑设计者血脉",
+      "nameEn": "First Magibrain Designer Blood",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "传说级魔导脑设计者后裔"
+    },
+    {
+      "id": "origin-66",
+      "name": "飞空帝国皇血远支",
+      "nameEn": "Air Empire Royal Far Branch",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空帝国皇血远支"
+    },
+    {
+      "id": "origin-67",
+      "name": "创世齿轮见证者血脉",
+      "nameEn": "Genesis Gear Witness Blood",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "据说见过创世齿轮的血脉"
+    },
+    {
+      "id": "origin-68",
+      "name": "万法根源触碰者",
+      "nameEn": "Source-of-Arts Touched",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "触碰万法根源的神话出身"
+    },
+    {
+      "id": "origin-69",
+      "name": "魔导贫民窟拾荒二代",
+      "nameEn": "Magitech Slum Scav 2nd Gen",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导贫民窟拾荒二代"
+    },
+    {
+      "id": "origin-70",
+      "name": "蒸汽浴场服务员之后",
+      "nameEn": "Steam Bath Attendant Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "蒸汽浴场服务家庭"
+    },
+    {
+      "id": "origin-71",
+      "name": "魔晶黑市跑腿之后",
+      "nameEn": "Crystal Black Market Runner Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔晶黑市跑腿家庭"
+    },
+    {
+      "id": "origin-72",
+      "name": "合法魔宠繁育户",
+      "nameEn": "Licensed Familiar Breeder",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "持证繁育魔宠"
+    },
+    {
+      "id": "origin-73",
+      "name": "非法魔兽斗场看台长大",
+      "nameEn": "Illegal Beast Arena Raised",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔兽斗场看台环境"
+    },
+    {
+      "id": "origin-74",
+      "name": "城市护盾维护工之后",
+      "nameEn": "City Shield Maintainer Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城盾维护工家庭"
+    },
+    {
+      "id": "origin-75",
+      "name": "漂浮码头装卸工之后",
+      "nameEn": "Floating Dock Handler Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "漂浮码头装卸"
+    },
+    {
+      "id": "origin-76",
+      "name": "深井冷却工之后",
+      "nameEn": "Deep Well Coolant Worker Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "深井冷却系统劳工"
+    },
+    {
+      "id": "origin-77",
+      "name": "魔导假肢慈善受助",
+      "nameEn": "Prosthesis Charity Recipient",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "接受义肢慈善援助长大"
+    },
+    {
+      "id": "origin-78",
+      "name": "多族混血飞空港",
+      "nameEn": "Mixed Airport Port Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空港多族混血社区"
+    },
+    {
+      "id": "origin-79",
+      "name": "矮人管道工会家庭",
+      "nameEn": "Dwarf Pipe Guild Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "矮人管道工会"
+    },
+    {
+      "id": "origin-80",
+      "name": "精灵晶网工程师家庭",
+      "nameEn": "Elf Crystalnet Engineer Family",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "精灵晶网工程师"
+    },
+    {
+      "id": "origin-81",
+      "name": "兽人锅炉工会家庭",
+      "nameEn": "Orc Boiler Guild Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "兽人锅炉工会"
+    },
+    {
+      "id": "origin-82",
+      "name": "人形自动机觉醒者",
+      "nameEn": "Awakened Humanoid Automaton",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "获得人格的自动机"
+    },
+    {
+      "id": "origin-83",
+      "name": "魔导克隆伦理豁免体",
+      "nameEn": "Clone Ethics Exemption",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "伦理豁免的克隆个体"
+    },
+    {
+      "id": "origin-84",
+      "name": "时间债偿还者家系",
+      "nameEn": "Time-Debt Repayer Line",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "背负时间债的家系"
+    },
+    {
+      "id": "origin-85",
+      "name": "因果保险受益人",
+      "nameEn": "Causality Insurance Beneficiary",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "因果保险理赔相关出身"
+    },
+    {
+      "id": "origin-86",
+      "name": "梦境矿工之后",
+      "nameEn": "Dream Miner Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "开采梦境残片的矿工家庭"
+    },
+    {
+      "id": "origin-87",
+      "name": "低语档案馆孤儿",
+      "nameEn": "Whisper Archive Orphan",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "低语档案馆收养"
+    },
+    {
+      "id": "origin-88",
+      "name": "反魔卢德派家庭",
+      "nameEn": "Anti-Magic Luddite Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抵制魔导科技的家庭"
     }
   ],
   "occupations": [
@@ -845,6 +1295,690 @@
       "cityResident": true,
       "source": "magitech-inspired",
       "note": "据说炼成贤者之石的炼金师"
+    },
+    {
+      "id": "occ-54",
+      "name": "蒸汽管网工",
+      "nameEn": "Steam Pipe Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "维护地下蒸汽管"
+    },
+    {
+      "id": "occ-55",
+      "name": "锅炉添煤工",
+      "nameEn": "Boiler Stoker",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空艇/厂房添燃料"
+    },
+    {
+      "id": "occ-56",
+      "name": "魔晶分拣工",
+      "nameEn": "Crystal Sorter",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "分拣原魔晶"
+    },
+    {
+      "id": "occ-57",
+      "name": "符文印刷工",
+      "nameEn": "Rune Printer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "印刷符文纸页"
+    },
+    {
+      "id": "occ-58",
+      "name": "以太灯夫",
+      "nameEn": "Aether Lamp Lighter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "点亮街道以太灯"
+    },
+    {
+      "id": "occ-59",
+      "name": "漂浮码头装卸",
+      "nameEn": "Floating Dock Loader",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "漂浮码头装卸货"
+    },
+    {
+      "id": "occ-60",
+      "name": "飞空缆索工",
+      "nameEn": "Airship Rigging Hand",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空艇索具维护"
+    },
+    {
+      "id": "occ-61",
+      "name": "魔导电梯操作",
+      "nameEn": "Magitech Elevator Operator",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "操作魔导电梯"
+    },
+    {
+      "id": "occ-62",
+      "name": "构装清洁工",
+      "nameEn": "Construct Cleaner",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清洁构装外壳"
+    },
+    {
+      "id": "occ-63",
+      "name": "魔宠喂养员",
+      "nameEn": "Familiar Feeder",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "喂养店用魔宠"
+    },
+    {
+      "id": "occ-64",
+      "name": "炼金瓶洗工",
+      "nameEn": "Alchemy Bottle Washer",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清洗炼金器皿"
+    },
+    {
+      "id": "occ-65",
+      "name": "废液处理工",
+      "nameEn": "Waste Fluid Handler",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "处理炼金废液"
+    },
+    {
+      "id": "occ-66",
+      "name": "魔导检票员",
+      "nameEn": "Magitech Ticket Checker",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空港/轨道交通检票"
+    },
+    {
+      "id": "occ-67",
+      "name": "护盾值班员",
+      "nameEn": "Shield Watch Attendant",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城盾控制台值班"
+    },
+    {
+      "id": "occ-68",
+      "name": "星象抄写员",
+      "nameEn": "Astro Copyist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抄写星象演算结果"
+    },
+    {
+      "id": "occ-69",
+      "name": "法术专利书记",
+      "nameEn": "Spell Patent Clerk",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "登记法术专利"
+    },
+    {
+      "id": "occ-70",
+      "name": "符文校对",
+      "nameEn": "Rune Proofreader",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "校对符文印刷错误"
+    },
+    {
+      "id": "occ-71",
+      "name": "魔导测绘员",
+      "nameEn": "Magitech Surveyor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "测绘魔脉与建筑"
+    },
+    {
+      "id": "occ-72",
+      "name": "飞空气象员",
+      "nameEn": "Airship Meteorologist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "观测飞空航路气象"
+    },
+    {
+      "id": "occ-73",
+      "name": "轨道站调度",
+      "nameEn": "Orbital Station Dispatcher",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轨道站航班调度"
+    },
+    {
+      "id": "occ-74",
+      "name": "构装驯控师",
+      "nameEn": "Construct Handler",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "现场驯控构装"
+    },
+    {
+      "id": "occ-75",
+      "name": "魔导义肢装配",
+      "nameEn": "Prosthesis Fitter",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "装配魔导义肢"
+    },
+    {
+      "id": "occ-76",
+      "name": "神经符文师",
+      "nameEn": "Neural Runewright",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在神经上刻微符文"
+    },
+    {
+      "id": "occ-77",
+      "name": "元素压缩技师",
+      "nameEn": "Element Compressor Tech",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "操作元素压缩罐"
+    },
+    {
+      "id": "occ-78",
+      "name": "虚空裂缝监测",
+      "nameEn": "Rift Monitor",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "监测微裂缝"
+    },
+    {
+      "id": "occ-79",
+      "name": "裂缝封闭工",
+      "nameEn": "Rift Sealer",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "封闭小型虚空裂缝"
+    },
+    {
+      "id": "occ-80",
+      "name": "魔导武器校准",
+      "nameEn": "Magitech Ordnance Calibrator",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "校准魔导武器"
+    },
+    {
+      "id": "occ-81",
+      "name": "飞空艇炮手",
+      "nameEn": "Airship Gunner",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空艇武备操作"
+    },
+    {
+      "id": "occ-83",
+      "name": "构装军团士官",
+      "nameEn": "Construct Legion Sergeant",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "带领构装小队"
+    },
+    {
+      "id": "occ-84",
+      "name": "炼金质检官",
+      "nameEn": "Alchemy QC Officer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炼金产品质检"
+    },
+    {
+      "id": "occ-85",
+      "name": "魔导银行审计",
+      "nameEn": "Magibank Auditor",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导银行审计"
+    },
+    {
+      "id": "occ-86",
+      "name": "因果理赔员",
+      "nameEn": "Causality Claims Adjuster",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "处理因果保险理赔"
+    },
+    {
+      "id": "occ-87",
+      "name": "时间债催收",
+      "nameEn": "Time-Debt Collector",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "催收时间债"
+    },
+    {
+      "id": "occ-88",
+      "name": "梦境安检",
+      "nameEn": "Dream Security Screener",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "检查入境梦境残片"
+    },
+    {
+      "id": "occ-89",
+      "name": "低语档案员",
+      "nameEn": "Whisper Archivist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管理危险低语档案"
+    },
+    {
+      "id": "occ-90",
+      "name": "反魔巡查",
+      "nameEn": "Anti-Magic Inspector",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巡查非法野生魔法"
+    },
+    {
+      "id": "occ-91",
+      "name": "魔导警察",
+      "nameEn": "Magitech Police",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城市魔导警务"
+    },
+    {
+      "id": "occ-92",
+      "name": "飞空港海关",
+      "nameEn": "Airport Customs Mage-Tech",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空港海关"
+    },
+    {
+      "id": "occ-93",
+      "name": "议会秘书",
+      "nameEn": "Council Secretary",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导议会议事秘书"
+    },
+    {
+      "id": "occ-94",
+      "name": "贤者塔图书吏",
+      "nameEn": "Sage Tower Librarian",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贤者塔图书管理"
+    },
+    {
+      "id": "occ-95",
+      "name": "魔导法务",
+      "nameEn": "Magitech Counsel",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导法规律师"
+    },
+    {
+      "id": "occ-96",
+      "name": "工业元素师",
+      "nameEn": "Industrial Elementalist",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "工业级元素调控"
+    },
+    {
+      "id": "occ-97",
+      "name": "城脉总工程师",
+      "nameEn": "City Ley Chief Engineer",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城市魔脉总工"
+    },
+    {
+      "id": "occ-98",
+      "name": "飞空舰队舰长",
+      "nameEn": "Air Fleet Captain",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空舰队舰长"
+    },
+    {
+      "id": "occ-99",
+      "name": "泰坦心脏维护主师",
+      "nameEn": "Titan Heart Chief Maintainer",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "维护泰坦心脏装置"
+    },
+    {
+      "id": "occ-100",
+      "name": "第一法席候补",
+      "nameEn": "First Seat Candidate",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法席候补大贤者"
+    },
+    {
+      "id": "occ-101",
+      "name": "创世齿轮看守",
+      "nameEn": "Genesis Gear Warden",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看守创世齿轮"
+    },
+    {
+      "id": "occ-102",
+      "name": "万法根源诠释者",
+      "nameEn": "Source Interpreter",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "诠释万法根源的席位"
+    },
+    {
+      "id": "occ-103",
+      "name": "世界引擎驾驶员",
+      "nameEn": "World Engine Pilot",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "传说中驾驶世界引擎的人"
+    },
+    {
+      "id": "occ-104",
+      "name": "魔导记者",
+      "nameEn": "Magitech Reporter",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "报道魔导事故与发明"
+    },
+    {
+      "id": "occ-105",
+      "name": "飞空导游",
+      "nameEn": "Airship Tour Guide",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空观光解说"
+    },
+    {
+      "id": "occ-106",
+      "name": "蒸汽浴侍者",
+      "nameEn": "Steam Bath Attendant",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "蒸汽浴场伺候"
+    },
+    {
+      "id": "occ-107",
+      "name": "魔晶珠宝商",
+      "nameEn": "Crystal Jeweler",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔晶珠宝设计销售"
+    },
+    {
+      "id": "occ-108",
+      "name": "合法魔宠训练师",
+      "nameEn": "Licensed Familiar Trainer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "训练持证魔宠"
+    },
+    {
+      "id": "occ-109",
+      "name": "非法斗兽经纪人",
+      "nameEn": "Illegal Beast Fight Broker",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "地下魔兽斗场经纪"
+    },
+    {
+      "id": "occ-110",
+      "name": "魔导假肢义体画家",
+      "nameEn": "Prosthesis Livery Artist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "为义肢画涂装"
+    },
+    {
+      "id": "occ-111",
+      "name": "以太音乐人",
+      "nameEn": "Aether Musician",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以太共鸣演奏"
+    },
+    {
+      "id": "occ-112",
+      "name": "构装拳赛选手",
+      "nameEn": "Construct Boxing Pilot",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "驾驶构装打擂"
+    },
+    {
+      "id": "occ-113",
+      "name": "魔导厨师",
+      "nameEn": "Magitech Chef",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "用控温符文烹饪"
+    },
+    {
+      "id": "occ-114",
+      "name": "漂浮农场农技",
+      "nameEn": "Floating Farm Agritech",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "漂浮农场种植"
+    },
+    {
+      "id": "occ-115",
+      "name": "深井冷却调度",
+      "nameEn": "Deep Well Coolant Dispatcher",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "调度深井冷却"
+    },
+    {
+      "id": "occ-116",
+      "name": "城市照明规划",
+      "nameEn": "City Lighting Planner",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "规划以太照明网络"
+    },
+    {
+      "id": "occ-117",
+      "name": "魔导公交司机",
+      "nameEn": "Magitech Transit Driver",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "驾驶魔导公交车"
+    },
+    {
+      "id": "occ-118",
+      "name": "自动机心理辅导师",
+      "nameEn": "Automaton Counselor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "辅导觉醒自动机"
+    },
+    {
+      "id": "occ-119",
+      "name": "克隆伦理官",
+      "nameEn": "Clone Ethics Officer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "审查克隆伦理"
+    },
+    {
+      "id": "occ-120",
+      "name": "时间债公证人",
+      "nameEn": "Time-Debt Notary",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公证时间债契约"
+    },
+    {
+      "id": "occ-121",
+      "name": "梦境矿工",
+      "nameEn": "Dream Miner",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "开采梦境残片"
+    },
+    {
+      "id": "occ-122",
+      "name": "低语隔离医",
+      "nameEn": "Whisper Quarantine Medic",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "治疗低语污染"
+    },
+    {
+      "id": "occ-123",
+      "name": "反魔卢德组织者",
+      "nameEn": "Anti-Magic Organizer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "组织反魔导集会"
+    },
+    {
+      "id": "occ-124",
+      "name": "魔导骑士扈从",
+      "nameEn": "Magitech Knight Squire",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导骑士扈从"
+    },
+    {
+      "id": "occ-125",
+      "name": "飞空保险精算",
+      "nameEn": "Airship Actuary",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空事故精算"
+    },
+    {
+      "id": "occ-126",
+      "name": "符文防火墙工程师",
+      "nameEn": "Rune Firewall Engineer",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "构筑符文防火墙"
+    },
+    {
+      "id": "occ-127",
+      "name": "星象工业操盘手",
+      "nameEn": "Astro Industry Operator",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "操盘星象工业算力"
+    },
+    {
+      "id": "occ-128",
+      "name": "虚空外交官",
+      "nameEn": "Void Diplomat",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与虚空实体谈判"
+    },
+    {
+      "id": "occ-129",
+      "name": "魔导财阀首席",
+      "nameEn": "Magitech Conglomerate Chief",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导财阀首席"
+    },
+    {
+      "id": "occ-130",
+      "name": "飞空帝国重臣",
+      "nameEn": "Air Empire Minister",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空帝国重臣"
     }
   ],
   "surnames": [
@@ -1324,6 +2458,636 @@
       "cityResident": true,
       "source": "magitech-inspired",
       "note": "星辰之名"
+    },
+    {
+      "id": "sur-55",
+      "name": "锅炉",
+      "nameEn": "Boiler",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锅炉工姓"
+    },
+    {
+      "id": "sur-56",
+      "name": "管钳",
+      "nameEn": "Pipewrench",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管网工姓"
+    },
+    {
+      "id": "sur-57",
+      "name": "魔晶",
+      "nameEn": "Manacrystal",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "矿镇姓"
+    },
+    {
+      "id": "sur-58",
+      "name": "符印",
+      "nameEn": "Runeseal",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文工姓"
+    },
+    {
+      "id": "sur-59",
+      "name": "印刷",
+      "nameEn": "Printpress",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "印刷厂姓"
+    },
+    {
+      "id": "sur-60",
+      "name": "以太灯",
+      "nameEn": "Aetherlamp",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "灯夫姓"
+    },
+    {
+      "id": "sur-61",
+      "name": "缆索",
+      "nameEn": "Rigging",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空索具姓"
+    },
+    {
+      "id": "sur-62",
+      "name": "护盾",
+      "nameEn": "Wardshield",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城盾相关姓"
+    },
+    {
+      "id": "sur-63",
+      "name": "星盘",
+      "nameEn": "Astrolabe",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "星象姓"
+    },
+    {
+      "id": "sur-64",
+      "name": "专利",
+      "nameEn": "Patent",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "专利局姓"
+    },
+    {
+      "id": "sur-65",
+      "name": "议事",
+      "nameEn": "Council",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "议会姓"
+    },
+    {
+      "id": "sur-66",
+      "name": "飞空",
+      "nameEn": "Airborne",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空业姓"
+    },
+    {
+      "id": "sur-67",
+      "name": "构装",
+      "nameEn": "Construct",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "构装相关姓"
+    },
+    {
+      "id": "sur-68",
+      "name": "义肢",
+      "nameEn": "Prosthesis",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "义肢工姓"
+    },
+    {
+      "id": "sur-69",
+      "name": "压缩",
+      "nameEn": "Compressor",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "元素压缩姓"
+    },
+    {
+      "id": "sur-70",
+      "name": "裂缝",
+      "nameEn": "Rift",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "裂缝工姓"
+    },
+    {
+      "id": "sur-71",
+      "name": "校准",
+      "nameEn": "Calibrator",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "武器校准姓"
+    },
+    {
+      "id": "sur-72",
+      "name": "骑士",
+      "nameEn": "Knightgear",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导骑士姓"
+    },
+    {
+      "id": "sur-73",
+      "name": "质检",
+      "nameEn": "Quality",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "质检姓"
+    },
+    {
+      "id": "sur-74",
+      "name": "审计",
+      "nameEn": "Audit",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "银行审计姓"
+    },
+    {
+      "id": "sur-75",
+      "name": "因果",
+      "nameEn": "Causality",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "因果保险姓"
+    },
+    {
+      "id": "sur-76",
+      "name": "时债",
+      "nameEn": "Timedebt",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "时间债姓"
+    },
+    {
+      "id": "sur-77",
+      "name": "梦矿",
+      "nameEn": "Dreamore",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "梦境矿姓"
+    },
+    {
+      "id": "sur-78",
+      "name": "低语",
+      "nameEn": "Whisper",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "档案馆姓"
+    },
+    {
+      "id": "sur-79",
+      "name": "反魔",
+      "nameEn": "Antimagic",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "卢德派姓"
+    },
+    {
+      "id": "sur-80",
+      "name": "海关",
+      "nameEn": "Customs",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空海关姓"
+    },
+    {
+      "id": "sur-81",
+      "name": "法务",
+      "nameEn": "Lexmagi",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导法务姓"
+    },
+    {
+      "id": "sur-82",
+      "name": "城脉",
+      "nameEn": "Cityley",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城脉工程姓"
+    },
+    {
+      "id": "sur-83",
+      "name": "舰长",
+      "nameEn": "Captaincy",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "舰队姓"
+    },
+    {
+      "id": "sur-84",
+      "name": "泰坦",
+      "nameEn": "Titan",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "泰坦工程姓"
+    },
+    {
+      "id": "sur-85",
+      "name": "法席",
+      "nameEn": "Arcaneseat",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法席姓"
+    },
+    {
+      "id": "sur-86",
+      "name": "创世",
+      "nameEn": "Genesis",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "创世齿轮姓"
+    },
+    {
+      "id": "sur-87",
+      "name": "根源",
+      "nameEn": "Originroot",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "万法根源姓"
+    },
+    {
+      "id": "sur-88",
+      "name": "世界",
+      "nameEn": "Worldengine",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "世界引擎姓"
+    },
+    {
+      "id": "sur-89",
+      "name": "虚空",
+      "nameEn": "Voidname",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "虚空外交姓"
+    },
+    {
+      "id": "sur-90",
+      "name": "财阀",
+      "nameEn": "Zaibatsu",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导财阀姓"
+    },
+    {
+      "id": "sur-91",
+      "name": "皇航",
+      "nameEn": "Imperialair",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空帝国姓"
+    },
+    {
+      "id": "sur-92",
+      "name": "拾荒",
+      "nameEn": "Scavenge",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贫民窟姓"
+    },
+    {
+      "id": "sur-93",
+      "name": "浴雾",
+      "nameEn": "Bathmist",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "蒸汽浴姓"
+    },
+    {
+      "id": "sur-94",
+      "name": "黑晶",
+      "nameEn": "Blackcrystal",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "黑市晶姓"
+    },
+    {
+      "id": "sur-95",
+      "name": "魔宠",
+      "nameEn": "Familiar",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "繁育户姓"
+    },
+    {
+      "id": "sur-96",
+      "name": "斗场",
+      "nameEn": "Arenabay",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "斗兽场姓"
+    },
+    {
+      "id": "sur-97",
+      "name": "园丁",
+      "nameEn": "Skygarden",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "空中花园姓"
+    },
+    {
+      "id": "sur-98",
+      "name": "灯塔",
+      "nameEn": "Lighthouse",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以太灯塔姓"
+    },
+    {
+      "id": "sur-99",
+      "name": "轨道",
+      "nameEn": "Orbtrack",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轨道站姓"
+    },
+    {
+      "id": "sur-100",
+      "name": "克隆",
+      "nameEn": "Cloneblood",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "克隆伦理姓"
+    },
+    {
+      "id": "sur-101",
+      "name": "自动",
+      "nameEn": "Automa",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "觉醒自动机姓"
+    },
+    {
+      "id": "sur-102",
+      "name": "管道",
+      "nameEn": "Pipeguild",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "矮人管道姓"
+    },
+    {
+      "id": "sur-103",
+      "name": "晶网",
+      "nameEn": "Crystalnet",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "精灵晶网姓"
+    },
+    {
+      "id": "sur-104",
+      "name": "锅炉工会",
+      "nameEn": "Boilerguild",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "兽人工会姓"
+    },
+    {
+      "id": "sur-105",
+      "name": "涂装",
+      "nameEn": "Livery",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "义肢画家姓"
+    },
+    {
+      "id": "sur-106",
+      "name": "以太乐",
+      "nameEn": "Aethermusic",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以太音乐姓"
+    },
+    {
+      "id": "sur-107",
+      "name": "拳构",
+      "nameEn": "Fistframe",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "构装拳赛姓"
+    },
+    {
+      "id": "sur-108",
+      "name": "符厨",
+      "nameEn": "Runechef",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导厨师姓"
+    },
+    {
+      "id": "sur-109",
+      "name": "浮农",
+      "nameEn": "Floatfarm",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "漂浮农场姓"
+    },
+    {
+      "id": "sur-110",
+      "name": "冷却",
+      "nameEn": "Coolant",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "深井冷却姓"
+    },
+    {
+      "id": "sur-111",
+      "name": "照明",
+      "nameEn": "Illumina",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城市照明姓"
+    },
+    {
+      "id": "sur-112",
+      "name": "公交",
+      "nameEn": "Transit",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "魔导公交姓"
+    },
+    {
+      "id": "sur-113",
+      "name": "辅导",
+      "nameEn": "Counsel",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "自动机辅导姓"
+    },
+    {
+      "id": "sur-114",
+      "name": "公证",
+      "nameEn": "Notary",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "时间债公证姓"
+    },
+    {
+      "id": "sur-115",
+      "name": "隔离",
+      "nameEn": "Quarantine",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "低语隔离姓"
+    },
+    {
+      "id": "sur-116",
+      "name": "精算",
+      "nameEn": "Actuary",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞空精算姓"
+    },
+    {
+      "id": "sur-117",
+      "name": "防火墙",
+      "nameEn": "Firewalle",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文防火墙姓"
+    },
+    {
+      "id": "sur-118",
+      "name": "操盘",
+      "nameEn": "Astrodesk",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "星象工业姓"
+    },
+    {
+      "id": "sur-119",
+      "name": "外交",
+      "nameEn": "Voiddiplo",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "虚空外交姓"
+    },
+    {
+      "id": "sur-120",
+      "name": "首席",
+      "nameEn": "Chiefseat",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "财阀首席姓"
+    },
+    {
+      "id": "sur-121",
+      "name": "重臣",
+      "nameEn": "Minister",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "帝国重臣姓"
+    },
+    {
+      "id": "sur-122",
+      "name": "见证",
+      "nameEn": "Witness",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "创世见证姓"
+    },
+    {
+      "id": "sur-123",
+      "name": "触碰",
+      "nameEn": "Touched",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "根源触碰姓"
+    },
+    {
+      "id": "sur-124",
+      "name": "神话机",
+      "nameEn": "Mythengine",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神话级姓"
     }
   ]
 }

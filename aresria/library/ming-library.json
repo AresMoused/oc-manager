@@ -6,8 +6,6 @@
   "scoreMax": 10,
   "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
   "scoreWeights": {
-    "-2": 4,
-    "-1": 12,
     "0": 36,
     "1": 18,
     "2": 10,
@@ -18,7 +16,9 @@
     "7": 2,
     "8": 1,
     "9": 1,
-    "10": 1
+    "10": 1,
+    "-2": 4,
+    "-1": 12
   },
   "weightNote": "权重属于分数档，不属于单条资料。",
   "drawRule": 5,
@@ -366,6 +366,519 @@
       "cityResident": true,
       "source": "ming-inspired",
       "note": "祖上供奉内府，手艺精巧"
+    },
+    {
+      "id": "origin-41",
+      "name": "蛋户",
+      "nameEn": "Boat Dweller",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "水上为家的艇户"
+    },
+    {
+      "id": "origin-43",
+      "name": "丐户",
+      "nameEn": "Beggar Registry",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被编入丐籍者"
+    },
+    {
+      "id": "origin-44",
+      "name": "驿卒之后",
+      "nameEn": "Station Runner Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "祖上当驿站脚力"
+    },
+    {
+      "id": "origin-45",
+      "name": "漕卒之后",
+      "nameEn": "Canal Soldier Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "漕运卫所相关"
+    },
+    {
+      "id": "origin-46",
+      "name": "盐丁之后",
+      "nameEn": "Salt Worker Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盐场劳役之后"
+    },
+    {
+      "id": "origin-47",
+      "name": "矿丁之后",
+      "nameEn": "Mine Worker Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "官矿劳役之后"
+    },
+    {
+      "id": "origin-51",
+      "name": "僧录司相关",
+      "nameEn": "Buddhist Registry Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与僧录司有关的出家户"
+    },
+    {
+      "id": "origin-52",
+      "name": "道录司相关",
+      "nameEn": "Daoist Registry Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与道录司有关的出家户"
+    },
+    {
+      "id": "origin-53",
+      "name": "教坊司远支",
+      "nameEn": "Court Music Far Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "教坊司远房"
+    },
+    {
+      "id": "origin-54",
+      "name": "会同馆通事之后",
+      "nameEn": "Interpreter Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "会同馆通事家庭"
+    },
+    {
+      "id": "origin-55",
+      "name": "钦天监生员之后",
+      "nameEn": "Astronomy Student Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "钦天监生员子弟"
+    },
+    {
+      "id": "origin-56",
+      "name": "太医院医士之后",
+      "nameEn": "Imperial Physician Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "太医院医士家庭"
+    },
+    {
+      "id": "origin-57",
+      "name": "国子监监生之后",
+      "nameEn": "Guozijian Student Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "国子监监生家庭"
+    },
+    {
+      "id": "origin-58",
+      "name": "举人门第",
+      "nameEn": "Juren Household",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "出过举人的门第"
+    },
+    {
+      "id": "origin-59",
+      "name": "进士门第",
+      "nameEn": "Jinshi Household",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "出过进士的门第"
+    },
+    {
+      "id": "origin-60",
+      "name": "卫所舍人",
+      "nameEn": "Garrison Scion",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "卫所军官舍人"
+    },
+    {
+      "id": "origin-61",
+      "name": "土官子弟",
+      "nameEn": "Tusi Official Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "西南土官子弟"
+    },
+    {
+      "id": "origin-62",
+      "name": "番舶通事之后",
+      "nameEn": "Foreign Ship Interpreter Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "沿海通番译人"
+    },
+    {
+      "id": "origin-63",
+      "name": "织造局机户",
+      "nameEn": "Weaving Bureau Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "织造局机户"
+    },
+    {
+      "id": "origin-65",
+      "name": "船户",
+      "nameEn": "Ship Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "内河航运船户"
+    },
+    {
+      "id": "origin-66",
+      "name": "牙行经纪之后",
+      "nameEn": "Broker Guild Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "牙行说合买卖之后"
+    },
+    {
+      "id": "origin-67",
+      "name": "皇庄佃户",
+      "nameEn": "Imperial Estate Tenant",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "皇庄佃种农户"
+    },
+    {
+      "id": "origin-68",
+      "name": "王府校尉之后",
+      "nameEn": "Prince Guard Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "王府校尉家庭"
+    },
+    {
+      "id": "origin-69",
+      "name": "中书舍人远支",
+      "nameEn": "Secretariat Far Kin",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "中书舍人远房"
+    },
+    {
+      "id": "origin-70",
+      "name": "内阁书办之后",
+      "nameEn": "Grand Secretariat Clerk Kin",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "内阁书办家庭"
+    },
+    {
+      "id": "origin-71",
+      "name": "锦衣卫亲军旁支",
+      "nameEn": "Embroidered Guard Side Branch",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锦衣卫亲军旁支"
+    },
+    {
+      "id": "origin-72",
+      "name": "公侯伯远支",
+      "nameEn": "Noble Far Branch",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公侯伯远房"
+    },
+    {
+      "id": "origin-73",
+      "name": "宗室奉国将军旁支",
+      "nameEn": "Clan General Side Branch",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宗室低爵旁支"
+    },
+    {
+      "id": "origin-74",
+      "name": "郡王府近支",
+      "nameEn": "Commandery Prince Near Kin",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "郡王府近支"
+    },
+    {
+      "id": "origin-75",
+      "name": "亲王府近支",
+      "nameEn": "Prince Near Kin",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "亲王府近支血脉"
+    },
+    {
+      "id": "origin-76",
+      "name": "里长户",
+      "nameEn": "Lijia Head Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "里甲里长之家"
+    },
+    {
+      "id": "origin-77",
+      "name": "粮长户",
+      "nameEn": "Grain Captain Household",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "粮长之家"
+    },
+    {
+      "id": "origin-78",
+      "name": "老人户",
+      "nameEn": "Community Elder Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "乡里老人调解之家"
+    },
+    {
+      "id": "origin-79",
+      "name": "灶籍富户",
+      "nameEn": "Rich Salt Household",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盐场致富户"
+    },
+    {
+      "id": "origin-80",
+      "name": "歇家主人之后",
+      "nameEn": "Lodging Broker Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "歇家留宿商旅"
+    },
+    {
+      "id": "origin-81",
+      "name": "脚夫行之后",
+      "nameEn": "Porter Guild Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "脚夫行当之后"
+    },
+    {
+      "id": "origin-82",
+      "name": "稳婆之后",
+      "nameEn": "Midwife Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "稳婆接生之家"
+    },
+    {
+      "id": "origin-83",
+      "name": "仵作之后",
+      "nameEn": "Coroner Assistant Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "验尸仵作之后"
+    },
+    {
+      "id": "origin-84",
+      "name": "更夫之后",
+      "nameEn": "Night Watch Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "打更人家"
+    },
+    {
+      "id": "origin-85",
+      "name": "门子之后",
+      "nameEn": "Yamen Doorman Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙门门子之后"
+    },
+    {
+      "id": "origin-86",
+      "name": "快手之后",
+      "nameEn": "Yamen Runner Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙门快手之后"
+    },
+    {
+      "id": "origin-87",
+      "name": "皂隶之后",
+      "nameEn": "Yamen Lictor Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙门皂隶之后"
+    },
+    {
+      "id": "origin-88",
+      "name": "库子之后",
+      "nameEn": "Storehouse Keeper Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "仓廒库子之后"
+    },
+    {
+      "id": "origin-89",
+      "name": "世袭千户",
+      "nameEn": "Hereditary Qianhu",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "世袭千户之家"
+    },
+    {
+      "id": "origin-90",
+      "name": "都督佥事之后",
+      "nameEn": "Regional Military Commissioner Kin",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "都督佥事之后"
+    },
+    {
+      "id": "origin-91",
+      "name": "总兵官之后",
+      "nameEn": "Regional Commander Kin",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "总兵官之后"
+    },
+    {
+      "id": "origin-92",
+      "name": "镇守太监旁支家奴之后",
+      "nameEn": "Garrison Eunuch Servant Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "镇守太监府家奴之后放出"
+    },
+    {
+      "id": "origin-93",
+      "name": "东厂番子之后",
+      "nameEn": "Eastern Depot Agent Kin",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "东厂番子家庭"
+    },
+    {
+      "id": "origin-94",
+      "name": "西厂余党之后",
+      "nameEn": "Western Depot Remnant Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "西厂裁撤余党之后"
+    },
+    {
+      "id": "origin-95",
+      "name": "厂卫文书之后",
+      "nameEn": "Depot-Guard Clerk Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "厂卫文书记办之后"
+    },
+    {
+      "id": "origin-96",
+      "name": "经厂刻书匠之后",
+      "nameEn": "Scripture Factory Carver Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经厂刻书匠之后"
+    },
+    {
+      "id": "origin-97",
+      "name": "宝钞局匠之后",
+      "nameEn": "Paper Money Bureau Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宝钞局匠之后"
+    },
+    {
+      "id": "origin-98",
+      "name": "羊豕署厨役之后",
+      "nameEn": "Imperial Butchery Kitchen Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "光禄寺相关厨役之后"
+    },
+    {
+      "id": "origin-99",
+      "name": "女户",
+      "nameEn": "Female Household Head",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "女户当门"
+    },
+    {
+      "id": "origin-100",
+      "name": "寄庄户",
+      "nameEn": "Absentee Landlord Tenant",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "寄庄户"
+    },
+    {
+      "id": "origin-101",
+      "name": "流民附籍",
+      "nameEn": "Attached Refugee",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "流民附籍不久"
+    },
+    {
+      "id": "origin-102",
+      "name": "佃仆",
+      "nameEn": "Bondservant Tenant",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "主仆名分下的佃仆"
     }
   ],
   "occupations": [
@@ -899,6 +1412,456 @@
       "cityResident": true,
       "source": "ming-inspired",
       "note": "在宫中供奉的画师"
+    },
+    {
+      "id": "occ-62",
+      "name": "老人",
+      "nameEn": "Community Elder",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "乡里调解纠纷的老人"
+    },
+    {
+      "id": "occ-63",
+      "name": "歇家",
+      "nameEn": "Lodging Broker",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "留宿商旅并说合买卖"
+    },
+    {
+      "id": "occ-68",
+      "name": "门子",
+      "nameEn": "Yamen Doorman",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙门看门传话"
+    },
+    {
+      "id": "occ-69",
+      "name": "快手",
+      "nameEn": "Yamen Runner",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙役缉捕跑腿"
+    },
+    {
+      "id": "occ-70",
+      "name": "皂隶",
+      "nameEn": "Yamen Lictor",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "衙门行杖皂隶"
+    },
+    {
+      "id": "occ-71",
+      "name": "库子",
+      "nameEn": "Storehouse Keeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看守仓廒"
+    },
+    {
+      "id": "occ-72",
+      "name": "斗级",
+      "nameEn": "Grain Measurer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "量粮出入"
+    },
+    {
+      "id": "occ-74",
+      "name": "递运所官",
+      "nameEn": "Transport Office Officer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管递运所"
+    },
+    {
+      "id": "occ-75",
+      "name": "巡检",
+      "nameEn": "Patrol Inspector",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巡检司巡缉盗贼"
+    },
+    {
+      "id": "occ-76",
+      "name": "税课司大使",
+      "nameEn": "Tax Office Commissioner",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "征收商税"
+    },
+    {
+      "id": "occ-77",
+      "name": "河泊所官",
+      "nameEn": "River Office Officer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管渔课河泊"
+    },
+    {
+      "id": "occ-78",
+      "name": "闸官",
+      "nameEn": "Lock Gate Officer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管运河闸座"
+    },
+    {
+      "id": "occ-79",
+      "name": "漕运把总",
+      "nameEn": "Canal Transport Commander",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "督催漕运"
+    },
+    {
+      "id": "occ-80",
+      "name": "盐运司经历",
+      "nameEn": "Salt Transport Clerk",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "盐运司文职"
+    },
+    {
+      "id": "occ-81",
+      "name": "盐场大使",
+      "nameEn": "Salt Field Commissioner",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管盐场"
+    },
+    {
+      "id": "occ-82",
+      "name": "茶马司吏",
+      "nameEn": "Tea-Horse Clerk",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "茶马互市文书"
+    },
+    {
+      "id": "occ-83",
+      "name": "市舶司吏目",
+      "nameEn": "Maritime Trade Clerk",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市舶司文职"
+    },
+    {
+      "id": "occ-84",
+      "name": "织造太监下属",
+      "nameEn": "Weaving Eunuch Aide",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "织造局办事"
+    },
+    {
+      "id": "occ-85",
+      "name": "窑匠",
+      "nameEn": "Kiln Craftsman",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "烧窑制瓷"
+    },
+    {
+      "id": "occ-86",
+      "name": "剔红匠",
+      "nameEn": "Lacquer Carver",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剔红漆器工匠"
+    },
+    {
+      "id": "occ-87",
+      "name": "雕版匠",
+      "nameEn": "Woodblock Carver",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刻书版"
+    },
+    {
+      "id": "occ-88",
+      "name": "书坊主人",
+      "nameEn": "Bookshop Owner",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经营书坊刻书"
+    },
+    {
+      "id": "occ-89",
+      "name": "报房抄报人",
+      "nameEn": "Gazette Copyist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抄写邸报售卖"
+    },
+    {
+      "id": "occ-90",
+      "name": "讼师",
+      "nameEn": "Litigation Master",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "代人写状打点官司"
+    },
+    {
+      "id": "occ-92",
+      "name": "馆师",
+      "nameEn": "Private Tutor",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "坐馆教书"
+    },
+    {
+      "id": "occ-94",
+      "name": "货郎",
+      "nameEn": "Peddler",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "摇鼓卖小件"
+    },
+    {
+      "id": "occ-96",
+      "name": "质库柜头",
+      "nameEn": "Pawnshop Clerk",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "当铺柜上"
+    },
+    {
+      "id": "occ-97",
+      "name": "钱庄跑街",
+      "nameEn": "Money House Runner",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "钱庄收账跑街"
+    },
+    {
+      "id": "occ-99",
+      "name": "门丁",
+      "nameEn": "Gatekeeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "大户看门"
+    },
+    {
+      "id": "occ-100",
+      "name": "轿夫",
+      "nameEn": "Sedan Carrier",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抬轿为业"
+    },
+    {
+      "id": "occ-102",
+      "name": "绣娘",
+      "nameEn": "Embroiderer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "刺绣女红"
+    },
+    {
+      "id": "occ-103",
+      "name": "机匠",
+      "nameEn": "Loom Weaver",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "织机织布"
+    },
+    {
+      "id": "occ-104",
+      "name": "染坊师傅",
+      "nameEn": "Dyehouse Master",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "染坊掌作"
+    },
+    {
+      "id": "occ-106",
+      "name": "铜匠",
+      "nameEn": "Coppersmith",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制铜器"
+    },
+    {
+      "id": "occ-107",
+      "name": "锡匠",
+      "nameEn": "Pewtersmith",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制锡器"
+    },
+    {
+      "id": "occ-109",
+      "name": "木作",
+      "nameEn": "Carpenter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "木工营造"
+    },
+    {
+      "id": "occ-110",
+      "name": "瓦作",
+      "nameEn": "Bricklayer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "砌墙盖瓦"
+    },
+    {
+      "id": "occ-111",
+      "name": "画作",
+      "nameEn": "Painter-Decorator",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "彩画梁栋"
+    },
+    {
+      "id": "occ-112",
+      "name": "装潢匠",
+      "nameEn": "Mounter",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "装裱字画"
+    },
+    {
+      "id": "occ-113",
+      "name": "香烛铺掌柜",
+      "nameEn": "Incense Shopkeeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "卖香烛纸马"
+    },
+    {
+      "id": "occ-114",
+      "name": "茶博士",
+      "nameEn": "Teahouse Attendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "茶馆伺候点茶"
+    },
+    {
+      "id": "occ-115",
+      "name": "酒家保",
+      "nameEn": "Tavern Waiter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "酒楼跑堂"
+    },
+    {
+      "id": "occ-116",
+      "name": "教坊乐工",
+      "nameEn": "Court Music Performer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "教坊司乐工"
+    },
+    {
+      "id": "occ-117",
+      "name": "钟鼓司伶人",
+      "nameEn": "Bell-Drum Actor",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "钟鼓司演戏"
+    },
+    {
+      "id": "occ-118",
+      "name": "钦天监博士",
+      "nameEn": "Astronomy Doctor",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "钦天监推步"
+    },
+    {
+      "id": "occ-119",
+      "name": "太医院吏目",
+      "nameEn": "Imperial Medical Clerk",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "太医院文职"
+    },
+    {
+      "id": "occ-120",
+      "name": "翰林院编修",
+      "nameEn": "Hanlin Compiler",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "翰林院编修史书"
+    },
+    {
+      "id": "occ-121",
+      "name": "给事中",
+      "nameEn": "Supervising Secretary",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "六科给事中言官"
+    },
+    {
+      "id": "occ-122",
+      "name": "都御史",
+      "nameEn": "Censorate Censor",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "都察院都御史"
+    },
+    {
+      "id": "occ-124",
+      "name": "内阁首辅",
+      "nameEn": "Senior Grand Secretary",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "内阁首辅"
     }
   ],
   "surnames": [
@@ -1441,6 +2404,519 @@
       "cityResident": true,
       "source": "ming-inspired",
       "note": "常见汉姓"
+    },
+    {
+      "id": "sur-72",
+      "name": "马",
+      "nameEn": "Ma",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-81",
+      "name": "于",
+      "nameEn": "Yu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-89",
+      "name": "傅",
+      "nameEn": "Fu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-98",
+      "name": "贾",
+      "nameEn": "Jia",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-101",
+      "name": "薛",
+      "nameEn": "Xue",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "士人常见"
+    },
+    {
+      "id": "sur-103",
+      "name": "阎",
+      "nameEn": "Yan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-107",
+      "name": "戴",
+      "nameEn": "Dai",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-108",
+      "name": "夏",
+      "nameEn": "Xia",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-109",
+      "name": "钟",
+      "nameEn": "Zhong",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-110",
+      "name": "汪",
+      "nameEn": "Wang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-112",
+      "name": "任",
+      "nameEn": "Ren",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-113",
+      "name": "姜",
+      "nameEn": "Jiang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-115",
+      "name": "方氏望族",
+      "nameEn": "Fang Clan",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "地方望族写法"
+    },
+    {
+      "id": "sur-116",
+      "name": "太原王",
+      "nameEn": "Taiyuan Wang",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "郡望写法"
+    },
+    {
+      "id": "sur-117",
+      "name": "陇西李",
+      "nameEn": "Longxi Li",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "郡望写法"
+    },
+    {
+      "id": "sur-118",
+      "name": "陈郡谢",
+      "nameEn": "Chenjun Xie",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧望族写法"
+    },
+    {
+      "id": "sur-119",
+      "name": "兰陵萧",
+      "nameEn": "Lanling Xiao",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧望族写法"
+    },
+    {
+      "id": "sur-120",
+      "name": "中山靖",
+      "nameEn": "Zhongshan Jing",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宗室远支雅称"
+    },
+    {
+      "id": "sur-121",
+      "name": "天潢",
+      "nameEn": "Tianhuang",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宗室自称雅号"
+    },
+    {
+      "id": "sur-122",
+      "name": "金枝",
+      "nameEn": "Jinzhi",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宗室近支戏称"
+    },
+    {
+      "id": "sur-82",
+      "name": "司徒",
+      "nameEn": "Situ",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-85",
+      "name": "东方",
+      "nameEn": "Dongfang",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-87",
+      "name": "尉迟",
+      "nameEn": "Yuchi",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-88",
+      "name": "公孙",
+      "nameEn": "Gongsun",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-90",
+      "name": "宇文",
+      "nameEn": "Yuwen",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-91",
+      "name": "司空",
+      "nameEn": "Sikong",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-92",
+      "name": "呼延",
+      "nameEn": "Huyan",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-93",
+      "name": "端木",
+      "nameEn": "Duanmu",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-94",
+      "name": "巫马",
+      "nameEn": "Wuma",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-95",
+      "name": "公羊",
+      "nameEn": "Gongyang",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-96",
+      "name": "拓跋",
+      "nameEn": "Tuoba",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-97",
+      "name": "独孤",
+      "nameEn": "Dugu",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-99",
+      "name": "百里",
+      "nameEn": "Baili",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-100",
+      "name": "东郭",
+      "nameEn": "Dongguo",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-102",
+      "name": "西门",
+      "nameEn": "Ximen",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-104",
+      "name": "完颜",
+      "nameEn": "Wanyan",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-105",
+      "name": "耶律",
+      "nameEn": "Yelu",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-106",
+      "name": "爱新",
+      "nameEn": "Aixin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "满洲姓简化写法"
+    },
+    {
+      "id": "sur-111",
+      "name": "叶赫",
+      "nameEn": "Yehe",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "满洲姓简化写法"
+    },
+    {
+      "id": "sur-114",
+      "name": "徽州汪",
+      "nameEn": "Huizhou Wang",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "商籍郡望写法"
+    },
+    {
+      "id": "sur-123",
+      "name": "倭兰",
+      "nameEn": "Wa Lan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "沿海特殊户籍写法"
+    },
+    {
+      "id": "sur-124",
+      "name": "匠籍沈",
+      "nameEn": "Craft Shen",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "匠籍标识姓写法"
+    },
+    {
+      "id": "sur-125",
+      "name": "军籍周",
+      "nameEn": "Military Zhou",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "军籍标识姓写法"
+    },
+    {
+      "id": "sur-126",
+      "name": "灶籍黄",
+      "nameEn": "Salt Huang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "灶籍标识姓写法"
+    },
+    {
+      "id": "sur-127",
+      "name": "乐籍李",
+      "nameEn": "Music Li",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "乐籍标识姓写法"
+    },
+    {
+      "id": "sur-128",
+      "name": "丐籍无名",
+      "nameEn": "Beggar No-name",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "丐籍无姓写法"
+    },
+    {
+      "id": "sur-129",
+      "name": "皇庄刘",
+      "nameEn": "Imperial Estate Liu",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "皇庄佃户姓写法"
+    },
+    {
+      "id": "sur-130",
+      "name": "王府朱",
+      "nameEn": "Prince Manor Zhu",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "王府侧支姓写法"
+    },
+    {
+      "id": "sur-131",
+      "name": "宗人府籍",
+      "nameEn": "Clan Registry",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宗人府登记写法"
+    },
+    {
+      "id": "sur-132",
+      "name": "国姓赐",
+      "nameEn": "Imperial Bestowed",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "赐国姓写法"
+    },
+    {
+      "id": "sur-133",
+      "name": "铁券徐",
+      "nameEn": "Iron Certificate Xu",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "铁券功臣姓写法"
+    },
+    {
+      "id": "sur-134",
+      "name": "靖难功",
+      "nameEn": "Jingnan Merit",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靖难功臣后裔姓写法"
+    },
+    {
+      "id": "sur-135",
+      "name": "戚家军",
+      "nameEn": "Qi Army",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "边军功姓写法"
+    },
+    {
+      "id": "sur-136",
+      "name": "俞龙",
+      "nameEn": "Yu Dragon",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抗倭名将意象姓"
+    },
+    {
+      "id": "sur-137",
+      "name": "谭纶",
+      "nameEn": "Tan Lun",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "抗倭文臣意象姓"
+    },
+    {
+      "id": "sur-138",
+      "name": "海青",
+      "nameEn": "Haiqing",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清官意象姓"
+    },
+    {
+      "id": "sur-139",
+      "name": "刚峰",
+      "nameEn": "Gangfeng",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清官号姓"
     }
   ]
 }

@@ -11,6 +11,7 @@ import {
 } from "@/lib/aresriaWorldlinesServer";
 import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
 import { ensurePresetWorldlines } from "@/lib/aresriaPresetWorldlines";
+import { ensureLibraryEnrichment } from "@/lib/aresriaLibraryEnrich";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,6 +47,7 @@ export async function GET() {
     if (isAdminUser(session.user)) {
       await ensureCyberpunkWorldlineIfConfigured();
       await ensurePresetWorldlines().catch((e) => console.error("[ensure-preset-worldlines]", e));
+      await ensureLibraryEnrichment().catch((e) => console.error("[ensure-library-enrich]", e));
     }
     const catalog = await readWorldlineCatalog();
     return NextResponse.json({

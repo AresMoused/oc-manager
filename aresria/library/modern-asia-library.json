@@ -366,6 +366,447 @@
       "cityResident": true,
       "source": "modern-asia-urban",
       "note": "父母在科技公司工作"
+    },
+    {
+      "id": "origin-39",
+      "name": "城中村租户家庭",
+      "nameEn": "Urban Village Tenant Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城中村长租家庭"
+    },
+    {
+      "id": "origin-40",
+      "name": "地下室隔间长大",
+      "nameEn": "Basement Cubicle Raised",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隔间里长大的孩子"
+    },
+    {
+      "id": "origin-41",
+      "name": "地铁安检家庭",
+      "nameEn": "Metro Security Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "父母做地铁安检"
+    },
+    {
+      "id": "origin-42",
+      "name": "便利店店员家庭",
+      "nameEn": "Convenience Store Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "便利店轮班家庭"
+    },
+    {
+      "id": "origin-43",
+      "name": "夜班保安家庭",
+      "nameEn": "Night Security Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "小区夜班保安家庭"
+    },
+    {
+      "id": "origin-44",
+      "name": "外卖骑手家庭",
+      "nameEn": "Delivery Rider Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠外卖养家"
+    },
+    {
+      "id": "origin-45",
+      "name": "网约车司机家庭",
+      "nameEn": "Ride-hail Driver Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "网约车司机之家"
+    },
+    {
+      "id": "origin-46",
+      "name": "工厂流水线家庭",
+      "nameEn": "Factory Line Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制造业流水线家庭"
+    },
+    {
+      "id": "origin-47",
+      "name": "跨境电商小卖家家庭",
+      "nameEn": "Cross-border Seller Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "跨境小店起家"
+    },
+    {
+      "id": "origin-48",
+      "name": "直播带货家庭",
+      "nameEn": "Livestream Commerce Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "全家参与直播"
+    },
+    {
+      "id": "origin-49",
+      "name": "补习班教师家庭",
+      "nameEn": "Cram School Teacher Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "教培从业家庭"
+    },
+    {
+      "id": "origin-50",
+      "name": "公立医院护工家庭",
+      "nameEn": "Hospital Care Aide Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "医院护工之家"
+    },
+    {
+      "id": "origin-51",
+      "name": "物业经理家庭",
+      "nameEn": "Property Manager Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "小区物业中层"
+    },
+    {
+      "id": "origin-52",
+      "name": "银行柜员家庭",
+      "nameEn": "Bank Teller Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "银行柜员之家"
+    },
+    {
+      "id": "origin-53",
+      "name": "公务员临聘家庭",
+      "nameEn": "Gov Contract Staff Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "机关临聘人员家庭"
+    },
+    {
+      "id": "origin-54",
+      "name": "军属家庭",
+      "nameEn": "Military Dependent Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "现役/退役军属"
+    },
+    {
+      "id": "origin-56",
+      "name": "教师编制家庭",
+      "nameEn": "Tenured Teacher Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "编制内教师家庭"
+    },
+    {
+      "id": "origin-57",
+      "name": "医生家庭",
+      "nameEn": "Doctor Family",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "临床医生家庭"
+    },
+    {
+      "id": "origin-58",
+      "name": "律师家庭",
+      "nameEn": "Lawyer Family",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "执业律师家庭"
+    },
+    {
+      "id": "origin-59",
+      "name": "互联网大厂家庭",
+      "nameEn": "Big Tech Family",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "互联网大厂员工家庭"
+    },
+    {
+      "id": "origin-60",
+      "name": "创业失败返乡再进城",
+      "nameEn": "Failed Startup Returnee",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "创业失败后再进城"
+    },
+    {
+      "id": "origin-61",
+      "name": "归国华侨二代",
+      "nameEn": "Returned Overseas Chinese 2nd Gen",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "华侨归国二代"
+    },
+    {
+      "id": "origin-62",
+      "name": "东南亚华商家庭",
+      "nameEn": "SE Asian Chinese Merchant Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "东南亚华商背景"
+    },
+    {
+      "id": "origin-63",
+      "name": "日韩留学生落户",
+      "nameEn": "JP/KR Grad Settled",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "日韩留学后落户"
+    },
+    {
+      "id": "origin-64",
+      "name": "港台来城工作",
+      "nameEn": "HK/TW Working in City",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "港台来城工作"
+    },
+    {
+      "id": "origin-65",
+      "name": "少数族裔城市聚居",
+      "nameEn": "Urban Ethnic Minority Enclave",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城市少数族裔聚居区长大"
+    },
+    {
+      "id": "origin-66",
+      "name": "孤儿院长大后就业",
+      "nameEn": "Orphanage Then Employed",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "院舍长大后就业"
+    },
+    {
+      "id": "origin-67",
+      "name": "重组家庭继子女",
+      "nameEn": "Stepchild in Blended Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "重组家庭继子女"
+    },
+    {
+      "id": "origin-68",
+      "name": "寄宿学校长大",
+      "nameEn": "Boarding School Raised",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "长期寄宿学校"
+    },
+    {
+      "id": "origin-69",
+      "name": "学区房砸锅家庭",
+      "nameEn": "School-district Flat Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "为学区房倾家"
+    },
+    {
+      "id": "origin-70",
+      "name": "学阀二代",
+      "nameEn": "Academic Clique 2nd Gen",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "学术圈二代"
+    },
+    {
+      "id": "origin-71",
+      "name": "娱乐圈经纪人家庭",
+      "nameEn": "Talent Agent Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经纪人家庭"
+    },
+    {
+      "id": "origin-72",
+      "name": "职业电竞青训家庭",
+      "nameEn": "Esports Academy Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "电竞青训相关"
+    },
+    {
+      "id": "origin-73",
+      "name": "网红经纪公司相关",
+      "nameEn": "Influencer Agency Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "MCN 相关家庭"
+    },
+    {
+      "id": "origin-74",
+      "name": "金融私募家庭",
+      "nameEn": "Private Equity Family",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "私募从业家庭"
+    },
+    {
+      "id": "origin-75",
+      "name": "地产开发商旁支",
+      "nameEn": "Developer Side Branch",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "地产商旁支"
+    },
+    {
+      "id": "origin-76",
+      "name": "政商联姻家庭",
+      "nameEn": "Politico-Business Marriage Family",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "政商联姻"
+    },
+    {
+      "id": "origin-77",
+      "name": "财阀远亲",
+      "nameEn": "Chaebol/Conglomerate Distant",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "财阀/财团远亲"
+    },
+    {
+      "id": "origin-78",
+      "name": "顶级富豪管家看见的世界",
+      "nameEn": "Ultra-rich Household Witness",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在顶级富豪宅邸服务长大"
+    },
+    {
+      "id": "origin-79",
+      "name": "首富旁系",
+      "nameEn": "Top Billionaire Side Line",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "榜单首富旁系"
+    },
+    {
+      "id": "origin-80",
+      "name": "国家奖学金全额生",
+      "nameEn": "Full National Scholar",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "全额国家奖学金路径"
+    },
+    {
+      "id": "origin-81",
+      "name": "国际组织职员家庭",
+      "nameEn": "Intl Org Staff Family",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "国际组织职员家庭"
+    },
+    {
+      "id": "origin-82",
+      "name": "驻外使领馆家属",
+      "nameEn": "Diplomatic Dependent",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "使领馆家属"
+    },
+    {
+      "id": "origin-83",
+      "name": "机场地勤家庭",
+      "nameEn": "Airport Ground Staff Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "机场地勤之家"
+    },
+    {
+      "id": "origin-84",
+      "name": "高铁乘务家庭",
+      "nameEn": "High-speed Rail Crew Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "高铁乘务之家"
+    },
+    {
+      "id": "origin-85",
+      "name": "快递员站长家庭",
+      "nameEn": "Courier Station Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "快递站点家庭"
+    },
+    {
+      "id": "origin-86",
+      "name": "菜市场档主家庭",
+      "nameEn": "Wet Market Stall Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "菜市场档口之家"
+    },
+    {
+      "id": "origin-87",
+      "name": "夜市摊主家庭",
+      "nameEn": "Night Market Stall Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜市摊主之家"
+    },
+    {
+      "id": "origin-88",
+      "name": "二手车行家庭",
+      "nameEn": "Used Car Dealer Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "二手车行之家"
     }
   ],
   "occupations": [
@@ -881,6 +1322,582 @@
       "cityResident": true,
       "source": "modern-asia-urban",
       "note": "大型企业家族的继承人"
+    },
+    {
+      "id": "occ-58",
+      "name": "便利店店员",
+      "nameEn": "Convenience Store Clerk",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "便利店倒班"
+    },
+    {
+      "id": "occ-59",
+      "name": "超市理货",
+      "nameEn": "Supermarket Stocker",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "超市理货员"
+    },
+    {
+      "id": "occ-60",
+      "name": "保洁",
+      "nameEn": "Cleaner",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "楼宇保洁"
+    },
+    {
+      "id": "occ-62",
+      "name": "家政钟点工",
+      "nameEn": "Domestic Hourly Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "上门家政"
+    },
+    {
+      "id": "occ-63",
+      "name": "月嫂",
+      "nameEn": "Maternity Matron",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "母婴护理"
+    },
+    {
+      "id": "occ-64",
+      "name": "护工",
+      "nameEn": "Care Aide",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "医院/养老护工"
+    },
+    {
+      "id": "occ-66",
+      "name": "驿站店员",
+      "nameEn": "Parcel Station Clerk",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "快递驿站"
+    },
+    {
+      "id": "occ-67",
+      "name": "网约车司机",
+      "nameEn": "Ride-hail Driver",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "网约车驾驶"
+    },
+    {
+      "id": "occ-68",
+      "name": "公交司机",
+      "nameEn": "Bus Driver",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公交车驾驶"
+    },
+    {
+      "id": "occ-70",
+      "name": "高铁乘务",
+      "nameEn": "HSR Cabin Crew",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "高铁乘务"
+    },
+    {
+      "id": "occ-72",
+      "name": "地勤",
+      "nameEn": "Airport Ground Staff",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "机场地勤"
+    },
+    {
+      "id": "occ-73",
+      "name": "仓储分拣",
+      "nameEn": "Warehouse Sorter",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "仓库分拣"
+    },
+    {
+      "id": "occ-74",
+      "name": "质检员",
+      "nameEn": "QC Inspector",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "工厂质检"
+    },
+    {
+      "id": "occ-75",
+      "name": "线长",
+      "nameEn": "Line Leader",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "流水线线长"
+    },
+    {
+      "id": "occ-76",
+      "name": "机电维修",
+      "nameEn": "Electromechanical Tech",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "设备维修"
+    },
+    {
+      "id": "occ-77",
+      "name": "电梯维保",
+      "nameEn": "Elevator Maintainer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "电梯维保"
+    },
+    {
+      "id": "occ-78",
+      "name": "空调制冷工",
+      "nameEn": "HVAC Technician",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "空调安装维修"
+    },
+    {
+      "id": "occ-79",
+      "name": "装修工人",
+      "nameEn": "Renovation Worker",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "室内装修"
+    },
+    {
+      "id": "occ-80",
+      "name": "木工",
+      "nameEn": "Carpenter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "精细木作"
+    },
+    {
+      "id": "occ-81",
+      "name": "水电工",
+      "nameEn": "Plumber-Electrician",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "水电改造"
+    },
+    {
+      "id": "occ-82",
+      "name": "室内设计师",
+      "nameEn": "Interior Designer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家装设计"
+    },
+    {
+      "id": "occ-83",
+      "name": "建筑师",
+      "nameEn": "Architect",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "建筑设计"
+    },
+    {
+      "id": "occ-84",
+      "name": "土木监理",
+      "nameEn": "Construction Supervisor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "工地监理"
+    },
+    {
+      "id": "occ-86",
+      "name": "保险代理人",
+      "nameEn": "Insurance Agent",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "保险推销"
+    },
+    {
+      "id": "occ-87",
+      "name": "理财经理",
+      "nameEn": "Wealth Manager",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "银行理财"
+    },
+    {
+      "id": "occ-89",
+      "name": "审计师",
+      "nameEn": "Auditor",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "审计"
+    },
+    {
+      "id": "occ-90",
+      "name": "税务师",
+      "nameEn": "Tax Advisor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "税务筹划"
+    },
+    {
+      "id": "occ-91",
+      "name": "律师助理",
+      "nameEn": "Paralegal",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "律所助理"
+    },
+    {
+      "id": "occ-93",
+      "name": "法官助理",
+      "nameEn": "Judge Assistant",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法院助理"
+    },
+    {
+      "id": "occ-94",
+      "name": "检察官助理",
+      "nameEn": "Prosecutor Assistant",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "检察助理"
+    },
+    {
+      "id": "occ-96",
+      "name": "辅警",
+      "nameEn": "Auxiliary Police",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "辅警"
+    },
+    {
+      "id": "occ-99",
+      "name": "全科医生",
+      "nameEn": "General Practitioner",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "社区全科"
+    },
+    {
+      "id": "occ-100",
+      "name": "专科医生",
+      "nameEn": "Specialist Doctor",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "医院专科"
+    },
+    {
+      "id": "occ-102",
+      "name": "牙医",
+      "nameEn": "Dentist",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "口腔门诊"
+    },
+    {
+      "id": "occ-103",
+      "name": "心理咨询师",
+      "nameEn": "Counselor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "心理咨询"
+    },
+    {
+      "id": "occ-104",
+      "name": "幼师",
+      "nameEn": "Kindergarten Teacher",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "幼儿教育"
+    },
+    {
+      "id": "occ-105",
+      "name": "中小学教师",
+      "nameEn": "School Teacher",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "中小学授课"
+    },
+    {
+      "id": "occ-106",
+      "name": "大学讲师",
+      "nameEn": "University Lecturer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "高校授课"
+    },
+    {
+      "id": "occ-108",
+      "name": "产品经理",
+      "nameEn": "Product Manager",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "互联网产品"
+    },
+    {
+      "id": "occ-110",
+      "name": "算法工程师",
+      "nameEn": "Algorithm Engineer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "算法研发"
+    },
+    {
+      "id": "occ-111",
+      "name": "数据分析师",
+      "nameEn": "Data Analyst",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "数据分析"
+    },
+    {
+      "id": "occ-112",
+      "name": "UI 设计师",
+      "nameEn": "UI Designer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "界面设计"
+    },
+    {
+      "id": "occ-113",
+      "name": "短视频编导",
+      "nameEn": "Short Video Director",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "短视频内容"
+    },
+    {
+      "id": "occ-114",
+      "name": "直播运营",
+      "nameEn": "Livestream Operator",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "直播间运营"
+    },
+    {
+      "id": "occ-116",
+      "name": "电竞教练",
+      "nameEn": "Esports Coach",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "电竞教练"
+    },
+    {
+      "id": "occ-117",
+      "name": "偶像练习生",
+      "nameEn": "Idol Trainee",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经纪公司练习生"
+    },
+    {
+      "id": "occ-119",
+      "name": "导演",
+      "nameEn": "Director",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "影视导演"
+    },
+    {
+      "id": "occ-124",
+      "name": "酒店前台",
+      "nameEn": "Hotel Front Desk",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "酒店接待"
+    },
+    {
+      "id": "occ-126",
+      "name": "西餐厨师",
+      "nameEn": "Western Cuisine Chef",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "西餐厨房"
+    },
+    {
+      "id": "occ-127",
+      "name": "中餐厨师",
+      "nameEn": "Chinese Cuisine Chef",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "中餐厨房"
+    },
+    {
+      "id": "occ-128",
+      "name": "甜点师",
+      "nameEn": "Pastry Chef",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "甜点烘焙"
+    },
+    {
+      "id": "occ-129",
+      "name": "花艺师",
+      "nameEn": "Florist",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "花艺"
+    },
+    {
+      "id": "occ-130",
+      "name": "宠物美容",
+      "nameEn": "Pet Groomer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "宠物美容"
+    },
+    {
+      "id": "occ-132",
+      "name": "瑜伽老师",
+      "nameEn": "Yoga Instructor",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "瑜伽教学"
+    },
+    {
+      "id": "occ-133",
+      "name": "外卖站点长",
+      "nameEn": "Delivery Station Lead",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "外卖站点管理"
+    },
+    {
+      "id": "occ-134",
+      "name": "社区网格员",
+      "nameEn": "Community Grid Worker",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "社区网格服务"
+    },
+    {
+      "id": "occ-136",
+      "name": "NGO 项目官员",
+      "nameEn": "NGO Program Officer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公益项目"
+    },
+    {
+      "id": "occ-138",
+      "name": "事业单位专技",
+      "nameEn": "Public Institution Specialist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "事业单位专技岗"
+    },
+    {
+      "id": "occ-139",
+      "name": "创业者",
+      "nameEn": "Founder",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公司创始人"
+    },
+    {
+      "id": "occ-140",
+      "name": "投资人",
+      "nameEn": "Investor",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天使/VC 投资"
+    },
+    {
+      "id": "occ-141",
+      "name": "上市公司 CEO",
+      "nameEn": "Public Company CEO",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "上市公司首席执行官"
+    },
+    {
+      "id": "occ-142",
+      "name": "财阀继承人",
+      "nameEn": "Conglomerate Heir",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "财团继承人"
+    },
+    {
+      "id": "occ-143",
+      "name": "内阁级官员",
+      "nameEn": "Cabinet-level Official",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "部级以上政务"
+    },
+    {
+      "id": "occ-144",
+      "name": "国家元首亲属助理",
+      "nameEn": "Head-of-State Kin Aide",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "最高权力圈层助理岗（虚构夸张）"
     }
   ],
   "surnames": [
@@ -1378,6 +2395,879 @@
       "cityResident": true,
       "source": "modern-asia-urban",
       "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-57",
+      "name": "钱",
+      "nameEn": "Qian",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-64",
+      "name": "冯",
+      "nameEn": "Feng",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-66",
+      "name": "褚",
+      "nameEn": "Chu",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-67",
+      "name": "卫",
+      "nameEn": "Wei",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-68",
+      "name": "蒋",
+      "nameEn": "Jiang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-69",
+      "name": "沈",
+      "nameEn": "Shen",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-73",
+      "name": "秦",
+      "nameEn": "Qin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-74",
+      "name": "尤",
+      "nameEn": "You",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-77",
+      "name": "吕",
+      "nameEn": "Lv",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-78",
+      "name": "施",
+      "nameEn": "Shi",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-80",
+      "name": "孔",
+      "nameEn": "Kong",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "文脉姓"
+    },
+    {
+      "id": "sur-81",
+      "name": "曹",
+      "nameEn": "Cao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-82",
+      "name": "严",
+      "nameEn": "Yan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-83",
+      "name": "华",
+      "nameEn": "Hua",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-85",
+      "name": "魏",
+      "nameEn": "Wei2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-86",
+      "name": "陶",
+      "nameEn": "Tao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-88",
+      "name": "戚",
+      "nameEn": "Qi",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-90",
+      "name": "邹",
+      "nameEn": "Zou",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-91",
+      "name": "喻",
+      "nameEn": "Yu",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-92",
+      "name": "柏",
+      "nameEn": "Bai",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-93",
+      "name": "水",
+      "nameEn": "Shui",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-94",
+      "name": "窦",
+      "nameEn": "Dou",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-95",
+      "name": "章",
+      "nameEn": "Zhang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-96",
+      "name": "云",
+      "nameEn": "Yun",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-99",
+      "name": "葛",
+      "nameEn": "Ge",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-100",
+      "name": "奚",
+      "nameEn": "Xi",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-102",
+      "name": "彭",
+      "nameEn": "Peng",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-103",
+      "name": "郎",
+      "nameEn": "Lang",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-104",
+      "name": "鲁",
+      "nameEn": "Lu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-105",
+      "name": "韦",
+      "nameEn": "Wei3",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-106",
+      "name": "昌",
+      "nameEn": "Chang",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-107",
+      "name": "马",
+      "nameEn": "Ma",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-108",
+      "name": "苗",
+      "nameEn": "Miao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-109",
+      "name": "凤",
+      "nameEn": "Feng2",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-110",
+      "name": "花",
+      "nameEn": "Hua2",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-111",
+      "name": "方",
+      "nameEn": "Fang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-112",
+      "name": "俞",
+      "nameEn": "Yu2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-113",
+      "name": "任",
+      "nameEn": "Ren",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-114",
+      "name": "袁",
+      "nameEn": "Yuan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-116",
+      "name": "酆",
+      "nameEn": "Feng3",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "罕见姓"
+    },
+    {
+      "id": "sur-117",
+      "name": "鲍",
+      "nameEn": "Bao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-118",
+      "name": "史",
+      "nameEn": "Shi2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-119",
+      "name": "唐",
+      "nameEn": "Tang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-120",
+      "name": "费",
+      "nameEn": "Fei",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-121",
+      "name": "廉",
+      "nameEn": "Lian",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-122",
+      "name": "岑",
+      "nameEn": "Cen",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-123",
+      "name": "薛",
+      "nameEn": "Xue",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-124",
+      "name": "雷",
+      "nameEn": "Lei",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-125",
+      "name": "贺",
+      "nameEn": "He2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-126",
+      "name": "倪",
+      "nameEn": "Ni",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-127",
+      "name": "汤",
+      "nameEn": "Tang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-128",
+      "name": "滕",
+      "nameEn": "Teng",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-129",
+      "name": "殷",
+      "nameEn": "Yin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-130",
+      "name": "罗",
+      "nameEn": "Luo",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-131",
+      "name": "毕",
+      "nameEn": "Bi",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-132",
+      "name": "郝",
+      "nameEn": "Hao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-133",
+      "name": "邬",
+      "nameEn": "Wu2",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-134",
+      "name": "安",
+      "nameEn": "An",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-135",
+      "name": "常",
+      "nameEn": "Chang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-136",
+      "name": "乐",
+      "nameEn": "Yue",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-137",
+      "name": "于",
+      "nameEn": "Yu3",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-138",
+      "name": "时",
+      "nameEn": "Shi3",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-139",
+      "name": "傅",
+      "nameEn": "Fu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-140",
+      "name": "皮",
+      "nameEn": "Pi",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-141",
+      "name": "卞",
+      "nameEn": "Bian",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-142",
+      "name": "齐",
+      "nameEn": "Qi2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-143",
+      "name": "康",
+      "nameEn": "Kang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-144",
+      "name": "伍",
+      "nameEn": "Wu3",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-145",
+      "name": "余",
+      "nameEn": "Yu4",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-146",
+      "name": "元",
+      "nameEn": "Yuan2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-147",
+      "name": "卜",
+      "nameEn": "Bu",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-148",
+      "name": "顾",
+      "nameEn": "Gu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-149",
+      "name": "孟",
+      "nameEn": "Meng",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-150",
+      "name": "平",
+      "nameEn": "Ping",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-152",
+      "name": "和",
+      "nameEn": "He3",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-153",
+      "name": "穆",
+      "nameEn": "Mu",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-154",
+      "name": "肖",
+      "nameEn": "Xiao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-156",
+      "name": "姚",
+      "nameEn": "Yao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-157",
+      "name": "邵",
+      "nameEn": "Shao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-158",
+      "name": "湛",
+      "nameEn": "Zhan",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-159",
+      "name": "汪",
+      "nameEn": "Wang2",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-160",
+      "name": "祁",
+      "nameEn": "Qi3",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-161",
+      "name": "毛",
+      "nameEn": "Mao",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-162",
+      "name": "禹",
+      "nameEn": "Yu5",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-163",
+      "name": "狄",
+      "nameEn": "Di",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-164",
+      "name": "米",
+      "nameEn": "Mi",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-165",
+      "name": "贝",
+      "nameEn": "Bei",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-166",
+      "name": "明",
+      "nameEn": "Ming",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-167",
+      "name": "臧",
+      "nameEn": "Zang",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-168",
+      "name": "计",
+      "nameEn": "Ji",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-169",
+      "name": "伏",
+      "nameEn": "Fu2",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-170",
+      "name": "成",
+      "nameEn": "Cheng",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-171",
+      "name": "戴",
+      "nameEn": "Dai",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-172",
+      "name": "谈",
+      "nameEn": "Tan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-173",
+      "name": "宋",
+      "nameEn": "Song",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-174",
+      "name": "茅",
+      "nameEn": "Mao2",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "少见姓"
+    },
+    {
+      "id": "sur-175",
+      "name": "庞",
+      "nameEn": "Pang",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "常见姓"
     }
   ]
 }

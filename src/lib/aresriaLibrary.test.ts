@@ -38,7 +38,7 @@ test("seed library validates unchanged and has no diff", () => {
   assert.equal(v.ok, true, v.ok ? "" : v.errors.join("; "));
   if (!v.ok) return;
   assert.deepEqual(diffLibrary(cur, v.library), []);
-  assert.equal(cur.races.length, 78);
+  assert.equal(cur.races.length, seedRaw().races.length);
   assert.deepEqual(libraryScoreOptions(cur), [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });
 
@@ -173,7 +173,7 @@ test("storage: local fallback seeds from committed JSON, revision conflict check
     assert.equal(existsSync(path.join(dir, "data", "aresria", "library.json")), false);
     const first = await readAresriaLibrary();
     assert.equal(first.revision, 0);
-    assert.equal(first.races.length, 78);
+    assert.equal(first.races.length, seedRaw().races.length);
     assert.ok(existsSync(path.join(dir, "data", "aresria", "library.json")), "seeded local file");
 
     const p = payload(first);
