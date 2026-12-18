@@ -732,6 +732,834 @@
       "cityResident": false,
       "source": "user-text",
       "note": "怪物，默认不抽入城市名单"
+    },
+    {
+      "id": "sprite-lantern",
+      "name": "灯笼精",
+      "nameEn": "Lantern Sprite",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "提着小灯游荡的灵，夜里给迷途者指路"
+    },
+    {
+      "id": "moss-goblin",
+      "name": "苔藓地精",
+      "nameEn": "Moss Goblin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "背上长满青苔的地精支系"
+    },
+    {
+      "id": "river-nymph",
+      "name": "河泽宁芙",
+      "nameEn": "River Nymph",
+      "score": 2,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "河湾水灵，喜洁净流水"
+    },
+    {
+      "id": "stone-kin",
+      "name": "岩裔",
+      "nameEn": "Stonekin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "皮肤如岩的矮壮族裔"
+    },
+    {
+      "id": "ash-imp",
+      "name": "灰烬小恶魔",
+      "nameEn": "Ash Imp",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炉灶边冒出来的捣蛋小鬼"
+    },
+    {
+      "id": "cloud-shepherd",
+      "name": "云牧人血裔",
+      "nameEn": "Cloud Shepherd Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "祖上牧过浮云的稀有血脉"
+    },
+    {
+      "id": "foxfire-folk",
+      "name": "狐火民",
+      "nameEn": "Foxfire Folk",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "尾尖燃着幽蓝狐火的人型族"
+    },
+    {
+      "id": "mire-troll",
+      "name": "泥沼巨魔",
+      "nameEn": "Mire Troll",
+      "score": -1,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "沼地再生力强的巨魔"
+    },
+    {
+      "id": "star-touched",
+      "name": "星触者",
+      "nameEn": "Star-Touched",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "出生时被流星掠过的奇异血脉"
+    },
+    {
+      "id": "bronze-automaton",
+      "name": "青铜自动人",
+      "nameEn": "Bronze Automaton",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "古工坊遗留的活械躯壳"
+    },
+    {
+      "id": "petal-dryad",
+      "name": "花瓣树灵",
+      "nameEn": "Petal Dryad",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "依附果树与花圃的树灵"
+    },
+    {
+      "id": "gutter-ratfolk",
+      "name": "阴沟鼠人",
+      "nameEn": "Gutter Ratfolk",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "下水道长大的鼠人"
+    },
+    {
+      "id": "crystal-gnome",
+      "name": "晶石侏儒",
+      "nameEn": "Crystal Gnome",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "开采晶矿的侏儒支系"
+    },
+    {
+      "id": "storm-orc",
+      "name": "雷霆兽人",
+      "nameEn": "Storm Orc",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "崇拜雷鸣的兽人部族"
+    },
+    {
+      "id": "silk-spiderfolk",
+      "name": "丝蛛人",
+      "nameEn": "Silk Spiderfolk",
+      "score": 1,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "织网为业的蛛形人"
+    },
+    {
+      "id": "moon-elf-urban",
+      "name": "城月精灵",
+      "nameEn": "Urban Moon Elf",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "久居城邑的月精灵后裔"
+    },
+    {
+      "id": "ember-dwarf",
+      "name": "余烬矮人",
+      "nameEn": "Ember Dwarf",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "火山口旁的锻造矮人"
+    },
+    {
+      "id": "hollow-wight",
+      "name": "空骸游魂",
+      "nameEn": "Hollow Wight",
+      "score": -2,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "无主的游荡尸灵"
+    },
+    {
+      "id": "pearl-merfolk",
+      "name": "珠光人鱼",
+      "nameEn": "Pearl Merfolk",
+      "score": 3,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "戴珍珠的近海水族"
+    },
+    {
+      "id": "glyph-human",
+      "name": "符文人",
+      "nameEn": "Glyph-Marked Human",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "皮肤天生带淡符文的人类"
+    },
+    {
+      "id": "bark-treant-sprout",
+      "name": "树人幼芽",
+      "nameEn": "Treant Sprout",
+      "score": 0,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "尚未成林的树人幼体"
+    },
+    {
+      "id": "glass-fairy",
+      "name": "琉璃仙",
+      "nameEn": "Glass Fairy",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "翅膀薄如琉璃的高阶仙灵"
+    },
+    {
+      "id": "bog-hag-blood",
+      "name": "沼巫婆血裔",
+      "nameEn": "Bog Hag Blood",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巫婆血脉稀薄的后裔"
+    },
+    {
+      "id": "copper-kobold",
+      "name": "铜鳞狗头人",
+      "nameEn": "Copper Kobold",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "偏爱铜器的狗头人支系"
+    },
+    {
+      "id": "aurora-aasimar",
+      "name": "极光神裔",
+      "nameEn": "Aurora Aasimar",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "血脉映着极光的半神裔"
+    },
+    {
+      "id": "shadow-halfling",
+      "name": "影半身人",
+      "nameEn": "Shadow Halfling",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "擅潜行的半身人支系"
+    },
+    {
+      "id": "ironwood-centaur",
+      "name": "铁木半人马",
+      "nameEn": "Ironwood Centaur",
+      "score": 2,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "蹄铁如木钢的半人马"
+    },
+    {
+      "id": "mist-wisp-kin",
+      "name": "雾灵裔",
+      "nameEn": "Mist Wisp Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "晨雾凝聚成人形的灵裔"
+    },
+    {
+      "id": "sable-tiefling",
+      "name": "墨角提夫林",
+      "nameEn": "Sable Tiefling",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "角与皮肤偏墨黑的提夫林"
+    },
+    {
+      "id": "quill-harpy",
+      "name": "羽刺鹰身人",
+      "nameEn": "Quill Harpy",
+      "score": -1,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "翅羽如刺的鹰身人"
+    },
+    {
+      "id": "lotus-yuan-ti",
+      "name": "莲鳞蛇人",
+      "nameEn": "Lotus Yuan-ti",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "崇拜莲纹的蛇人支系"
+    },
+    {
+      "id": "clockwork-sprite",
+      "name": "发条小仙",
+      "nameEn": "Clockwork Sprite",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "机械心窍的小仙灵"
+    },
+    {
+      "id": "dust-mephit-kin",
+      "name": "尘埃魔蝠裔",
+      "nameEn": "Dust Mephit Kin",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "沙尘里孵出的弱魔裔"
+    },
+    {
+      "id": "silver-dragonborn",
+      "name": "银龙裔",
+      "nameEn": "Silver Dragonborn",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "银龙血脉的龙裔"
+    },
+    {
+      "id": "hive-insectoid",
+      "name": "巢群虫裔",
+      "nameEn": "Hive Insectoid",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "有弱蜂群感应的虫型人"
+    },
+    {
+      "id": "archive-lichling",
+      "name": "典籍巫妖苗",
+      "nameEn": "Archive Lichling",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与图书馆契约的半巫妖苗裔"
+    },
+    {
+      "id": "pond-kappa",
+      "name": "池塘河童",
+      "nameEn": "Pond Kappa",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "顶盘蓄水的河童"
+    },
+    {
+      "id": "banner-hobgoblin",
+      "name": "旌旗大地精",
+      "nameEn": "Banner Hobgoblin",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "重视军纪旗帜的大地精"
+    },
+    {
+      "id": "vine-leshy",
+      "name": "藤蔓莱西",
+      "nameEn": "Vine Leshy",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "藤蔓构成的植物灵"
+    },
+    {
+      "id": "obsidian-goliath",
+      "name": "黑曜石巨人裔",
+      "nameEn": "Obsidian Goliath",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "皮肤带黑曜裂纹的巨人裔"
+    },
+    {
+      "id": "choir-angelkin",
+      "name": "唱诗天使裔",
+      "nameEn": "Choir Angelkin",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "嗓音如圣咏的天使血脉"
+    },
+    {
+      "id": "rust-warforged",
+      "name": "锈蚀战铸",
+      "nameEn": "Rust Warforged",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "外壳斑锈仍能动的战铸"
+    },
+    {
+      "id": "honey-bee-folk",
+      "name": "蜜蜂民",
+      "nameEn": "Honey Bee Folk",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "养蜂聚居的蜂人民族"
+    },
+    {
+      "id": "cairn-undead",
+      "name": "石冢亡灵",
+      "nameEn": "Cairn Undead",
+      "score": -2,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "守着石冢的弱亡灵"
+    },
+    {
+      "id": "tide-triton",
+      "name": "潮汐海族",
+      "nameEn": "Tide Triton",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "随潮汐进城贸易的海族"
+    },
+    {
+      "id": "mirror-doppel",
+      "name": "镜面化形者",
+      "nameEn": "Mirror Doppel",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "能短暂仿貌的化形血脉"
+    },
+    {
+      "id": "saffron-genasi",
+      "name": "番红花元素裔",
+      "nameEn": "Saffron Genasi",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "带火土混合气息的元素裔"
+    },
+    {
+      "id": "grove-satyr",
+      "name": "林神萨特",
+      "nameEn": "Grove Satyr",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "牧笛与葡萄的林神后裔"
+    },
+    {
+      "id": "bone-gnoll",
+      "name": "白骨鬣狗人",
+      "nameEn": "Bone Gnoll",
+      "score": -1,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "装饰骨饰的鬣狗人"
+    },
+    {
+      "id": "prism-elf",
+      "name": "棱镜精灵",
+      "nameEn": "Prism Elf",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "虹光折射在发丝上的精灵"
+    },
+    {
+      "id": "kettle-homunculus",
+      "name": "壶中人造人",
+      "nameEn": "Kettle Homunculus",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "炼金壶里孵出的小人造体"
+    },
+    {
+      "id": "thunderbird-kin",
+      "name": "雷鸟裔",
+      "nameEn": "Thunderbird Kin",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "继承雷鸟羽纹的稀有族裔"
+    },
+    {
+      "id": "slime-touched",
+      "name": "黏液触染者",
+      "nameEn": "Slime-Touched",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被史莱姆共生的边缘人"
+    },
+    {
+      "id": "jade-onk",
+      "name": "碧玉兽人",
+      "nameEn": "Jade Orc",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "佩碧玉图腾的兽人支系"
+    },
+    {
+      "id": "lantern-undead-scholar",
+      "name": "灯下亡学者",
+      "nameEn": "Lantern Undead Scholar",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "仍读书的温和亡灵学者"
+    },
+    {
+      "id": "coral-merrow",
+      "name": "珊瑚人鱼魔",
+      "nameEn": "Coral Merrow",
+      "score": -1,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "珊瑚礁中的好战人鱼魔"
+    },
+    {
+      "id": "silk-human-weaver",
+      "name": "丝织民",
+      "nameEn": "Silkfolk Human",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "世代织丝的人类社群"
+    },
+    {
+      "id": "void-touched-minor",
+      "name": "微虚空触染",
+      "nameEn": "Minor Void-Touched",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轻微虚空印记的幸存者"
+    },
+    {
+      "id": "amber-bugbear",
+      "name": "琥珀熊地精",
+      "nameEn": "Amber Bugbear",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "毛色如琥珀的熊地精"
+    },
+    {
+      "id": "rune-golem-shard",
+      "name": "符文魔像碎片体",
+      "nameEn": "Rune Golem Shard",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "古代魔像碎片苏生的个体"
+    },
+    {
+      "id": "snow-leopard-tabaxi",
+      "name": "雪豹塔百喜",
+      "nameEn": "Snow Leopard Tabaxi",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "雪豹外观的猫族"
+    },
+    {
+      "id": "brew-dwarf",
+      "name": "麦酒矮人",
+      "nameEn": "Brew Dwarf",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "以酿造闻名的矮人氏族"
+    },
+    {
+      "id": "paper-origami-spirit",
+      "name": "折纸灵",
+      "nameEn": "Origami Spirit",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "纸片折叠成人形的灵"
+    },
+    {
+      "id": "crown-high-elf",
+      "name": "冠冕高精灵",
+      "nameEn": "Crown High Elf",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧王国贵族直系高精灵"
+    },
+    {
+      "id": "sewer-ooze-kin",
+      "name": "阴沟软泥裔",
+      "nameEn": "Sewer Ooze Kin",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与软泥共生的底层族裔"
+    },
+    {
+      "id": "falcon-aarakocra",
+      "name": "隼羽鸟人",
+      "nameEn": "Falcon Aarakocra",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隼形的鸟人"
+    },
+    {
+      "id": "ink-yuan",
+      "name": "墨纹裔",
+      "nameEn": "Ink-Marked",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天生墨纹的神秘人种"
+    },
+    {
+      "id": "golden-sphinx-blood",
+      "name": "狮鹫金血",
+      "nameEn": "Golden Sphinx Blood",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "极稀有的狮鹫远亲血脉"
+    },
+    {
+      "id": "pebble-earth-elemental",
+      "name": "卵石土灵",
+      "nameEn": "Pebble Earthkin",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "弱小的土元素裔"
+    },
+    {
+      "id": "night-market-hagspawn",
+      "name": "夜市巫裔",
+      "nameEn": "Night Market Hagspawn",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜市长大的巫婆血裔"
+    },
+    {
+      "id": "sapphire-dragon-blood",
+      "name": "蓝宝石龙血",
+      "nameEn": "Sapphire Dragon Blood",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "蓝宝石龙远古血脉显露者"
+    },
+    {
+      "id": "willow-dryad-elder",
+      "name": "柳树长老灵",
+      "nameEn": "Willow Elder Dryad",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "守着古柳的长老树灵"
+    },
+    {
+      "id": "cinder-tiefling-noble",
+      "name": "烬火提夫林贵族",
+      "nameEn": "Cinder Noble Tiefling",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧魔契贵族门第"
+    },
+    {
+      "id": "archive-construct",
+      "name": "典藏构装",
+      "nameEn": "Archive Construct",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "图书馆守护构装体"
+    },
+    {
+      "id": "mushroom-myconid",
+      "name": "菌人",
+      "nameEn": "Myconid",
+      "score": 0,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "地下菌落的温和平民"
+    },
+    {
+      "id": "phoenix-spark-kin",
+      "name": "凤凰星火裔",
+      "nameEn": "Phoenix Spark Kin",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "体内残存凤凰星火的传说血脉"
+    },
+    {
+      "id": "abyss-scarred",
+      "name": "深渊疤痕者",
+      "nameEn": "Abyss-Scarred",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "深渊战争幸存者后裔"
+    },
+    {
+      "id": "celestial-envoy-blood",
+      "name": "天界使节血裔",
+      "nameEn": "Celestial Envoy Blood",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天界使团留下的至高血脉"
+    },
+    {
+      "id": "cobble-human",
+      "name": "石板街人类",
+      "nameEn": "Cobble Street Human",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "老城区石板街上的普通人"
+    },
+    {
+      "id": "reed-lizardfolk",
+      "name": "芦苇蜥蜴人",
+      "nameEn": "Reed Lizardfolk",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "泽国芦苇荡的蜥蜴人"
+    },
+    {
+      "id": "guild-half-elf",
+      "name": "公会半精灵",
+      "nameEn": "Guild Half-Elf",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在工匠公会长大的半精灵"
+    },
+    {
+      "id": "salt-dwarf",
+      "name": "盐矿矮人",
+      "nameEn": "Salt Dwarf",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "开采盐晶的矮人"
+    },
+    {
+      "id": "market-goblin-merchant",
+      "name": "市集地精商",
+      "nameEn": "Market Goblin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "专做小买卖的城内地精"
+    },
+    {
+      "id": "river-halfling",
+      "name": "河湾半身人",
+      "nameEn": "River Halfling",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "住在河湾船屋的半身人"
+    },
+    {
+      "id": "coal-tiefling",
+      "name": "煤灰提夫林",
+      "nameEn": "Coal Tiefling",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "矿区长大的提夫林"
+    },
+    {
+      "id": "bright-aasimar-acolyte",
+      "name": "亮光神裔侍者",
+      "nameEn": "Bright Aasimar",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神殿长大的神裔少年血脉"
+    },
+    {
+      "id": "marsh-bullywug",
+      "name": "沼泽蛙人",
+      "nameEn": "Marsh Bullywug",
+      "score": -2,
+      "cityResident": false,
+      "source": "enrich-v1",
+      "note": "沼泽部落蛙人"
+    },
+    {
+      "id": "opal-genasi",
+      "name": "蛋白石元素裔",
+      "nameEn": "Opal Genasi",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "珠光皮肤的元素裔"
+    },
+    {
+      "id": "scroll-homunculus",
+      "name": "卷轴人偶",
+      "nameEn": "Scroll Homunculus",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "由废卷轴缝成的人偶灵"
+    },
+    {
+      "id": "deep-gnome-urban",
+      "name": "城居深地侏儒",
+      "nameEn": "Urban Deep Gnome",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "迁居地面的深地侏儒"
+    },
+    {
+      "id": "frost-giant-blood-dilute",
+      "name": "霜巨淡血",
+      "nameEn": "Dilute Frost Giant Blood",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "霜巨人血脉极淡的后裔"
+    },
+    {
+      "id": "solar-touched-child",
+      "name": "日触之子",
+      "nameEn": "Solar-Touched",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被日光神迹碰触的血脉"
     }
   ],
   "occupations": [
@@ -1310,6 +2138,546 @@
       "cityResident": true,
       "source": "draft",
       "note": ""
+    },
+    {
+      "id": "ink-grinder",
+      "name": "研墨徒",
+      "nameEn": "Ink Grinder",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "为书坊研墨的小工"
+    },
+    {
+      "id": "lantern-lighter",
+      "name": "点灯夫",
+      "nameEn": "Lantern Lighter",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "黄昏点亮街灯的人"
+    },
+    {
+      "id": "herb-gatherer",
+      "name": "采药人",
+      "nameEn": "Herb Gatherer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城外采药售卖"
+    },
+    {
+      "id": "stable-hand",
+      "name": "马厩小工",
+      "nameEn": "Stable Hand",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "照料马匹的杂役"
+    },
+    {
+      "id": "scribe-apprentice",
+      "name": "抄写学徒",
+      "nameEn": "Scribe Apprentice",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "替人抄录文书"
+    },
+    {
+      "id": "cooper",
+      "name": "桶匠",
+      "nameEn": "Cooper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "做木桶的匠人"
+    },
+    {
+      "id": "chandler",
+      "name": "烛匠",
+      "nameEn": "Chandler",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制烛售卖"
+    },
+    {
+      "id": "miller",
+      "name": "磨坊主",
+      "nameEn": "Miller",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经营磨坊"
+    },
+    {
+      "id": "ferryman",
+      "name": "渡船夫",
+      "nameEn": "Ferryman",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "摆渡河客"
+    },
+    {
+      "id": "town-crier",
+      "name": "宣告人",
+      "nameEn": "Town Crier",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "沿街喊告官府消息"
+    },
+    {
+      "id": "midwife",
+      "name": "接生婆",
+      "nameEn": "Midwife",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "接生与看护产妇"
+    },
+    {
+      "id": "barber-surgeon",
+      "name": "理发外科",
+      "nameEn": "Barber-Surgeon",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "理发兼放血拔牙"
+    },
+    {
+      "id": "cartographer",
+      "name": "制图师",
+      "nameEn": "Cartographer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "绘制城图与商路"
+    },
+    {
+      "id": "glassblower",
+      "name": "吹玻璃匠",
+      "nameEn": "Glassblower",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "吹制玻璃器皿"
+    },
+    {
+      "id": "locksmith",
+      "name": "锁匠",
+      "nameEn": "Locksmith",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制锁开锁"
+    },
+    {
+      "id": "clockmaker",
+      "name": "钟表匠",
+      "nameEn": "Clockmaker",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "修理与制作时计"
+    },
+    {
+      "id": "fence-goods",
+      "name": "销赃贩",
+      "nameEn": "Fence",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "转手来路不明的货"
+    },
+    {
+      "id": "pickpocket",
+      "name": "扒手",
+      "nameEn": "Pickpocket",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市集里摸袋的贼"
+    },
+    {
+      "id": "bodyguard",
+      "name": "护卫",
+      "nameEn": "Bodyguard",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "受雇贴身保护"
+    },
+    {
+      "id": "bounty-runner",
+      "name": "赏金跑腿",
+      "nameEn": "Bounty Runner",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "替赏金猎人传讯探路"
+    },
+    {
+      "id": "arena-fighter",
+      "name": "竞技场斗士",
+      "nameEn": "Arena Fighter",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠决斗换钱"
+    },
+    {
+      "id": "beast-tamer",
+      "name": "驯兽师",
+      "nameEn": "Beast Tamer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "驯养展示异兽"
+    },
+    {
+      "id": "stage-magician",
+      "name": "戏法师",
+      "nameEn": "Stage Magician",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "街头与戏院的幻术表演"
+    },
+    {
+      "id": "choir-singer",
+      "name": "唱诗者",
+      "nameEn": "Choir Singer",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神殿唱诗班成员"
+    },
+    {
+      "id": "archivist",
+      "name": "档案官",
+      "nameEn": "Archivist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "整理城邦档案"
+    },
+    {
+      "id": "tax-collector",
+      "name": "税吏",
+      "nameEn": "Tax Collector",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "征收市税的小吏"
+    },
+    {
+      "id": "harbor-master-clerk",
+      "name": "港务书记",
+      "nameEn": "Harbor Clerk",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "登记船只进出"
+    },
+    {
+      "id": "guild-inspector",
+      "name": "公会巡查",
+      "nameEn": "Guild Inspector",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "检查行会质量与会费"
+    },
+    {
+      "id": "court-translator",
+      "name": "宫廷通译",
+      "nameEn": "Court Translator",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "多语传译"
+    },
+    {
+      "id": "siege-engineer",
+      "name": "攻城技师",
+      "nameEn": "Siege Engineer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "建造与操作攻城器械"
+    },
+    {
+      "id": "war-chaplain",
+      "name": "随军牧师",
+      "nameEn": "War Chaplain",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "随军疗伤与安抚"
+    },
+    {
+      "id": "spellwright",
+      "name": "咒文书吏",
+      "nameEn": "Spellwright",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "缮写法术卷轴为业"
+    },
+    {
+      "id": "golemancer-junior",
+      "name": "魔像学徒师",
+      "nameEn": "Junior Golemancer",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "协助驱动魔像"
+    },
+    {
+      "id": "planar-broker",
+      "name": "位面掮客",
+      "nameEn": "Planar Broker",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "做跨位面交易的中间人"
+    },
+    {
+      "id": "dragon-diplomat",
+      "name": "龙族说客",
+      "nameEn": "Dragon Diplomat",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "与龙族谈判的罕见职业"
+    },
+    {
+      "id": "high-inquisitor",
+      "name": "大审判官",
+      "nameEn": "High Inquisitor",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "主持重大异端审判"
+    },
+    {
+      "id": "archmage-seat",
+      "name": "法席大法师",
+      "nameEn": "Seat Archmage",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "占有法席的大法师"
+    },
+    {
+      "id": "crown-advisor",
+      "name": "王室顾问",
+      "nameEn": "Crown Advisor",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "直接向王室建言"
+    },
+    {
+      "id": "living-saint",
+      "name": "活圣人",
+      "nameEn": "Living Saint",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被民间与神殿同时承认的圣者"
+    },
+    {
+      "id": "night-soil-collector",
+      "name": "清粪工",
+      "nameEn": "Night-Soil Collector",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清理粪坑的贱役"
+    },
+    {
+      "id": "grave-digger",
+      "name": "掘墓人",
+      "nameEn": "Gravedigger",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "挖掘与看守墓地"
+    },
+    {
+      "id": "street-cook",
+      "name": "街头厨子",
+      "nameEn": "Street Cook",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "支锅卖热食"
+    },
+    {
+      "id": "weaver",
+      "name": "织工",
+      "nameEn": "Weaver",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "织布为业"
+    },
+    {
+      "id": "dyer",
+      "name": "染匠",
+      "nameEn": "Dyer",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "染布着色"
+    },
+    {
+      "id": "inn-keeper",
+      "name": "客栈掌柜",
+      "nameEn": "Innkeeper",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "经营客栈"
+    },
+    {
+      "id": "fence-mage",
+      "name": "黑市法师",
+      "nameEn": "Black-Market Mage",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "私下售卖低阶法术服务"
+    },
+    {
+      "id": "relic-appraiser",
+      "name": "圣遗物鉴定",
+      "nameEn": "Relic Appraiser",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "鉴定圣物与赝品"
+    },
+    {
+      "id": "sky-watch-mage",
+      "name": "观天法师",
+      "nameEn": "Sky-Watch Mage",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "观测天象预警灾异"
+    },
+    {
+      "id": "rune-warden",
+      "name": "符文守望者",
+      "nameEn": "Rune Warden",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "维护城防符文阵"
+    },
+    {
+      "id": "leyline-surveyor",
+      "name": "魔脉勘测师",
+      "nameEn": "Leyline Surveyor",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "勘探地脉魔力走向"
+    },
+    {
+      "id": "summoner-binder",
+      "name": "召唤契约师",
+      "nameEn": "Summoner Binder",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "签订与管束召唤契约"
+    },
+    {
+      "id": "mythril-smith",
+      "name": "秘银铁匠",
+      "nameEn": "Mythril Smith",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锻造秘银兵器的宗匠"
+    },
+    {
+      "id": "oracle-seer",
+      "name": "神谕先知",
+      "nameEn": "Oracle Seer",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "解读神谕的先知"
+    },
+    {
+      "id": "planar-gate-keeper",
+      "name": "位面门卫",
+      "nameEn": "Planar Gatekeeper",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看守官方位面门扉"
+    },
+    {
+      "id": "demigod-champion",
+      "name": "半神斗士",
+      "nameEn": "Demigod Champion",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被半神选中的战场代行者"
+    },
+    {
+      "id": "candle-seller",
+      "name": "卖烛人",
+      "nameEn": "Candle Seller",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "沿街售烛"
+    },
+    {
+      "id": "roof-tiler",
+      "name": "瓦匠",
+      "nameEn": "Roof Tiler",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "修屋顶铺瓦"
+    },
+    {
+      "id": "bridge-toll",
+      "name": "桥税吏",
+      "nameEn": "Bridge Tollkeeper",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "收取过桥税"
+    },
+    {
+      "id": "monster-parts-buyer",
+      "name": "魔物材料商",
+      "nameEn": "Monster Parts Buyer",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "收购魔物材料"
+    },
+    {
+      "id": "ward-painter",
+      "name": "结界油漆工",
+      "nameEn": "Ward Painter",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "粉刷低阶防护符纹"
     }
   ],
   "surnames": [
@@ -1663,6 +3031,438 @@
       "cityResident": true,
       "source": "draft",
       "note": "王室占位，待换成 Aresria 王室名"
+    },
+    {
+      "id": "mudbrick",
+      "name": "泥砖",
+      "nameEn": "Mudbrick",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贫民区常见绰号姓"
+    },
+    {
+      "id": "soot",
+      "name": "烟灰",
+      "nameEn": "Soot",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "烟囱与炉房一带的姓"
+    },
+    {
+      "id": "cobble",
+      "name": "石板",
+      "nameEn": "Cobble",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "石板街居民姓"
+    },
+    {
+      "id": "kettle",
+      "name": "铜壶",
+      "nameEn": "Kettle",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "小商贩常见姓"
+    },
+    {
+      "id": "quill",
+      "name": "羽笔",
+      "nameEn": "Quill",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "文书家庭"
+    },
+    {
+      "id": "lantern",
+      "name": "提灯",
+      "nameEn": "Lantern",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "点灯人家"
+    },
+    {
+      "id": "millstone",
+      "name": "磨盘",
+      "nameEn": "Millstone",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "磨坊相关姓"
+    },
+    {
+      "id": "harbor",
+      "name": "港湾",
+      "nameEn": "Harbor",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "港区商户姓"
+    },
+    {
+      "id": "amber",
+      "name": "琥珀",
+      "nameEn": "Amber",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "珠宝小商"
+    },
+    {
+      "id": "silverthread",
+      "name": "银线",
+      "nameEn": "Silverthread",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "丝织行会姓"
+    },
+    {
+      "id": "oakshield",
+      "name": "橡盾",
+      "nameEn": "Oakshield",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城防卫队旧姓"
+    },
+    {
+      "id": "spellink",
+      "name": "咒墨",
+      "nameEn": "Spellink",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "咒文书吏家系"
+    },
+    {
+      "id": "starforge",
+      "name": "星锻",
+      "nameEn": "Starforge",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "锻造世家雅称"
+    },
+    {
+      "id": "moonveil",
+      "name": "月纱",
+      "nameEn": "Moonveil",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "精灵联姻留下的姓"
+    },
+    {
+      "id": "dragonmark",
+      "name": "龙印",
+      "nameEn": "Dragonmark",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "带龙印传说的姓"
+    },
+    {
+      "id": "highbough",
+      "name": "高枝",
+      "nameEn": "Highbough",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "树灵联姻姓"
+    },
+    {
+      "id": "aether-surname",
+      "name": "以太",
+      "nameEn": "Aether",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法师塔圈层姓"
+    },
+    {
+      "id": "sunmantle",
+      "name": "日氅",
+      "nameEn": "Sunmantle",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧日宫廷姓"
+    },
+    {
+      "id": "mythcrown",
+      "name": "神话冠",
+      "nameEn": "Mythcrown",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "几乎只在史诗里出现的姓"
+    },
+    {
+      "id": "godsblood",
+      "name": "神血",
+      "nameEn": "Godsblood",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "自称神血的僭越姓"
+    },
+    {
+      "id": "eternium",
+      "name": "恒金",
+      "nameEn": "Eternium",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "传说中的至高姓氏占位"
+    },
+    {
+      "id": "nettle",
+      "name": "荨麻",
+      "nameEn": "Nettle",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "药圃人家"
+    },
+    {
+      "id": "barrel",
+      "name": "木桶",
+      "nameEn": "Barrel",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "桶匠姓"
+    },
+    {
+      "id": "chalk",
+      "name": "白垩",
+      "nameEn": "Chalk",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "采石相关"
+    },
+    {
+      "id": "pepper",
+      "name": "胡椒",
+      "nameEn": "Pepper",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "香料商姓"
+    },
+    {
+      "id": "coral",
+      "name": "珊瑚",
+      "nameEn": "Coral",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "海商姓"
+    },
+    {
+      "id": "ironpen",
+      "name": "铁笔",
+      "nameEn": "Ironpen",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "书记官家系"
+    },
+    {
+      "id": "wardlight",
+      "name": "护光",
+      "nameEn": "Wardlight",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文守望家系"
+    },
+    {
+      "id": "leyline",
+      "name": "魔脉",
+      "nameEn": "Leyline",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "勘测师家系"
+    },
+    {
+      "id": "planargate",
+      "name": "界门",
+      "nameEn": "Planargate",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看守位面门的族姓"
+    },
+    {
+      "id": "saintlyre",
+      "name": "圣琴",
+      "nameEn": "Saintlyre",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "圣咏家族"
+    },
+    {
+      "id": "dawnspire",
+      "name": "晨尖塔",
+      "nameEn": "Dawnspire",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法席相关姓"
+    },
+    {
+      "id": "ashfield",
+      "name": "灰田",
+      "nameEn": "Ashfield",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "火后重建区的姓"
+    },
+    {
+      "id": "potsherd",
+      "name": "瓦片",
+      "nameEn": "Potsherd",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "窑区贫户"
+    },
+    {
+      "id": "broom",
+      "name": "扫帚",
+      "nameEn": "Broom",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清道夫姓"
+    },
+    {
+      "id": "inkwell",
+      "name": "墨池",
+      "nameEn": "Inkwell",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "书坊姓"
+    },
+    {
+      "id": "guildcoin",
+      "name": "会币",
+      "nameEn": "Guildcoin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "公会会计家系"
+    },
+    {
+      "id": "spellglass",
+      "name": "咒璃",
+      "nameEn": "Spellglass",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "法器工匠姓"
+    },
+    {
+      "id": "runekeep",
+      "name": "符守",
+      "nameEn": "Runekeep",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "符文师家系"
+    },
+    {
+      "id": "wyrmbane",
+      "name": "屠龙",
+      "nameEn": "Wyrmbane",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "屠龙传说姓"
+    },
+    {
+      "id": "skycrown",
+      "name": "天冠",
+      "nameEn": "Skycrown",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天空城旧贵族姓"
+    },
+    {
+      "id": "fogalley",
+      "name": "雾巷",
+      "nameEn": "Fogalley",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "雾巷住民"
+    },
+    {
+      "id": "bridgestone",
+      "name": "桥石",
+      "nameEn": "Bridgestone",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "桥边人家"
+    },
+    {
+      "id": "honeycomb",
+      "name": "蜂巢",
+      "nameEn": "Honeycomb",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "养蜂姓"
+    },
+    {
+      "id": "spellwick",
+      "name": "咒芯",
+      "nameEn": "Spellwick",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "制烛兼符芯的姓"
+    },
+    {
+      "id": "gatewatch",
+      "name": "门望",
+      "nameEn": "Gatewatch",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城门卫士家系"
+    },
+    {
+      "id": "starpetal",
+      "name": "星瓣",
+      "nameEn": "Starpetal",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "花灵联姻姓"
+    },
+    {
+      "id": "voidseal",
+      "name": "虚印",
+      "nameEn": "Voidseal",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "封印虚空有功的赐姓"
     }
   ]
 }

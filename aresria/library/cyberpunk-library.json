@@ -372,6 +372,456 @@
       "cityResident": true,
       "source": "cyberpunk-red-inspired",
       "note": "名字能在黑墙外被提起"
+    },
+    {
+      "id": "chrome-orphan",
+      "name": "镀铬孤儿",
+      "nameEn": "Chrome Orphan",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在义体诊所门口长大的无籍少年"
+    },
+    {
+      "id": "data-haven-kid",
+      "name": "数据避难所小子",
+      "nameEn": "Data Haven Kid",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在黑市数据窝长大"
+    },
+    {
+      "id": "corp-scholarship",
+      "name": "企业奖学金生",
+      "nameEn": "Corp Scholarship Kid",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠企业奖学金进城的外区人"
+    },
+    {
+      "id": "nomad-pack-runner",
+      "name": "流浪车队跑手",
+      "nameEn": "Nomad Pack Runner",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "车队里负责跑腿联络的少年"
+    },
+    {
+      "id": "riot-medic-blood",
+      "name": "暴动医护之后",
+      "nameEn": "Riot Medic Blood",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "父母是街头暴动医护"
+    },
+    {
+      "id": "braindance-extra",
+      "name": "脑舞群演之后",
+      "nameEn": "Braindance Extra Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "父母靠脑舞群演出镜糊口"
+    },
+    {
+      "id": "netwatch-leak",
+      "name": "网监泄密家属",
+      "nameEn": "Netwatch Leak Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家人曾卷入网监丑闻"
+    },
+    {
+      "id": "militech-brat",
+      "name": "军科子弟",
+      "nameEn": "Militech Brat",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "军工企业家属区长大"
+    },
+    {
+      "id": "trauma-bay-foundling",
+      "name": "创伤中心弃婴",
+      "nameEn": "Trauma Bay Foundling",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被丢在创伤中心门口"
+    },
+    {
+      "id": "fixer-errand-blood",
+      "name": "中间人跑腿血脉",
+      "nameEn": "Fixer Errand Blood",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "从小替掮客跑腿"
+    },
+    {
+      "id": "chrome-monk-novice",
+      "name": "镀铬僧侣见习",
+      "nameEn": "Chrome Monk Novice",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "义体禁欲教团的外围"
+    },
+    {
+      "id": "vault-dweller-return",
+      "name": "地下仓回归者",
+      "nameEn": "Vault Returnee",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "从旧世界地下仓回到地面"
+    },
+    {
+      "id": "ai-pet-companion",
+      "name": "AI 宠物伴生",
+      "nameEn": "AI Pet Companion Raised",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "由家用 AI 宠物带大"
+    },
+    {
+      "id": "blackwall-survivor-kin",
+      "name": "黑墙幸存者亲属",
+      "nameEn": "Blackwall Survivor Kin",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "亲属曾触碰黑墙边缘生还"
+    },
+    {
+      "id": "orbital-drop-kid",
+      "name": "轨道坠落之子",
+      "nameEn": "Orbital Drop Kid",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "父母与轨道运输相关"
+    },
+    {
+      "id": "street-surgeon-apprentice-blood",
+      "name": "街头外科徒之后",
+      "nameEn": "Street Surgeon Blood",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家族做非法义体改装"
+    },
+    {
+      "id": "media-drone-family",
+      "name": "媒体无人机家庭",
+      "nameEn": "Media Drone Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠拍料无人机谋生"
+    },
+    {
+      "id": "zone-scav-clan",
+      "name": "污染区拾荒氏族",
+      "nameEn": "Zone Scav Clan",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "污染区拾荒长大"
+    },
+    {
+      "id": "corpo-divorce-pawn",
+      "name": "企业离婚棋子",
+      "nameEn": "Corpo Divorce Pawn",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业联姻破裂后的棋子子女"
+    },
+    {
+      "id": "boostergang-cousin",
+      "name": "飙车党旁系",
+      "nameEn": "Boostergang Cousin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飙车党亲戚圈长大"
+    },
+    {
+      "id": "netrunner-den-orphan",
+      "name": "网跑窝点孤儿",
+      "nameEn": "Netrunner Den Orphan",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在网跑窝点打杂长大"
+    },
+    {
+      "id": "biotech-test-line",
+      "name": "生科试验谱系",
+      "nameEn": "Biotech Test Line",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轻微基因试验残留"
+    },
+    {
+      "id": "night-market-born",
+      "name": "夜市出生",
+      "nameEn": "Night Market Born",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "生在夜市摊位后厢"
+    },
+    {
+      "id": "arasaka-midlevel",
+      "name": "荒坂中层家属",
+      "nameEn": "Arasaka Midlevel Kin",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "荒坂中层职员家庭"
+    },
+    {
+      "id": "memory-wiped-return",
+      "name": "记忆擦除回归",
+      "nameEn": "Memory-Wiped Returnee",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被擦过记忆后放回街头"
+    },
+    {
+      "id": "drone-pilot-blood",
+      "name": "无人机飞手之后",
+      "nameEn": "Drone Pilot Blood",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家族开航拍与物流无人机"
+    },
+    {
+      "id": "synth-skin-model-line",
+      "name": "合成皮模特谱系",
+      "nameEn": "Synth-Skin Model Line",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "美容合成皮试用家系"
+    },
+    {
+      "id": "city-council-aide-blood",
+      "name": "市政助理之后",
+      "nameEn": "City Council Aide Blood",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市政大厅小职员家庭"
+    },
+    {
+      "id": "ripperdoc-clinic-kid",
+      "name": "改装诊所孩子",
+      "nameEn": "Ripperdoc Clinic Kid",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在改装诊所二楼长大"
+    },
+    {
+      "id": "smog-farmer",
+      "name": "雾霾农场之后",
+      "nameEn": "Smog Farmer Kin",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "城外雾霾农场出身"
+    },
+    {
+      "id": "qant-tunnel-worker-blood",
+      "name": "量子隧道工之后",
+      "nameEn": "Q-Tunnel Worker Blood",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "参与旧隧道工程的家庭"
+    },
+    {
+      "id": "edelweiss-expat",
+      "name": "雪绒花侨民",
+      "nameEn": "Edelweiss Expat",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "欧洲企业侨民社区"
+    },
+    {
+      "id": "neon-monk-castout",
+      "name": "霓虹僧被逐者",
+      "nameEn": "Neon Monk Castout",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "被霓虹教团开除的旁系"
+    },
+    {
+      "id": "black-clinic-donor",
+      "name": "黑诊所供体之后",
+      "nameEn": "Black Clinic Donor Kin",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家族曾被黑诊所抽血抽器官边缘化"
+    },
+    {
+      "id": "corp-security-brat",
+      "name": "企安子弟",
+      "nameEn": "Corp Security Brat",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业安保宿舍区长大"
+    },
+    {
+      "id": "legend-relay-blood",
+      "name": "传说传话人血脉",
+      "nameEn": "Legend Relay Blood",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "专替街头传说传话的家系"
+    },
+    {
+      "id": "full-conversion-heir",
+      "name": "全义体继承者",
+      "nameEn": "Full Conversion Heir",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "继承全义体躯壳与契约的人"
+    },
+    {
+      "id": "ai-ghost-host",
+      "name": "AI 残影宿主家系",
+      "nameEn": "AI Ghost Host Line",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "家族曾充当 AI 残影宿主"
+    },
+    {
+      "id": "night-city-mayor-distant",
+      "name": "夜城权贵远亲",
+      "nameEn": "Night City Power Distant",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市政权贵的远房旁支"
+    },
+    {
+      "id": "boardroom-blood",
+      "name": "董事会议室血脉",
+      "nameEn": "Boardroom Blood",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巨型企业董事会直系旁支"
+    },
+    {
+      "id": "system-root-blood",
+      "name": "系统根权限血脉",
+      "nameEn": "System Root Blood",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "几乎神话级的系统级出身传说"
+    },
+    {
+      "id": "subway-tunnel-kid",
+      "name": "地铁隧道小子",
+      "nameEn": "Subway Tunnel Kid",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "隧道里过夜的无房者"
+    },
+    {
+      "id": "vending-machine-clan",
+      "name": "贩卖机氏族",
+      "nameEn": "Vending Clan",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠维护贩卖机过活的社区"
+    },
+    {
+      "id": "chrome-fashion-kid",
+      "name": "镀铬时尚少年",
+      "nameEn": "Chrome Fashion Kid",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "义体时尚圈边缘长大"
+    },
+    {
+      "id": "trauma-team-cadet-blood",
+      "name": "创伤小队候补之后",
+      "nameEn": "Trauma Team Cadet Blood",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "创伤小队候补计划家庭"
+    },
+    {
+      "id": "net-cult-escapee",
+      "name": "网教逃脱者",
+      "nameEn": "Net Cult Escapee",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "逃离网络邪教的人"
+    },
+    {
+      "id": "satellite-dish-slum",
+      "name": "卫星锅贫民窟",
+      "nameEn": "Satellite Dish Slum",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "屋顶布满卫星锅的贫民区"
+    },
+    {
+      "id": "nano-allergy-line",
+      "name": "纳米过敏谱系",
+      "nameEn": "Nano Allergy Line",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "对纳米义体过敏的特殊体质家系"
+    },
+    {
+      "id": "fixer-safehouse-kid",
+      "name": "中间人安全屋孩子",
+      "nameEn": "Fixer Safehouse Kid",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在安全屋里长大"
+    },
+    {
+      "id": "corpo-whistle-kin",
+      "name": "企业告密者亲属",
+      "nameEn": "Corpo Whistle Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "亲属曾做企业内部告密"
     }
   ],
   "occupations": [
@@ -905,6 +1355,555 @@
       "cityResident": true,
       "source": "cyberpunk-red-inspired",
       "note": "能调动整座城资源的掮客"
+    },
+    {
+      "id": "beat-cop-corrupt",
+      "name": "收贿巡警",
+      "nameEn": "Corrupt Beat Cop",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "靠街区收保护费的巡警"
+    },
+    {
+      "id": "scrap-dealer",
+      "name": "废件商",
+      "nameEn": "Scrap Dealer",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "收售义体废件"
+    },
+    {
+      "id": "noodle-cart",
+      "name": "面摊老板",
+      "nameEn": "Noodle Cart Cook",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜市拉面摊"
+    },
+    {
+      "id": "bd-editor",
+      "name": "脑舞剪辑",
+      "nameEn": "Braindance Editor",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "剪辑脑舞素材"
+    },
+    {
+      "id": "drone-courier",
+      "name": "无人机快递员",
+      "nameEn": "Drone Courier",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "操控配送无人机"
+    },
+    {
+      "id": "chrome-cleaner",
+      "name": "义体清洁工",
+      "nameEn": "Chrome Cleaner",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "给义体去污除锈"
+    },
+    {
+      "id": "data-mule",
+      "name": "数据骡子",
+      "nameEn": "Data Mule",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "人体携带冷数据过检"
+    },
+    {
+      "id": "riot-shield",
+      "name": "防暴雇员",
+      "nameEn": "Riot Shield Hire",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "受雇维持会场秩序"
+    },
+    {
+      "id": "parking-hacker",
+      "name": "车位黑客",
+      "nameEn": "Parking Hacker",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "破解停车地锁赚钱"
+    },
+    {
+      "id": "synth-food-tech",
+      "name": "合成食品技师",
+      "nameEn": "Synth Food Tech",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "调配合成口粮口味"
+    },
+    {
+      "id": "cyberware-smuggler",
+      "name": "义体走私犯",
+      "nameEn": "Cyberware Smuggler",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "走私未登记义体"
+    },
+    {
+      "id": "black-ice-tester",
+      "name": "黑冰测试员",
+      "nameEn": "Black ICE Tester",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "替人试毒黑冰"
+    },
+    {
+      "id": "trauma-dispatcher",
+      "name": "创伤调度员",
+      "nameEn": "Trauma Dispatcher",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "调度创伤小队"
+    },
+    {
+      "id": "corp-janitor",
+      "name": "企业清洁工",
+      "nameEn": "Corp Janitor",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业大楼夜间清洁"
+    },
+    {
+      "id": "elevator-tech",
+      "name": "电梯技师",
+      "nameEn": "Elevator Tech",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "维修摩天楼电梯"
+    },
+    {
+      "id": "neon-sign-rigger",
+      "name": "霓虹招牌工",
+      "nameEn": "Neon Sign Rigger",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "安装维修霓虹招牌"
+    },
+    {
+      "id": "street-pharmacist",
+      "name": "街头药师",
+      "nameEn": "Street Pharmacist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "配制战斗兴奋剂"
+    },
+    {
+      "id": "identity-forger",
+      "name": "身份伪造者",
+      "nameEn": "Identity Forger",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "伪造身份芯片"
+    },
+    {
+      "id": "vehicle-chop",
+      "name": "车辆拆解",
+      "nameEn": "Vehicle Chopper",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "拆车卖件"
+    },
+    {
+      "id": "hotspot-host",
+      "name": "热点房东",
+      "nameEn": "Hotspot Host",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "出租加密热点床位"
+    },
+    {
+      "id": "net-exorcist",
+      "name": "网络驱魔人",
+      "nameEn": "Net Exorcist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "清理寄生程序的民间网术者"
+    },
+    {
+      "id": "chrome-priest",
+      "name": "镀铬牧师",
+      "nameEn": "Chrome Priest",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "主持义体祝福仪式"
+    },
+    {
+      "id": "memory-fence",
+      "name": "记忆销赃",
+      "nameEn": "Memory Fence",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "买卖记忆片段"
+    },
+    {
+      "id": "drone-duelist",
+      "name": "无人机决斗手",
+      "nameEn": "Drone Duelist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "操控无人机擂台赌斗"
+    },
+    {
+      "id": "corp-intern",
+      "name": "企业实习生",
+      "nameEn": "Corp Intern",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "无薪或低薪企业实习"
+    },
+    {
+      "id": "security-auditor",
+      "name": "安防审计",
+      "nameEn": "Security Auditor",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "审计企业物理与网络安防"
+    },
+    {
+      "id": "weapon-smith-chrome",
+      "name": "镀铬枪匠",
+      "nameEn": "Chrome Weaponsmith",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "改装智能武器"
+    },
+    {
+      "id": "urban-planner-corrupt",
+      "name": "腐败规划员",
+      "nameEn": "Corrupt Planner",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市政规划里塞私货"
+    },
+    {
+      "id": "orbital-comm-tech",
+      "name": "轨道通讯技师",
+      "nameEn": "Orbital Comm Tech",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "维护轨道通讯链路"
+    },
+    {
+      "id": "ai-ethicist-corp",
+      "name": "企业 AI 伦理岗",
+      "nameEn": "Corp AI Ethicist",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "为企业 AI 写免责声明的岗"
+    },
+    {
+      "id": "blackwall-researcher",
+      "name": "黑墙研究员",
+      "nameEn": "Blackwall Researcher",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "研究黑墙边缘现象"
+    },
+    {
+      "id": "night-city-fixer-tier2",
+      "name": "二线中间人",
+      "nameEn": "Tier-2 Fixer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "能接跨区单的中间人"
+    },
+    {
+      "id": "netrunner-crew-lead",
+      "name": "网跑小队长",
+      "nameEn": "Netrunner Crew Lead",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "带队跑网的队长"
+    },
+    {
+      "id": "ripperdoc-elite",
+      "name": "精英改装医",
+      "nameEn": "Elite Ripperdoc",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "只接高价改装的医"
+    },
+    {
+      "id": "media-anchor-prime",
+      "name": "一线主播",
+      "nameEn": "Prime Media Anchor",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜间黄金档主播"
+    },
+    {
+      "id": "corpo-exec-vp",
+      "name": "企业副总裁",
+      "nameEn": "Corp VP",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巨型企业副总裁"
+    },
+    {
+      "id": "city-councilor",
+      "name": "市政议员",
+      "nameEn": "City Councilor",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜城市政议员"
+    },
+    {
+      "id": "legend-netrunner",
+      "name": "神话网跑",
+      "nameEn": "Mythic Netrunner",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "黑墙故事里的网跑"
+    },
+    {
+      "id": "board-chair-proxy",
+      "name": "董事代理",
+      "nameEn": "Board Chair Proxy",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "代行董事主席权的人"
+    },
+    {
+      "id": "system-admin-myth",
+      "name": "神话级系统管理员",
+      "nameEn": "Mythic Sysadmin",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "能改写城区底层协议的传说职位"
+    },
+    {
+      "id": "smog-mask-vendor",
+      "name": "防霾面具贩",
+      "nameEn": "Smog Mask Vendor",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "卖廉价滤毒面具"
+    },
+    {
+      "id": "subway-busker",
+      "name": "地铁卖艺",
+      "nameEn": "Subway Busker",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "地铁通道卖唱"
+    },
+    {
+      "id": "arcade-attendant",
+      "name": "街机厅店员",
+      "nameEn": "Arcade Attendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "看管脑舞街机厅"
+    },
+    {
+      "id": "tattoo-chromer",
+      "name": "义体纹身师",
+      "nameEn": "Chrome Tattooist",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在义体表面做光纹"
+    },
+    {
+      "id": "bodyguard-chrome",
+      "name": "镀铬保镖",
+      "nameEn": "Chrome Bodyguard",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "全副义体的保镖"
+    },
+    {
+      "id": "repossession-agent",
+      "name": "收回员",
+      "nameEn": "Repossession Agent",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "收回逾期义体与车"
+    },
+    {
+      "id": "insurance-adjuster-street",
+      "name": "街头保险公估",
+      "nameEn": "Street Insurance Adjuster",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "勘查街头事故骗保/拒赔"
+    },
+    {
+      "id": "nanite-technician",
+      "name": "纳米技师",
+      "nameEn": "Nanite Technician",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "调控纳米群维修"
+    },
+    {
+      "id": "quantum-crypto-broker",
+      "name": "量子加密掮客",
+      "nameEn": "Quantum Crypto Broker",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "买卖量子密钥时段"
+    },
+    {
+      "id": "militech-contractor",
+      "name": "军科承包商",
+      "nameEn": "Militech Contractor",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "军工外包作战"
+    },
+    {
+      "id": "arasaka-lobbyist",
+      "name": "荒坂说客",
+      "nameEn": "Arasaka Lobbyist",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "在市政与媒体间游说"
+    },
+    {
+      "id": "ghost-protocol-agent",
+      "name": "幽灵协议特工",
+      "nameEn": "Ghost Protocol Agent",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "执行不可承认任务的特工"
+    },
+    {
+      "id": "city-wide-dj",
+      "name": "全城 DJ",
+      "nameEn": "Citywide DJ",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "能切进全城广播的 DJ"
+    },
+    {
+      "id": "cyberpsycho-rehab",
+      "name": "赛博精神病康复员",
+      "nameEn": "Cyberpsycho Rehab Counselor",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "帮助赛博精神病康复"
+    },
+    {
+      "id": "implant-ethic-surgeon",
+      "name": "植入伦理外科",
+      "nameEn": "Implant Ethics Surgeon",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "做合规高难度植入"
+    },
+    {
+      "id": "drone-swarm-operator",
+      "name": "无人机群操手",
+      "nameEn": "Drone Swarm Operator",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "指挥物流/侦察机群"
+    },
+    {
+      "id": "megabuilding-manager",
+      "name": "巨型公寓经理",
+      "nameEn": "Megabuilding Manager",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "管理巨型公寓楼层秩序"
+    },
+    {
+      "id": "black-market-auctioneer",
+      "name": "黑市拍卖师",
+      "nameEn": "Black Market Auctioneer",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "主持地下拍卖"
+    },
+    {
+      "id": "neural-bridge-engineer",
+      "name": "神经桥工程师",
+      "nameEn": "Neural Bridge Engineer",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "搭建脑机桥接"
+    },
+    {
+      "id": "orbital-drop-trooper",
+      "name": "轨道空降兵",
+      "nameEn": "Orbital Drop Trooper",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轨道投放的合同兵"
+    },
+    {
+      "id": "night-mayor-aide",
+      "name": "夜城幕僚",
+      "nameEn": "Night Mayor Aide",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "市长办公室核心幕僚"
     }
   ],
   "surnames": [
@@ -1384,6 +2383,483 @@
       "cityResident": true,
       "source": "cyberpunk-red-inspired",
       "note": "几乎没人敢真用的狂妄姓"
+    },
+    {
+      "id": "pixel",
+      "name": "像素",
+      "nameEn": "Pixel",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "媒体圈小姓"
+    },
+    {
+      "id": "socket",
+      "name": "插槽",
+      "nameEn": "Socket",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "技师姓"
+    },
+    {
+      "id": "patch",
+      "name": "补丁",
+      "nameEn": "Patch",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "网跑圈子姓"
+    },
+    {
+      "id": "firewall",
+      "name": "防火墙",
+      "nameEn": "Firewall",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "安防相关姓"
+    },
+    {
+      "id": "payload",
+      "name": "载荷",
+      "nameEn": "Payload",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "走私圈姓"
+    },
+    {
+      "id": "overclock",
+      "name": "超频",
+      "nameEn": "Overclock",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "改装圈姓"
+    },
+    {
+      "id": "blackout",
+      "name": "黑灯",
+      "nameEn": "Blackout",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "断电区姓"
+    },
+    {
+      "id": "synapse",
+      "name": "突触",
+      "nameEn": "Synapse",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神经科相关姓"
+    },
+    {
+      "id": "quantum",
+      "name": "量子",
+      "nameEn": "Quantum",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "装酷姓"
+    },
+    {
+      "id": "zeroday",
+      "name": "零日",
+      "nameEn": "Zeroday",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "黑客夸耀姓"
+    },
+    {
+      "id": "ghostwire",
+      "name": "鬼线",
+      "nameEn": "Ghostwire",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "传说级网姓"
+    },
+    {
+      "id": "chromeheart",
+      "name": "铬心",
+      "nameEn": "Chromeheart",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "全义体者爱用姓"
+    },
+    {
+      "id": "netgod",
+      "name": "网神",
+      "nameEn": "Netgod",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "狂妄网跑姓"
+    },
+    {
+      "id": "boardroom",
+      "name": "董事会",
+      "nameEn": "Boardroom",
+      "score": 7,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业权贵姓"
+    },
+    {
+      "id": "rootaccess",
+      "name": "根权限",
+      "nameEn": "Rootaccess",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "几乎没人敢用的姓"
+    },
+    {
+      "id": "sysadmin-sur",
+      "name": "系统管理",
+      "nameEn": "Sysadmin",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "运维黑话姓"
+    },
+    {
+      "id": "latency",
+      "name": "延迟",
+      "nameEn": "Latency",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "嘲讽姓"
+    },
+    {
+      "id": "cache",
+      "name": "缓存",
+      "nameEn": "Cache",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "数据骡子姓"
+    },
+    {
+      "id": "beacon",
+      "name": "信标",
+      "nameEn": "Beacon",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "导航相关"
+    },
+    {
+      "id": "ripple",
+      "name": "涟漪",
+      "nameEn": "Ripple",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "水讯黑市姓"
+    },
+    {
+      "id": "vector",
+      "name": "向量",
+      "nameEn": "Vector",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "无人机飞手姓"
+    },
+    {
+      "id": "protocol",
+      "name": "协议",
+      "nameEn": "Protocol",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业合规姓"
+    },
+    {
+      "id": "mainframe",
+      "name": "主机",
+      "nameEn": "Mainframe",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "旧世界极客姓"
+    },
+    {
+      "id": "nightwire",
+      "name": "夜线",
+      "nameEn": "Nightwire",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "夜城本地姓"
+    },
+    {
+      "id": "smog",
+      "name": "霾",
+      "nameEn": "Smog",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "污染区姓"
+    },
+    {
+      "id": "dumpster",
+      "name": "垃圾箱",
+      "nameEn": "Dumpster",
+      "score": -2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "拾荒姓"
+    },
+    {
+      "id": "vend",
+      "name": "贩卖",
+      "nameEn": "Vend",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "贩卖机氏族姓"
+    },
+    {
+      "id": "arcade",
+      "name": "街机",
+      "nameEn": "Arcade",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "街机厅姓"
+    },
+    {
+      "id": "drone-sur",
+      "name": "无人机",
+      "nameEn": "Drone",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "飞手姓"
+    },
+    {
+      "id": "ripper-sur",
+      "name": "改装",
+      "nameEn": "Ripper",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "改装医圈子姓"
+    },
+    {
+      "id": "milspec",
+      "name": "军规",
+      "nameEn": "Milspec",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "军工合同姓"
+    },
+    {
+      "id": "orbital-sur",
+      "name": "轨道",
+      "nameEn": "Orbital",
+      "score": 4,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "轨道业姓"
+    },
+    {
+      "id": "megacorp",
+      "name": "巨企",
+      "nameEn": "Megacorp",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "企业崇拜姓"
+    },
+    {
+      "id": "neonlight",
+      "name": "霓虹光",
+      "nameEn": "Neonlight",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "霓虹区姓"
+    },
+    {
+      "id": "slab",
+      "name": "石板楼",
+      "nameEn": "Slab",
+      "score": -1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "巨型公寓底层姓"
+    },
+    {
+      "id": "skybridge",
+      "name": "天桥",
+      "nameEn": "Skybridge",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "天桥商户姓"
+    },
+    {
+      "id": "datacrypt",
+      "name": "数据窖",
+      "nameEn": "Datacrypt",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "数据窖看守姓"
+    },
+    {
+      "id": "icepick",
+      "name": "冰锥",
+      "nameEn": "Icepick",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "破冰工具姓"
+    },
+    {
+      "id": "sandbox",
+      "name": "沙盒",
+      "nameEn": "Sandbox",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "测试员姓"
+    },
+    {
+      "id": "firmware",
+      "name": "固件",
+      "nameEn": "Firmware",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "固件刷写员姓"
+    },
+    {
+      "id": "bios",
+      "name": "BIOS",
+      "nameEn": "Bios",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "底层极客姓"
+    },
+    {
+      "id": "kernel",
+      "name": "内核",
+      "nameEn": "Kernel",
+      "score": 5,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "核心运维姓"
+    },
+    {
+      "id": "hypervisor",
+      "name": "虚拟机监视",
+      "nameEn": "Hypervisor",
+      "score": 6,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "云栈权贵姓"
+    },
+    {
+      "id": "singularity",
+      "name": "奇点",
+      "nameEn": "Singularity",
+      "score": 8,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "末世崇拜姓"
+    },
+    {
+      "id": "omniscient",
+      "name": "全知",
+      "nameEn": "Omniscient",
+      "score": 9,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "神棍式姓"
+    },
+    {
+      "id": "godmode",
+      "name": "上帝模式",
+      "nameEn": "Godmode",
+      "score": 10,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "玩笑到危险的姓"
+    },
+    {
+      "id": "ping",
+      "name": "探测",
+      "nameEn": "Ping",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "网管姓"
+    },
+    {
+      "id": "packet",
+      "name": "数据包",
+      "nameEn": "Packet",
+      "score": 0,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "数据骡姓"
+    },
+    {
+      "id": "proxy",
+      "name": "代理",
+      "nameEn": "Proxy",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "代理节点姓"
+    },
+    {
+      "id": "relay",
+      "name": "中继",
+      "nameEn": "Relay",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "中继站姓"
+    },
+    {
+      "id": "hash",
+      "name": "哈希",
+      "nameEn": "Hash",
+      "score": 2,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "加密货币圈姓"
+    },
+    {
+      "id": "salt",
+      "name": "盐值",
+      "nameEn": "Salt",
+      "score": 1,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "密码学玩笑姓"
+    },
+    {
+      "id": "cipher",
+      "name": "密文",
+      "nameEn": "Cipher",
+      "score": 3,
+      "cityResident": true,
+      "source": "enrich-v1",
+      "note": "密码学家姓"
     }
   ]
 }
