@@ -1,0 +1,1365 @@
+{
+  "world": "中国架空古代·武侠世界线",
+  "purpose": "中国架空古代·武侠世界线抽卡资料库。出身取江湖身份与门派关系，职业取武侠小说常见行当，姓氏取江湖风格姓氏与称号，均为原创简体中文短标注。",
+  "preset": "wuxia-inspired",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
+  "scoreWeights": {
+    "-2": 4,
+    "-1": 12,
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "weightNote": "权重属于分数档，不属于单条资料。",
+  "drawRule": 5,
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "origin-01",
+      "name": "江湖孤儿",
+      "nameEn": "Jianghu Orphan",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "父母死于江湖仇杀，独自闯荡"
+    },
+    {
+      "id": "origin-02",
+      "name": "名门正派弟子",
+      "nameEn": "Orthodox Sect Disciple",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "出身名门大派，讲究侠义规矩"
+    },
+    {
+      "id": "origin-03",
+      "name": "魔教弃徒",
+      "nameEn": "Outcast of the Dark Cult",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "被魔教逐出，正邪两边都不容"
+    },
+    {
+      "id": "origin-04",
+      "name": "世家旁支",
+      "nameEn": "Martial Clan Branch",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "武林世家旁系，武功家学渊源"
+    },
+    {
+      "id": "origin-05",
+      "name": "镖局之后",
+      "nameEn": "Escort Agency Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "家里开镖局，走南闯北"
+    },
+    {
+      "id": "origin-06",
+      "name": "山寨出身",
+      "nameEn": "Mountain Stronghold Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在山寨长大，讲义气也讲狠"
+    },
+    {
+      "id": "origin-07",
+      "name": "隐士门人",
+      "nameEn": "Hermit Master's Pupil",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "随世外高人学艺，不问世事"
+    },
+    {
+      "id": "origin-08",
+      "name": "丐帮弟子",
+      "nameEn": "Beggars' Sect Disciple",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "混迹市井的丐帮中人，消息灵通"
+    },
+    {
+      "id": "origin-09",
+      "name": "医谷传人",
+      "nameEn": "Medicine Valley Heir",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "医谷出身，医术与毒术兼通"
+    },
+    {
+      "id": "origin-10",
+      "name": "刺客组织外围",
+      "nameEn": "Assassin Guild Outsider",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "替刺客组织跑腿，尚未正式入册"
+    },
+    {
+      "id": "origin-11",
+      "name": "边塞游侠",
+      "nameEn": "Frontier Wandering Swordsman",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在边塞风沙里长大，豪爽仗义"
+    },
+    {
+      "id": "origin-12",
+      "name": "市井混混",
+      "nameEn": "Street Rogue",
+      "score": -2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "街头厮混，靠小聪明过活"
+    },
+    {
+      "id": "origin-13",
+      "name": "弃文习武者",
+      "nameEn": "Scholar Turned Martial",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "书香门第出身，却放下书本学武"
+    },
+    {
+      "id": "origin-14",
+      "name": "道观俗家弟子",
+      "nameEn": "Lay Daoist Disciple",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在道观学过内功剑法"
+    },
+    {
+      "id": "origin-15",
+      "name": "佛门俗家弟子",
+      "nameEn": "Lay Buddhist Disciple",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在寺院学过拳脚，守些戒律"
+    },
+    {
+      "id": "origin-16",
+      "name": "水寨出身",
+      "nameEn": "River Stronghold Origin",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在水寨长大，水性极好"
+    },
+    {
+      "id": "origin-17",
+      "name": "马帮出身",
+      "nameEn": "Horse Caravan Origin",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "跟着马帮走山道，吃苦耐劳"
+    },
+    {
+      "id": "origin-18",
+      "name": "戏班出身",
+      "nameEn": "Opera Troupe Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "戏班里练出一身软功"
+    },
+    {
+      "id": "origin-19",
+      "name": "铸剑世家",
+      "nameEn": "Swordsmith Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世代铸剑，识得好兵刃"
+    },
+    {
+      "id": "origin-20",
+      "name": "毒谷出身",
+      "nameEn": "Poison Valley Origin",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "毒谷中人，擅用毒也擅解毒"
+    },
+    {
+      "id": "origin-21",
+      "name": "机关世家",
+      "nameEn": "Mechanism Clan",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "精通机关暗器的家族"
+    },
+    {
+      "id": "origin-22",
+      "name": "皇城侍卫之后",
+      "nameEn": "Imperial Guard Descendant",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "祖上是皇城侍卫，家传刀法"
+    },
+    {
+      "id": "origin-23",
+      "name": "流亡宗室",
+      "nameEn": "Exiled Royalty",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "王朝倾覆后隐姓埋名的宗室"
+    },
+    {
+      "id": "origin-24",
+      "name": "绿林好汉之后",
+      "nameEn": "Outlaw Hero Descendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "父辈是绿林好汉，重义轻财"
+    },
+    {
+      "id": "origin-25",
+      "name": "商帮子弟",
+      "nameEn": "Merchant Guild Child",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "商帮人家，懂买卖也懂人情"
+    },
+    {
+      "id": "origin-26",
+      "name": "渔家子弟",
+      "nameEn": "Fisher Family Child",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "水乡渔家出身"
+    },
+    {
+      "id": "origin-27",
+      "name": "猎户出身",
+      "nameEn": "Hunter Origin",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "山中猎户，眼尖手稳"
+    },
+    {
+      "id": "origin-28",
+      "name": "镖师遗孤",
+      "nameEn": "Escort's Orphan",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "父亲走镖遇害，立志查明真相"
+    },
+    {
+      "id": "origin-29",
+      "name": "门派杂役",
+      "nameEn": "Sect Servant",
+      "score": -2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "在门派里做杂役，偷学了几招"
+    },
+    {
+      "id": "origin-30",
+      "name": "外门弟子",
+      "nameEn": "Outer Disciple",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "门派外门，武功平常"
+    },
+    {
+      "id": "origin-31",
+      "name": "内门弟子",
+      "nameEn": "Inner Disciple",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "门派内门，得传真功"
+    },
+    {
+      "id": "origin-32",
+      "name": "掌门亲传",
+      "nameEn": "Sect Leader's Personal Disciple",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "掌门亲自传授的弟子"
+    },
+    {
+      "id": "origin-33",
+      "name": "散修",
+      "nameEn": "Lone Cultivator",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "无门无派，自己摸索武学"
+    },
+    {
+      "id": "origin-34",
+      "name": "捕快世家",
+      "nameEn": "Constable Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世代在衙门当捕快"
+    },
+    {
+      "id": "origin-35",
+      "name": "杀手组织弃子",
+      "nameEn": "Discarded Assassin",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "被组织抛弃的杀手，随时提防追杀"
+    },
+    {
+      "id": "origin-36",
+      "name": "苗疆出身",
+      "nameEn": "Miao Frontier Origin",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "来自苗疆，懂蛊术与山歌"
+    },
+    {
+      "id": "origin-37",
+      "name": "塞外异族",
+      "nameEn": "Northern Steppe Origin",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "塞外来客，骑射精熟"
+    },
+    {
+      "id": "origin-38",
+      "name": "武林盟后人",
+      "nameEn": "Martial Alliance Heir",
+      "score": 4,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "武林盟主的后人，身负众望"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "occ-01",
+      "name": "侠客",
+      "nameEn": "Wandering Hero",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "行侠仗义，四海为家"
+    },
+    {
+      "id": "occ-02",
+      "name": "剑客",
+      "nameEn": "Swordsman",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "以剑为兵器的江湖人"
+    },
+    {
+      "id": "occ-03",
+      "name": "刀客",
+      "nameEn": "Bladesman",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "用刀的江湖客"
+    },
+    {
+      "id": "occ-04",
+      "name": "镖师",
+      "nameEn": "Escort Guard",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "护送货物银两的镖局中人"
+    },
+    {
+      "id": "occ-05",
+      "name": "镖头",
+      "nameEn": "Escort Chief",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "镖局领头，押镖经验丰富"
+    },
+    {
+      "id": "occ-06",
+      "name": "捕快",
+      "nameEn": "Constable",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "衙门缉捕罪犯"
+    },
+    {
+      "id": "occ-07",
+      "name": "捕头",
+      "nameEn": "Head Constable",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "捕快首领"
+    },
+    {
+      "id": "occ-08",
+      "name": "六扇门捕头",
+      "nameEn": "Six Doors Chief",
+      "score": 4,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "朝廷缉捕机构的高手"
+    },
+    {
+      "id": "occ-09",
+      "name": "医者",
+      "nameEn": "Physician",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "悬壶济世"
+    },
+    {
+      "id": "occ-10",
+      "name": "毒医",
+      "nameEn": "Poison Physician",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "用毒也解毒的医者"
+    },
+    {
+      "id": "occ-11",
+      "name": "游方郎中",
+      "nameEn": "Traveling Doctor",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "走街串巷行医"
+    },
+    {
+      "id": "occ-12",
+      "name": "刺客",
+      "nameEn": "Assassin",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "暗中取人性命"
+    },
+    {
+      "id": "occ-13",
+      "name": "杀手",
+      "nameEn": "Killer for Hire",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "收钱杀人"
+    },
+    {
+      "id": "occ-14",
+      "name": "暗器高手",
+      "nameEn": "Hidden Weapon Expert",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "擅使飞镖袖箭"
+    },
+    {
+      "id": "occ-15",
+      "name": "轻功好手",
+      "nameEn": "Qinggong Expert",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "身法轻灵，来去无踪"
+    },
+    {
+      "id": "occ-16",
+      "name": "掌门",
+      "nameEn": "Sect Leader",
+      "score": 5,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "一派之主"
+    },
+    {
+      "id": "occ-17",
+      "name": "长老",
+      "nameEn": "Sect Elder",
+      "score": 4,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "门派中德高望重者"
+    },
+    {
+      "id": "occ-18",
+      "name": "护法",
+      "nameEn": "Guardian",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "护卫教主或掌门"
+    },
+    {
+      "id": "occ-19",
+      "name": "堂主",
+      "nameEn": "Hall Master",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "帮派堂口首领"
+    },
+    {
+      "id": "occ-20",
+      "name": "帮主",
+      "nameEn": "Gang Leader",
+      "score": 4,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "一帮之主"
+    },
+    {
+      "id": "occ-21",
+      "name": "舵主",
+      "nameEn": "Branch Master",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "帮派分舵首领"
+    },
+    {
+      "id": "occ-22",
+      "name": "乞丐",
+      "nameEn": "Beggar",
+      "score": -2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "沿街乞讨"
+    },
+    {
+      "id": "occ-23",
+      "name": "说书人",
+      "nameEn": "Storyteller",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "茶馆说书，江湖消息多"
+    },
+    {
+      "id": "occ-24",
+      "name": "酒楼掌柜",
+      "nameEn": "Tavern Keeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "开酒楼，南来北往的人都见过"
+    },
+    {
+      "id": "occ-25",
+      "name": "店小二",
+      "nameEn": "Tavern Boy",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "酒楼跑堂"
+    },
+    {
+      "id": "occ-26",
+      "name": "铁匠",
+      "nameEn": "Blacksmith",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "打铁锻造"
+    },
+    {
+      "id": "occ-27",
+      "name": "铸剑师",
+      "nameEn": "Swordsmith",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "铸造名剑"
+    },
+    {
+      "id": "occ-28",
+      "name": "机关师",
+      "nameEn": "Mechanism Maker",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "制作机关暗器"
+    },
+    {
+      "id": "occ-29",
+      "name": "驯兽师",
+      "nameEn": "Beast Tamer",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "驯养鹰犬猛兽"
+    },
+    {
+      "id": "occ-30",
+      "name": "马贼",
+      "nameEn": "Horse Bandit",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "塞外劫掠的马贼"
+    },
+    {
+      "id": "occ-31",
+      "name": "山贼",
+      "nameEn": "Mountain Bandit",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "占山为王的盗匪"
+    },
+    {
+      "id": "occ-32",
+      "name": "水匪",
+      "nameEn": "River Pirate",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "江河湖海上打劫"
+    },
+    {
+      "id": "occ-33",
+      "name": "密探",
+      "nameEn": "Spy",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "替势力刺探情报"
+    },
+    {
+      "id": "occ-34",
+      "name": "仵作",
+      "nameEn": "Coroner",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "验尸查案"
+    },
+    {
+      "id": "occ-35",
+      "name": "道士",
+      "nameEn": "Daoist Priest",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "道门中人"
+    },
+    {
+      "id": "occ-36",
+      "name": "和尚",
+      "nameEn": "Monk",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "佛门中人"
+    },
+    {
+      "id": "occ-37",
+      "name": "尼姑",
+      "nameEn": "Buddhist Nun",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "佛门女弟子"
+    },
+    {
+      "id": "occ-38",
+      "name": "琴师",
+      "nameEn": "Qin Player",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "以琴音动人或伤人"
+    },
+    {
+      "id": "occ-39",
+      "name": "画师",
+      "nameEn": "Painter",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "丹青妙手"
+    },
+    {
+      "id": "occ-40",
+      "name": "账房",
+      "nameEn": "Bookkeeper",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "替帮派或商号记账"
+    },
+    {
+      "id": "occ-41",
+      "name": "商人",
+      "nameEn": "Merchant",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "做买卖"
+    },
+    {
+      "id": "occ-42",
+      "name": "船夫",
+      "nameEn": "Boatman",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "摆渡撑船"
+    },
+    {
+      "id": "occ-43",
+      "name": "车夫",
+      "nameEn": "Cart Driver",
+      "score": -2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "赶车拉客"
+    },
+    {
+      "id": "occ-44",
+      "name": "厨子",
+      "nameEn": "Cook",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "灶上功夫"
+    },
+    {
+      "id": "occ-45",
+      "name": "赌坊掌柜",
+      "nameEn": "Gambling House Keeper",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "开赌坊，三教九流都熟"
+    },
+    {
+      "id": "occ-46",
+      "name": "情报贩子",
+      "nameEn": "Information Broker",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "买卖江湖消息"
+    },
+    {
+      "id": "occ-47",
+      "name": "隐士",
+      "nameEn": "Hermit",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "隐居山林的高人"
+    },
+    {
+      "id": "occ-48",
+      "name": "魔教护法",
+      "nameEn": "Dark Cult Guardian",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "魔教中护卫教主的高手"
+    },
+    {
+      "id": "occ-49",
+      "name": "散人",
+      "nameEn": "Lone Wanderer",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "无门无派的江湖人"
+    },
+    {
+      "id": "occ-50",
+      "name": "采花贼",
+      "nameEn": "Flower Thief",
+      "score": -1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "江湖上人人喊打的淫贼"
+    },
+    {
+      "id": "occ-51",
+      "name": "杀手榜首",
+      "nameEn": "Top Ranked Assassin",
+      "score": 6,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "杀手榜上名列前茅"
+    },
+    {
+      "id": "occ-52",
+      "name": "剑圣",
+      "nameEn": "Sword Saint",
+      "score": 8,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "剑道登峰造极的传说人物"
+    },
+    {
+      "id": "occ-53",
+      "name": "武林盟主",
+      "nameEn": "Martial Alliance Leader",
+      "score": 7,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "号令武林的盟主"
+    },
+    {
+      "id": "occ-54",
+      "name": "天下第一捕",
+      "nameEn": "Greatest Constable",
+      "score": 6,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "名震天下的神捕"
+    },
+    {
+      "id": "occ-55",
+      "name": "药王",
+      "nameEn": "Medicine King",
+      "score": 6,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "医术通神的传说医者"
+    }
+  ],
+  "surnames": [
+    {
+      "id": "sur-01",
+      "name": "无名",
+      "nameEn": "Nameless",
+      "score": -2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "不肯透露姓名"
+    },
+    {
+      "id": "sur-02",
+      "name": "孤鸿",
+      "nameEn": "Lone Swan",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "独来独往的江湖称号"
+    },
+    {
+      "id": "sur-03",
+      "name": "残剑",
+      "nameEn": "Broken Sword",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "佩残剑行走江湖"
+    },
+    {
+      "id": "sur-04",
+      "name": "听雨",
+      "nameEn": "Rain Listener",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "雅致的江湖别号"
+    },
+    {
+      "id": "sur-05",
+      "name": "青衫",
+      "nameEn": "Blue Robe",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "一袭青衫的侠客"
+    },
+    {
+      "id": "sur-06",
+      "name": "慕容",
+      "nameEn": "Murong",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "武林世家常见复姓"
+    },
+    {
+      "id": "sur-07",
+      "name": "独孤",
+      "nameEn": "Dugu",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "剑道世家复姓"
+    },
+    {
+      "id": "sur-08",
+      "name": "南宫",
+      "nameEn": "Nangong",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "武林世家复姓"
+    },
+    {
+      "id": "sur-09",
+      "name": "东方",
+      "nameEn": "Dongfang",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "亦正亦邪的复姓"
+    },
+    {
+      "id": "sur-10",
+      "name": "西门",
+      "nameEn": "Ximen",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-11",
+      "name": "上官",
+      "nameEn": "Shangguan",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-12",
+      "name": "欧阳",
+      "nameEn": "Ouyang",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-13",
+      "name": "令狐",
+      "nameEn": "Linghu",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "潇洒剑客常见复姓"
+    },
+    {
+      "id": "sur-14",
+      "name": "端木",
+      "nameEn": "Duanmu",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-15",
+      "name": "司徒",
+      "nameEn": "Situ",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-16",
+      "name": "公孙",
+      "nameEn": "Gongsun",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-17",
+      "name": "夏侯",
+      "nameEn": "Xiahou",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-18",
+      "name": "尉迟",
+      "nameEn": "Yuchi",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "将门复姓"
+    },
+    {
+      "id": "sur-19",
+      "name": "轩辕",
+      "nameEn": "Xuanyuan",
+      "score": 4,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "古老而尊贵的复姓"
+    },
+    {
+      "id": "sur-20",
+      "name": "百里",
+      "nameEn": "Baili",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "世家复姓"
+    },
+    {
+      "id": "sur-21",
+      "name": "楚",
+      "nameEn": "Chu",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "江湖气的单姓"
+    },
+    {
+      "id": "sur-22",
+      "name": "燕",
+      "nameEn": "Yan",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "轻灵的单姓"
+    },
+    {
+      "id": "sur-23",
+      "name": "萧",
+      "nameEn": "Xiao",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "侠气的单姓"
+    },
+    {
+      "id": "sur-24",
+      "name": "叶",
+      "nameEn": "Ye",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见江湖姓"
+    },
+    {
+      "id": "sur-25",
+      "name": "沈",
+      "nameEn": "Shen",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见江湖姓"
+    },
+    {
+      "id": "sur-26",
+      "name": "陆",
+      "nameEn": "Lu",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见江湖姓"
+    },
+    {
+      "id": "sur-27",
+      "name": "秦",
+      "nameEn": "Qin",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "豪气的单姓"
+    },
+    {
+      "id": "sur-28",
+      "name": "凌",
+      "nameEn": "Ling",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "冷峻的单姓"
+    },
+    {
+      "id": "sur-29",
+      "name": "风",
+      "nameEn": "Feng",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "以风为姓的浪子"
+    },
+    {
+      "id": "sur-30",
+      "name": "云",
+      "nameEn": "Yun",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "飘逸的姓"
+    },
+    {
+      "id": "sur-31",
+      "name": "霍",
+      "nameEn": "Huo",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "豪侠常见姓"
+    },
+    {
+      "id": "sur-32",
+      "name": "荆",
+      "nameEn": "Jing",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "刺客气息的姓"
+    },
+    {
+      "id": "sur-33",
+      "name": "聂",
+      "nameEn": "Nie",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "刀客常见姓"
+    },
+    {
+      "id": "sur-34",
+      "name": "展",
+      "nameEn": "Zhan",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "侠盗气息的姓"
+    },
+    {
+      "id": "sur-35",
+      "name": "白",
+      "nameEn": "Bai",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-36",
+      "name": "柳",
+      "nameEn": "Liu",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-37",
+      "name": "莫",
+      "nameEn": "Mo",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "神秘的姓"
+    },
+    {
+      "id": "sur-38",
+      "name": "狄",
+      "nameEn": "Di",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "捕快气息的姓"
+    },
+    {
+      "id": "sur-39",
+      "name": "冷",
+      "nameEn": "Leng",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "冷酷的姓"
+    },
+    {
+      "id": "sur-40",
+      "name": "花",
+      "nameEn": "Hua",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "风流的姓"
+    },
+    {
+      "id": "sur-41",
+      "name": "梅",
+      "nameEn": "Mei",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "清雅的姓"
+    },
+    {
+      "id": "sur-42",
+      "name": "江",
+      "nameEn": "Jiang",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "水乡气息的姓"
+    },
+    {
+      "id": "sur-43",
+      "name": "龙",
+      "nameEn": "Long",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "霸气的姓"
+    },
+    {
+      "id": "sur-44",
+      "name": "凤",
+      "nameEn": "Feng",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "少见的姓"
+    },
+    {
+      "id": "sur-45",
+      "name": "段",
+      "nameEn": "Duan",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "王府气息的姓"
+    },
+    {
+      "id": "sur-46",
+      "name": "乔",
+      "nameEn": "Qiao",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "豪迈的姓"
+    },
+    {
+      "id": "sur-47",
+      "name": "岳",
+      "nameEn": "Yue",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "忠义气息的姓"
+    },
+    {
+      "id": "sur-48",
+      "name": "郭",
+      "nameEn": "Guo",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "大侠气息的姓"
+    },
+    {
+      "id": "sur-49",
+      "name": "杨",
+      "nameEn": "Yang",
+      "score": 1,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "枪法世家气息的姓"
+    },
+    {
+      "id": "sur-50",
+      "name": "赵",
+      "nameEn": "Zhao",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-51",
+      "name": "林",
+      "nameEn": "Lin",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "常见姓"
+    },
+    {
+      "id": "sur-52",
+      "name": "石",
+      "nameEn": "Shi",
+      "score": 0,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "朴实的姓"
+    },
+    {
+      "id": "sur-53",
+      "name": "铁",
+      "nameEn": "Tie",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "刚硬的姓"
+    },
+    {
+      "id": "sur-54",
+      "name": "飞",
+      "nameEn": "Fei",
+      "score": 2,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "轻功高手气息的姓"
+    },
+    {
+      "id": "sur-55",
+      "name": "剑",
+      "nameEn": "Jian",
+      "score": 3,
+      "cityResident": true,
+      "source": "wuxia-inspired",
+      "note": "以剑为姓的怪人"
+    }
+  ]
+}

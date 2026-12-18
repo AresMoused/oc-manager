@@ -1,0 +1,1446 @@
+{
+  "world": "中国架空古代·明代世界线",
+  "purpose": "中国架空古代·明代世界线抽卡资料库。出身按明代官民户籍与社会身份填写，职业取明代社会常见行当，姓氏取常见汉姓与复姓，均为原创简体中文短标注。",
+  "preset": "ming-inspired",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
+  "scoreWeights": {
+    "-2": 4,
+    "-1": 12,
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "weightNote": "权重属于分数档，不属于单条资料。",
+  "drawRule": 5,
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "origin-01",
+      "name": "民户",
+      "nameEn": "Registered Commoner",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "编入黄册的普通百姓，耕读或做小买卖"
+    },
+    {
+      "id": "origin-02",
+      "name": "农户",
+      "nameEn": "Farming Household",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "世代耕田纳粮，靠节气过日子"
+    },
+    {
+      "id": "origin-03",
+      "name": "军户",
+      "nameEn": "Military Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "世代隶籍卫所，出丁当差"
+    },
+    {
+      "id": "origin-04",
+      "name": "匠户",
+      "nameEn": "Artisan Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "隶籍工部或地方，按班轮流应役"
+    },
+    {
+      "id": "origin-05",
+      "name": "灶户",
+      "nameEn": "Salt Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "沿海盐场煎盐为业，受盐课约束"
+    },
+    {
+      "id": "origin-06",
+      "name": "商籍",
+      "nameEn": "Merchant Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "以经商为业的户籍，常年在外跑货"
+    },
+    {
+      "id": "origin-07",
+      "name": "儒户",
+      "nameEn": "Scholar Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "家中有读书人，重科举与门风"
+    },
+    {
+      "id": "origin-08",
+      "name": "官宦子弟",
+      "nameEn": "Official's Child",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "父兄在朝或在地方为官，见惯官场规矩"
+    },
+    {
+      "id": "origin-09",
+      "name": "士绅之家",
+      "nameEn": "Gentry Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "地方有功名有田产的人家，说话有分量"
+    },
+    {
+      "id": "origin-10",
+      "name": "宗室远支",
+      "nameEn": "Distant Imperial Clan",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "皇族旁支，身份尊贵却难掌实权"
+    },
+    {
+      "id": "origin-11",
+      "name": "勋戚旁支",
+      "nameEn": "Noble Relative Branch",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "功臣或外戚家族的旁系，沾着旧日荣光"
+    },
+    {
+      "id": "origin-12",
+      "name": "锦衣卫世家",
+      "nameEn": "Imperial Guard Lineage",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "世袭锦衣卫的人家，懂侦缉与宫廷暗流"
+    },
+    {
+      "id": "origin-13",
+      "name": "卫所军官子弟",
+      "nameEn": "Garrison Officer's Child",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "父亲是卫所千户百户，从小在营中长大"
+    },
+    {
+      "id": "origin-14",
+      "name": "县衙书吏之家",
+      "nameEn": "Clerk's Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "家中有人在衙门当书吏，熟案牍"
+    },
+    {
+      "id": "origin-15",
+      "name": "里长之家",
+      "nameEn": "Village Head Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "轮充里长，管一里的户口与赋役"
+    },
+    {
+      "id": "origin-16",
+      "name": "粮长之家",
+      "nameEn": "Tax Captain Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "负责催征解运钱粮，家底殷实"
+    },
+    {
+      "id": "origin-17",
+      "name": "医户",
+      "nameEn": "Medical Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "世代行医，隶属太医院或地方医学"
+    },
+    {
+      "id": "origin-18",
+      "name": "阴阳户",
+      "nameEn": "Diviner Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "世代习阴阳术数，替人择日相地"
+    },
+    {
+      "id": "origin-19",
+      "name": "乐户",
+      "nameEn": "Musician Household",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "隶籍教坊的乐籍人家，地位低微"
+    },
+    {
+      "id": "origin-20",
+      "name": "佃户",
+      "nameEn": "Tenant Farmer",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "租种别人田地，收成大半交租"
+    },
+    {
+      "id": "origin-21",
+      "name": "奴婢出身",
+      "nameEn": "Bondservant Origin",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "出身奴仆，身契在主人手里"
+    },
+    {
+      "id": "origin-22",
+      "name": "流民",
+      "nameEn": "Displaced Wanderer",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "失地离乡，四处寻活路"
+    },
+    {
+      "id": "origin-23",
+      "name": "驿卒之家",
+      "nameEn": "Post Station Household",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在驿站递送公文、照料马匹"
+    },
+    {
+      "id": "origin-24",
+      "name": "铺兵之后",
+      "nameEn": "Courier Descendant",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "祖上是急递铺铺兵，善走远路"
+    },
+    {
+      "id": "origin-25",
+      "name": "漕运水手之后",
+      "nameEn": "Canal Sailor Descendant",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "家里跑运河漕船，熟悉水路"
+    },
+    {
+      "id": "origin-26",
+      "name": "海商之家",
+      "nameEn": "Maritime Trader Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "家中出海贸易，见过南洋风浪"
+    },
+    {
+      "id": "origin-27",
+      "name": "牙行之家",
+      "nameEn": "Broker Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "开牙行说合买卖，认得各路客商"
+    },
+    {
+      "id": "origin-28",
+      "name": "矿徒之后",
+      "nameEn": "Miner Descendant",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "祖辈在矿场采掘，日子苦且险"
+    },
+    {
+      "id": "origin-29",
+      "name": "窑户",
+      "nameEn": "Kiln Household",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "烧瓷烧砖为业，守着窑火过日子"
+    },
+    {
+      "id": "origin-30",
+      "name": "渔户",
+      "nameEn": "Fishing Household",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "靠江海捕鱼为生"
+    },
+    {
+      "id": "origin-31",
+      "name": "僧人",
+      "nameEn": "Buddhist Monk",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "剃度出家，持度牒云游或住寺"
+    },
+    {
+      "id": "origin-32",
+      "name": "道士",
+      "nameEn": "Daoist Priest",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "入道观修行，习斋醮科仪"
+    },
+    {
+      "id": "origin-33",
+      "name": "国子监生",
+      "nameEn": "Imperial College Student",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在国子监读书，等待铨选入仕"
+    },
+    {
+      "id": "origin-34",
+      "name": "生员之家",
+      "nameEn": "Licentiate Household",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "家中有秀才，免部分差役"
+    },
+    {
+      "id": "origin-35",
+      "name": "边镇军余",
+      "nameEn": "Frontier Garrison Kin",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "边镇卫所军户余丁，惯见烽火"
+    },
+    {
+      "id": "origin-36",
+      "name": "客籍移民",
+      "nameEn": "Settled Migrant",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "从外省迁来落籍，口音与乡俗不同"
+    },
+    {
+      "id": "origin-37",
+      "name": "织造局匠人之后",
+      "nameEn": "Imperial Weaving Artisan Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "祖上在织造局当差，精通丝织"
+    },
+    {
+      "id": "origin-38",
+      "name": "内府匠作之后",
+      "nameEn": "Palace Workshop Kin",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "祖上供奉内府，手艺精巧"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "occ-01",
+      "name": "知县",
+      "nameEn": "County Magistrate",
+      "score": 4,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "一县之长，掌钱粮刑名"
+    },
+    {
+      "id": "occ-02",
+      "name": "县丞",
+      "nameEn": "Assistant Magistrate",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "知县副手，分管粮马与巡捕"
+    },
+    {
+      "id": "occ-03",
+      "name": "主簿",
+      "nameEn": "County Registrar",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "掌管文书簿籍"
+    },
+    {
+      "id": "occ-04",
+      "name": "典史",
+      "nameEn": "County Jailer-Clerk",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "管缉捕与监狱"
+    },
+    {
+      "id": "occ-05",
+      "name": "教谕",
+      "nameEn": "County Instructor",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "县学教官，教生员读书"
+    },
+    {
+      "id": "occ-06",
+      "name": "府学教授",
+      "nameEn": "Prefectural Professor",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "府学教官"
+    },
+    {
+      "id": "occ-07",
+      "name": "书吏",
+      "nameEn": "Government Clerk",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在衙门抄写案卷、办理文移"
+    },
+    {
+      "id": "occ-08",
+      "name": "衙役",
+      "nameEn": "Yamen Runner",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "衙门差役，传唤拘拿"
+    },
+    {
+      "id": "occ-09",
+      "name": "里长",
+      "nameEn": "Village Head",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "管一里户籍赋役"
+    },
+    {
+      "id": "occ-10",
+      "name": "粮长",
+      "nameEn": "Tax Captain",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "催征并解运税粮"
+    },
+    {
+      "id": "occ-11",
+      "name": "生员",
+      "nameEn": "Licentiate",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "考中秀才的读书人"
+    },
+    {
+      "id": "occ-12",
+      "name": "举人",
+      "nameEn": "Provincial Graduate",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "乡试中式，有做官资格"
+    },
+    {
+      "id": "occ-13",
+      "name": "塾师",
+      "nameEn": "Private Tutor",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在私塾教蒙童"
+    },
+    {
+      "id": "occ-14",
+      "name": "幕友",
+      "nameEn": "Private Adviser",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "受官员聘请办理刑名钱谷"
+    },
+    {
+      "id": "occ-15",
+      "name": "锦衣卫校尉",
+      "nameEn": "Imperial Guard Officer",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "宫廷亲军，掌侦缉"
+    },
+    {
+      "id": "occ-16",
+      "name": "卫所千户",
+      "nameEn": "Garrison Battalion Commander",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "统领卫所千户所"
+    },
+    {
+      "id": "occ-17",
+      "name": "卫所百户",
+      "nameEn": "Garrison Company Commander",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "统领百户所军士"
+    },
+    {
+      "id": "occ-18",
+      "name": "旗军",
+      "nameEn": "Garrison Soldier",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "卫所普通军士"
+    },
+    {
+      "id": "occ-19",
+      "name": "边军",
+      "nameEn": "Frontier Soldier",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "驻守边镇的士卒"
+    },
+    {
+      "id": "occ-20",
+      "name": "驿丞",
+      "nameEn": "Post Station Master",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "管理驿站"
+    },
+    {
+      "id": "occ-21",
+      "name": "铺兵",
+      "nameEn": "Courier Soldier",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "急递铺传送公文"
+    },
+    {
+      "id": "occ-22",
+      "name": "漕运水手",
+      "nameEn": "Canal Transport Sailor",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "运河上运粮的水手"
+    },
+    {
+      "id": "occ-23",
+      "name": "船工",
+      "nameEn": "Boatman",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "撑船摆渡或运货"
+    },
+    {
+      "id": "occ-24",
+      "name": "木匠",
+      "nameEn": "Carpenter",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "造屋制器的木工"
+    },
+    {
+      "id": "occ-25",
+      "name": "石匠",
+      "nameEn": "Stonemason",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "凿石砌墙"
+    },
+    {
+      "id": "occ-26",
+      "name": "铁匠",
+      "nameEn": "Blacksmith",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "打铁锻造农具兵器"
+    },
+    {
+      "id": "occ-27",
+      "name": "织工",
+      "nameEn": "Weaver",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "织布织绸"
+    },
+    {
+      "id": "occ-28",
+      "name": "陶工",
+      "nameEn": "Potter",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "制坯烧窑"
+    },
+    {
+      "id": "occ-29",
+      "name": "漆匠",
+      "nameEn": "Lacquer Artisan",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "髹漆装饰器物"
+    },
+    {
+      "id": "occ-30",
+      "name": "银匠",
+      "nameEn": "Silversmith",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "打造银器首饰"
+    },
+    {
+      "id": "occ-31",
+      "name": "雕版刻工",
+      "nameEn": "Woodblock Carver",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "刻书版印书"
+    },
+    {
+      "id": "occ-32",
+      "name": "商人",
+      "nameEn": "Merchant",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "贩运货物牟利"
+    },
+    {
+      "id": "occ-33",
+      "name": "盐商",
+      "nameEn": "Salt Merchant",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "持盐引贩盐，财力雄厚"
+    },
+    {
+      "id": "occ-34",
+      "name": "粮商",
+      "nameEn": "Grain Merchant",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "买卖粮食"
+    },
+    {
+      "id": "occ-35",
+      "name": "布商",
+      "nameEn": "Cloth Merchant",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "贩卖布匹丝绸"
+    },
+    {
+      "id": "occ-36",
+      "name": "牙人",
+      "nameEn": "Broker",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "说合买卖，抽取佣金"
+    },
+    {
+      "id": "occ-37",
+      "name": "当铺朝奉",
+      "nameEn": "Pawnshop Appraiser",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "当铺里估价收当"
+    },
+    {
+      "id": "occ-38",
+      "name": "账房",
+      "nameEn": "Bookkeeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "替东家记账算账"
+    },
+    {
+      "id": "occ-39",
+      "name": "钱庄伙计",
+      "nameEn": "Money Shop Clerk",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在钱铺兑换银钱"
+    },
+    {
+      "id": "occ-40",
+      "name": "郎中",
+      "nameEn": "Physician",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "行医看病"
+    },
+    {
+      "id": "occ-41",
+      "name": "药铺伙计",
+      "nameEn": "Apothecary Assistant",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在药铺抓药"
+    },
+    {
+      "id": "occ-42",
+      "name": "和尚",
+      "nameEn": "Monk",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "寺院僧人"
+    },
+    {
+      "id": "occ-43",
+      "name": "道士",
+      "nameEn": "Daoist Priest",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "道观道士"
+    },
+    {
+      "id": "occ-44",
+      "name": "客栈掌柜",
+      "nameEn": "Innkeeper",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "经营客店"
+    },
+    {
+      "id": "occ-45",
+      "name": "酒楼伙计",
+      "nameEn": "Tavern Server",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "酒楼跑堂"
+    },
+    {
+      "id": "occ-46",
+      "name": "厨役",
+      "nameEn": "Cook",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "灶上做饭"
+    },
+    {
+      "id": "occ-47",
+      "name": "说书人",
+      "nameEn": "Storyteller",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "茶馆里讲古说书"
+    },
+    {
+      "id": "occ-48",
+      "name": "戏班伶人",
+      "nameEn": "Opera Performer",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "戏班唱戏"
+    },
+    {
+      "id": "occ-49",
+      "name": "画匠",
+      "nameEn": "Painter Artisan",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "画神像、肖像或壁画"
+    },
+    {
+      "id": "occ-50",
+      "name": "更夫",
+      "nameEn": "Night Watchman",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "夜里打更巡街"
+    },
+    {
+      "id": "occ-51",
+      "name": "仵作",
+      "nameEn": "Coroner",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "检验尸伤"
+    },
+    {
+      "id": "occ-52",
+      "name": "稳婆",
+      "nameEn": "Midwife",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "接生婆"
+    },
+    {
+      "id": "occ-53",
+      "name": "农夫",
+      "nameEn": "Farmer",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "种田"
+    },
+    {
+      "id": "occ-54",
+      "name": "渔夫",
+      "nameEn": "Fisherman",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "捕鱼"
+    },
+    {
+      "id": "occ-55",
+      "name": "樵夫",
+      "nameEn": "Woodcutter",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "上山砍柴"
+    },
+    {
+      "id": "occ-56",
+      "name": "脚夫",
+      "nameEn": "Porter",
+      "score": -2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "替人挑担搬运"
+    },
+    {
+      "id": "occ-57",
+      "name": "内阁大学士",
+      "nameEn": "Grand Secretary",
+      "score": 7,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "参与票拟，位高权重"
+    },
+    {
+      "id": "occ-58",
+      "name": "钦天监监正",
+      "nameEn": "Imperial Astronomer",
+      "score": 5,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "掌天文历法"
+    },
+    {
+      "id": "occ-59",
+      "name": "宫廷画师",
+      "nameEn": "Court Painter",
+      "score": 5,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "在宫中供奉的画师"
+    }
+  ],
+  "surnames": [
+    {
+      "id": "sur-01",
+      "name": "王",
+      "nameEn": "Wang",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "大姓，天下常见"
+    },
+    {
+      "id": "sur-02",
+      "name": "李",
+      "nameEn": "Li",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "大姓，天下常见"
+    },
+    {
+      "id": "sur-03",
+      "name": "张",
+      "nameEn": "Zhang",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "大姓，天下常见"
+    },
+    {
+      "id": "sur-04",
+      "name": "刘",
+      "nameEn": "Liu",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "大姓，天下常见"
+    },
+    {
+      "id": "sur-05",
+      "name": "陈",
+      "nameEn": "Chen",
+      "score": -1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "大姓，天下常见"
+    },
+    {
+      "id": "sur-06",
+      "name": "杨",
+      "nameEn": "Yang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-07",
+      "name": "黄",
+      "nameEn": "Huang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-08",
+      "name": "赵",
+      "nameEn": "Zhao",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-09",
+      "name": "周",
+      "nameEn": "Zhou",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-10",
+      "name": "吴",
+      "nameEn": "Wu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-11",
+      "name": "徐",
+      "nameEn": "Xu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "江南常见"
+    },
+    {
+      "id": "sur-12",
+      "name": "孙",
+      "nameEn": "Sun",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-13",
+      "name": "朱",
+      "nameEn": "Zhu",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "国姓，宗室所用"
+    },
+    {
+      "id": "sur-14",
+      "name": "胡",
+      "nameEn": "Hu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-15",
+      "name": "郭",
+      "nameEn": "Guo",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-16",
+      "name": "何",
+      "nameEn": "He",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-17",
+      "name": "高",
+      "nameEn": "Gao",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-18",
+      "name": "林",
+      "nameEn": "Lin",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "闽粤常见"
+    },
+    {
+      "id": "sur-19",
+      "name": "罗",
+      "nameEn": "Luo",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-20",
+      "name": "郑",
+      "nameEn": "Zheng",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "闽地望族常见"
+    },
+    {
+      "id": "sur-21",
+      "name": "梁",
+      "nameEn": "Liang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "岭南常见"
+    },
+    {
+      "id": "sur-22",
+      "name": "谢",
+      "nameEn": "Xie",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "江南士族常见"
+    },
+    {
+      "id": "sur-23",
+      "name": "宋",
+      "nameEn": "Song",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-24",
+      "name": "唐",
+      "nameEn": "Tang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-25",
+      "name": "许",
+      "nameEn": "Xu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-26",
+      "name": "韩",
+      "nameEn": "Han",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-27",
+      "name": "冯",
+      "nameEn": "Feng",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-28",
+      "name": "邓",
+      "nameEn": "Deng",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-29",
+      "name": "曹",
+      "nameEn": "Cao",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-30",
+      "name": "彭",
+      "nameEn": "Peng",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-31",
+      "name": "曾",
+      "nameEn": "Zeng",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-32",
+      "name": "萧",
+      "nameEn": "Xiao",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "士族旧姓"
+    },
+    {
+      "id": "sur-33",
+      "name": "田",
+      "nameEn": "Tian",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-34",
+      "name": "董",
+      "nameEn": "Dong",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-35",
+      "name": "袁",
+      "nameEn": "Yuan",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-36",
+      "name": "潘",
+      "nameEn": "Pan",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-37",
+      "name": "蒋",
+      "nameEn": "Jiang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-38",
+      "name": "蔡",
+      "nameEn": "Cai",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-39",
+      "name": "余",
+      "nameEn": "Yu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-40",
+      "name": "杜",
+      "nameEn": "Du",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-41",
+      "name": "叶",
+      "nameEn": "Ye",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-42",
+      "name": "程",
+      "nameEn": "Cheng",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "徽州望族常见"
+    },
+    {
+      "id": "sur-43",
+      "name": "苏",
+      "nameEn": "Su",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "书香气息的姓"
+    },
+    {
+      "id": "sur-44",
+      "name": "魏",
+      "nameEn": "Wei",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-45",
+      "name": "吕",
+      "nameEn": "Lü",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-46",
+      "name": "丁",
+      "nameEn": "Ding",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-47",
+      "name": "沈",
+      "nameEn": "Shen",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "江南望族常见"
+    },
+    {
+      "id": "sur-48",
+      "name": "姚",
+      "nameEn": "Yao",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-49",
+      "name": "卢",
+      "nameEn": "Lu",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    },
+    {
+      "id": "sur-50",
+      "name": "范",
+      "nameEn": "Fan",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "士族旧姓"
+    },
+    {
+      "id": "sur-51",
+      "name": "陆",
+      "nameEn": "Lu",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "江南望族常见"
+    },
+    {
+      "id": "sur-52",
+      "name": "欧阳",
+      "nameEn": "Ouyang",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓，书香门第常见"
+    },
+    {
+      "id": "sur-53",
+      "name": "司马",
+      "nameEn": "Sima",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓，古雅"
+    },
+    {
+      "id": "sur-54",
+      "name": "诸葛",
+      "nameEn": "Zhuge",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓，带名士气"
+    },
+    {
+      "id": "sur-55",
+      "name": "夏侯",
+      "nameEn": "Xiahou",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-56",
+      "name": "皇甫",
+      "nameEn": "Huangfu",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-57",
+      "name": "上官",
+      "nameEn": "Shangguan",
+      "score": 2,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓"
+    },
+    {
+      "id": "sur-58",
+      "name": "慕容",
+      "nameEn": "Murong",
+      "score": 3,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "复姓，鲜卑旧姓"
+    },
+    {
+      "id": "sur-59",
+      "name": "文",
+      "nameEn": "Wen",
+      "score": 1,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "文人气息的姓"
+    },
+    {
+      "id": "sur-60",
+      "name": "方",
+      "nameEn": "Fang",
+      "score": 0,
+      "cityResident": true,
+      "source": "ming-inspired",
+      "note": "常见汉姓"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {
   readWorldlineCatalog,
 } from "@/lib/aresriaWorldlinesServer";
 import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
+import { ensurePresetWorldlines } from "@/lib/aresriaPresetWorldlines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export async function GET() {
     }
     if (isAdminUser(session.user)) {
       await ensureCyberpunkWorldlineIfConfigured();
+      await ensurePresetWorldlines().catch((e) => console.error("[ensure-preset-worldlines]", e));
     }
     const catalog = await readWorldlineCatalog();
     return NextResponse.json({

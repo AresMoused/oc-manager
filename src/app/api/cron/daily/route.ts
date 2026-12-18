@@ -3,6 +3,7 @@ import { claimMidnight } from "@/lib/discord/botStore";
 import { runMidnightJob } from "@/lib/discord/daily";
 import { hktDate } from "@/lib/inspire";
 import { ensureCyberpunkWorldlineIfConfigured } from "@/lib/aresriaCyberpunkWorldline";
+import { ensurePresetWorldlines } from "@/lib/aresriaPresetWorldlines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,8 +35,12 @@ export async function GET(req: NextRequest) {
   // The old job stays disabled unless OLD_DAILY_ENABLED=1 is set (rollback switch).
   // Keep worldline presets warm even when the old daily bulletin is disabled.
   const preset = await ensureCyberpunkWorldlineIfConfigured();
+  const presetWorldlines = await ensurePresetWorldlines().catch((e) => ({
+    ok: false,
+    error: e instanceof Error ? e.message : String(e),
+  }));
   if (process.env.OLD_DAILY_ENABLED !== "1") {
-    return NextResponse.json({ ok: true, skipped: "disabled-cutover", cyberpunkWorldline: preset });
+    return NextResponse.json({ ok: true, skipped: "disabled-cutover", cyberpunkWorldline: preset, presetWorldlines });
   }
   try {
     const force =

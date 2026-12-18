@@ -1,0 +1,1383 @@
+{
+  "world": "现代亚洲都市世界线",
+  "purpose": "现代亚洲都市世界线抽卡资料库。出身取当代都市家庭背景，职业取当代常见职业，姓氏偏东亚常见姓氏，均为原创简体中文短标注。",
+  "preset": "modern-asia-urban",
+  "scoreMin": -2,
+  "scoreMax": 10,
+  "scoreNote": "范围 -2 到 10。0 附近最常见，传说级条目分数更高也更稀有。",
+  "scoreWeights": {
+    "-2": 4,
+    "-1": 12,
+    "0": 36,
+    "1": 18,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "weightNote": "权重属于分数档，不属于单条资料。",
+  "drawRule": 5,
+  "listSize": 100,
+  "upload": false,
+  "races": [
+    {
+      "id": "origin-01",
+      "name": "本地市民",
+      "nameEn": "Local Resident",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在这座城市出生长大"
+    },
+    {
+      "id": "origin-02",
+      "name": "外来务工者",
+      "nameEn": "Migrant Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "从外地来城市打工"
+    },
+    {
+      "id": "origin-03",
+      "name": "公务员家庭",
+      "nameEn": "Civil Servant Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人在政府部门工作"
+    },
+    {
+      "id": "origin-04",
+      "name": "教师家庭",
+      "nameEn": "Teacher Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母是老师，重视读书"
+    },
+    {
+      "id": "origin-05",
+      "name": "医护家庭",
+      "nameEn": "Medical Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有医生或护士"
+    },
+    {
+      "id": "origin-06",
+      "name": "个体户家庭",
+      "nameEn": "Small Business Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里开小店做小生意"
+    },
+    {
+      "id": "origin-07",
+      "name": "白领家庭",
+      "nameEn": "White-collar Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母是公司职员，生活稳定"
+    },
+    {
+      "id": "origin-08",
+      "name": "创业家庭",
+      "nameEn": "Startup Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里人自己开公司"
+    },
+    {
+      "id": "origin-09",
+      "name": "单亲家庭",
+      "nameEn": "Single-parent Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "由一位家长独自抚养长大"
+    },
+    {
+      "id": "origin-10",
+      "name": "留学生归国",
+      "nameEn": "Returned Overseas Student",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在海外留学后回到亚洲都市"
+    },
+    {
+      "id": "origin-11",
+      "name": "侨眷",
+      "nameEn": "Overseas Chinese Kin",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "有亲属在海外"
+    },
+    {
+      "id": "origin-12",
+      "name": "城中村居民",
+      "nameEn": "Urban Village Resident",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "住在城中村，房租便宜人情浓"
+    },
+    {
+      "id": "origin-13",
+      "name": "公寓租户",
+      "nameEn": "Apartment Renter",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "租住公寓，常常搬家"
+    },
+    {
+      "id": "origin-14",
+      "name": "郊区居民",
+      "nameEn": "Suburban Resident",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "住在郊区，每天通勤进城"
+    },
+    {
+      "id": "origin-15",
+      "name": "渔村进城者",
+      "nameEn": "Fishing Village Newcomer",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "从海边渔村来到大城市"
+    },
+    {
+      "id": "origin-16",
+      "name": "军人家庭",
+      "nameEn": "Military Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人服役"
+    },
+    {
+      "id": "origin-17",
+      "name": "警察家庭",
+      "nameEn": "Police Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人当警察"
+    },
+    {
+      "id": "origin-18",
+      "name": "媒体家庭",
+      "nameEn": "Media Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有记者或编辑"
+    },
+    {
+      "id": "origin-19",
+      "name": "艺术家庭",
+      "nameEn": "Artist Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里人从事艺术"
+    },
+    {
+      "id": "origin-20",
+      "name": "宗教家庭",
+      "nameEn": "Religious Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家庭有宗教信仰，常去礼拜"
+    },
+    {
+      "id": "origin-21",
+      "name": "便利店家庭",
+      "nameEn": "Convenience Store Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里经营便利店"
+    },
+    {
+      "id": "origin-22",
+      "name": "夜班家庭",
+      "nameEn": "Night Shift Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家人常上夜班，作息颠倒"
+    },
+    {
+      "id": "origin-23",
+      "name": "网红家庭",
+      "nameEn": "Influencer Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人做网络直播或短视频"
+    },
+    {
+      "id": "origin-24",
+      "name": "电竞家庭",
+      "nameEn": "Esports Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人打电竞"
+    },
+    {
+      "id": "origin-25",
+      "name": "金融家庭",
+      "nameEn": "Finance Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里人在银行或投行工作"
+    },
+    {
+      "id": "origin-26",
+      "name": "工厂家庭",
+      "nameEn": "Factory Family",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母在工厂上班"
+    },
+    {
+      "id": "origin-27",
+      "name": "港口家庭",
+      "nameEn": "Harbor Family",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家住港口区，熟悉码头"
+    },
+    {
+      "id": "origin-28",
+      "name": "校园社团骨干",
+      "nameEn": "Campus Club Leader",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "学生时代就是社团骨干"
+    },
+    {
+      "id": "origin-29",
+      "name": "社区志愿者",
+      "nameEn": "Community Volunteer",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "常参加社区志愿活动"
+    },
+    {
+      "id": "origin-30",
+      "name": "待业青年",
+      "nameEn": "Unemployed Youth",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "刚毕业或失业，正在找工作"
+    },
+    {
+      "id": "origin-31",
+      "name": "高知家庭",
+      "nameEn": "Academic Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母是学者或研究员"
+    },
+    {
+      "id": "origin-32",
+      "name": "移民二代",
+      "nameEn": "Second-generation Immigrant",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母从别国移民而来"
+    },
+    {
+      "id": "origin-33",
+      "name": "混血家庭",
+      "nameEn": "Mixed-heritage Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母来自不同国家"
+    },
+    {
+      "id": "origin-34",
+      "name": "寄宿家庭出身",
+      "nameEn": "Boarding School Origin",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "从小住校或寄宿别人家"
+    },
+    {
+      "id": "origin-35",
+      "name": "福利院出身",
+      "nameEn": "Orphanage Origin",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在福利院长大"
+    },
+    {
+      "id": "origin-36",
+      "name": "运动员家庭",
+      "nameEn": "Athlete Family",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有职业或半职业运动员"
+    },
+    {
+      "id": "origin-37",
+      "name": "演艺家庭",
+      "nameEn": "Showbiz Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "家里有人在演艺圈"
+    },
+    {
+      "id": "origin-38",
+      "name": "科技公司家庭",
+      "nameEn": "Tech Company Family",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "父母在科技公司工作"
+    }
+  ],
+  "occupations": [
+    {
+      "id": "occ-01",
+      "name": "公司职员",
+      "nameEn": "Office Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在公司朝九晚五"
+    },
+    {
+      "id": "occ-02",
+      "name": "公务员",
+      "nameEn": "Civil Servant",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在政府部门工作"
+    },
+    {
+      "id": "occ-03",
+      "name": "教师",
+      "nameEn": "Teacher",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在学校教书"
+    },
+    {
+      "id": "occ-04",
+      "name": "医生",
+      "nameEn": "Doctor",
+      "score": 3,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在医院看病"
+    },
+    {
+      "id": "occ-05",
+      "name": "护士",
+      "nameEn": "Nurse",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在医院护理病人"
+    },
+    {
+      "id": "occ-06",
+      "name": "警察",
+      "nameEn": "Police Officer",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "维护治安"
+    },
+    {
+      "id": "occ-07",
+      "name": "消防员",
+      "nameEn": "Firefighter",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "灭火救援"
+    },
+    {
+      "id": "occ-08",
+      "name": "记者",
+      "nameEn": "Journalist",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "采访报道新闻"
+    },
+    {
+      "id": "occ-09",
+      "name": "编辑",
+      "nameEn": "Editor",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "编辑稿件"
+    },
+    {
+      "id": "occ-10",
+      "name": "程序员",
+      "nameEn": "Programmer",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "写代码开发软件"
+    },
+    {
+      "id": "occ-11",
+      "name": "设计师",
+      "nameEn": "Designer",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "做平面或产品设计"
+    },
+    {
+      "id": "occ-12",
+      "name": "会计师",
+      "nameEn": "Accountant",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "做账报税"
+    },
+    {
+      "id": "occ-13",
+      "name": "律师",
+      "nameEn": "Lawyer",
+      "score": 3,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "处理法律事务"
+    },
+    {
+      "id": "occ-14",
+      "name": "银行职员",
+      "nameEn": "Bank Clerk",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在银行柜台或后台工作"
+    },
+    {
+      "id": "occ-15",
+      "name": "销售",
+      "nameEn": "Salesperson",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "推销产品"
+    },
+    {
+      "id": "occ-16",
+      "name": "店员",
+      "nameEn": "Shop Assistant",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在商店接待顾客"
+    },
+    {
+      "id": "occ-17",
+      "name": "咖啡师",
+      "nameEn": "Barista",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "做咖啡"
+    },
+    {
+      "id": "occ-18",
+      "name": "厨师",
+      "nameEn": "Chef",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在餐厅做饭"
+    },
+    {
+      "id": "occ-19",
+      "name": "外卖员",
+      "nameEn": "Food Delivery Rider",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "骑车送外卖"
+    },
+    {
+      "id": "occ-20",
+      "name": "快递员",
+      "nameEn": "Courier",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "派送包裹"
+    },
+    {
+      "id": "occ-21",
+      "name": "出租车司机",
+      "nameEn": "Taxi Driver",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "开车载客"
+    },
+    {
+      "id": "occ-22",
+      "name": "地铁司机",
+      "nameEn": "Subway Driver",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "驾驶地铁列车"
+    },
+    {
+      "id": "occ-23",
+      "name": "公交车司机",
+      "nameEn": "Bus Driver",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "驾驶公交车"
+    },
+    {
+      "id": "occ-24",
+      "name": "建筑工人",
+      "nameEn": "Construction Worker",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在工地干活"
+    },
+    {
+      "id": "occ-25",
+      "name": "电工",
+      "nameEn": "Electrician",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "维修电路"
+    },
+    {
+      "id": "occ-26",
+      "name": "水管工",
+      "nameEn": "Plumber",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "维修水管"
+    },
+    {
+      "id": "occ-27",
+      "name": "理发师",
+      "nameEn": "Hairdresser",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "剪发造型"
+    },
+    {
+      "id": "occ-28",
+      "name": "美容师",
+      "nameEn": "Beautician",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "做美容护理"
+    },
+    {
+      "id": "occ-29",
+      "name": "健身教练",
+      "nameEn": "Fitness Trainer",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "指导健身"
+    },
+    {
+      "id": "occ-30",
+      "name": "演员",
+      "nameEn": "Actor",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "演戏"
+    },
+    {
+      "id": "occ-31",
+      "name": "歌手",
+      "nameEn": "Singer",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "唱歌表演"
+    },
+    {
+      "id": "occ-32",
+      "name": "摄影师",
+      "nameEn": "Photographer",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "拍照"
+    },
+    {
+      "id": "occ-33",
+      "name": "网络主播",
+      "nameEn": "Livestreamer",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "直播互动"
+    },
+    {
+      "id": "occ-34",
+      "name": "电竞选手",
+      "nameEn": "Esports Player",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "职业打游戏比赛"
+    },
+    {
+      "id": "occ-35",
+      "name": "大学生",
+      "nameEn": "University Student",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在大学读书"
+    },
+    {
+      "id": "occ-36",
+      "name": "研究生",
+      "nameEn": "Graduate Student",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "攻读硕士或博士"
+    },
+    {
+      "id": "occ-37",
+      "name": "研究员",
+      "nameEn": "Researcher",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "做科研"
+    },
+    {
+      "id": "occ-38",
+      "name": "社工",
+      "nameEn": "Social Worker",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "帮助社区弱势群体"
+    },
+    {
+      "id": "occ-39",
+      "name": "保姆",
+      "nameEn": "Nanny",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "照顾别人家的孩子或老人"
+    },
+    {
+      "id": "occ-40",
+      "name": "保安",
+      "nameEn": "Security Guard",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "看守大楼或小区"
+    },
+    {
+      "id": "occ-41",
+      "name": "清洁工",
+      "nameEn": "Cleaner",
+      "score": -2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "打扫街道或楼宇"
+    },
+    {
+      "id": "occ-42",
+      "name": "导游",
+      "nameEn": "Tour Guide",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "带游客参观"
+    },
+    {
+      "id": "occ-43",
+      "name": "空乘",
+      "nameEn": "Flight Attendant",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在飞机上服务乘客"
+    },
+    {
+      "id": "occ-44",
+      "name": "药剂师",
+      "nameEn": "Pharmacist",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在药房配药"
+    },
+    {
+      "id": "occ-45",
+      "name": "兽医",
+      "nameEn": "Veterinarian",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "给动物看病"
+    },
+    {
+      "id": "occ-46",
+      "name": "翻译",
+      "nameEn": "Translator",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "翻译外语"
+    },
+    {
+      "id": "occ-47",
+      "name": "插画师",
+      "nameEn": "Illustrator",
+      "score": 1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "画插画"
+    },
+    {
+      "id": "occ-48",
+      "name": "漫画家",
+      "nameEn": "Manga Artist",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "画漫画"
+    },
+    {
+      "id": "occ-49",
+      "name": "游戏策划",
+      "nameEn": "Game Designer",
+      "score": 2,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "设计游戏玩法"
+    },
+    {
+      "id": "occ-50",
+      "name": "房产中介",
+      "nameEn": "Real Estate Agent",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "帮人买卖租房"
+    },
+    {
+      "id": "occ-51",
+      "name": "保险经纪",
+      "nameEn": "Insurance Agent",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "推销保险"
+    },
+    {
+      "id": "occ-52",
+      "name": "便利店店长",
+      "nameEn": "Convenience Store Manager",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "管理便利店"
+    },
+    {
+      "id": "occ-53",
+      "name": "夜市摊主",
+      "nameEn": "Night Market Vendor",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在夜市摆摊"
+    },
+    {
+      "id": "occ-54",
+      "name": "偶像",
+      "nameEn": "Idol",
+      "score": 3,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "在经纪公司培养下出道表演"
+    },
+    {
+      "id": "occ-55",
+      "name": "初创公司创始人",
+      "nameEn": "Startup Founder",
+      "score": 4,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "自己创办公司"
+    },
+    {
+      "id": "occ-56",
+      "name": "外科名医",
+      "nameEn": "Renowned Surgeon",
+      "score": 6,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "医术高超的名医"
+    },
+    {
+      "id": "occ-57",
+      "name": "财团继承人",
+      "nameEn": "Conglomerate Heir",
+      "score": 6,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "大型企业家族的继承人"
+    }
+  ],
+  "surnames": [
+    {
+      "id": "sur-01",
+      "name": "王",
+      "nameEn": "Wang",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-02",
+      "name": "李",
+      "nameEn": "Lee",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "东亚常见姓"
+    },
+    {
+      "id": "sur-03",
+      "name": "张",
+      "nameEn": "Zhang",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-04",
+      "name": "刘",
+      "nameEn": "Liu",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-05",
+      "name": "陈",
+      "nameEn": "Chen",
+      "score": -1,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-06",
+      "name": "杨",
+      "nameEn": "Yang",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-07",
+      "name": "黄",
+      "nameEn": "Wong",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-08",
+      "name": "赵",
+      "nameEn": "Zhao",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-09",
+      "name": "周",
+      "nameEn": "Zhou",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-10",
+      "name": "吴",
+      "nameEn": "Wu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-11",
+      "name": "林",
+      "nameEn": "Lin",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-12",
+      "name": "徐",
+      "nameEn": "Xu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-13",
+      "name": "孙",
+      "nameEn": "Sun",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-14",
+      "name": "朱",
+      "nameEn": "Zhu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-15",
+      "name": "胡",
+      "nameEn": "Hu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-16",
+      "name": "郭",
+      "nameEn": "Guo",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-17",
+      "name": "何",
+      "nameEn": "Ho",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-18",
+      "name": "高",
+      "nameEn": "Gao",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "中国常见姓"
+    },
+    {
+      "id": "sur-19",
+      "name": "郑",
+      "nameEn": "Cheng",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-20",
+      "name": "梁",
+      "nameEn": "Leung",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-21",
+      "name": "谢",
+      "nameEn": "Tse",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-22",
+      "name": "蔡",
+      "nameEn": "Tsai",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-23",
+      "name": "许",
+      "nameEn": "Hsu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-24",
+      "name": "苏",
+      "nameEn": "So",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-25",
+      "name": "叶",
+      "nameEn": "Yip",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-26",
+      "name": "潘",
+      "nameEn": "Poon",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-27",
+      "name": "曾",
+      "nameEn": "Tsang",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-28",
+      "name": "邓",
+      "nameEn": "Tang",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-29",
+      "name": "萧",
+      "nameEn": "Siu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "华语圈常见姓"
+    },
+    {
+      "id": "sur-30",
+      "name": "锺",
+      "nameEn": "Chung",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "港澳常见姓"
+    },
+    {
+      "id": "sur-31",
+      "name": "金",
+      "nameEn": "Kim",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-32",
+      "name": "朴",
+      "nameEn": "Park",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-33",
+      "name": "崔",
+      "nameEn": "Choi",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-34",
+      "name": "姜",
+      "nameEn": "Kang",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-35",
+      "name": "尹",
+      "nameEn": "Yoon",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-36",
+      "name": "韩",
+      "nameEn": "Han",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "东亚常见姓"
+    },
+    {
+      "id": "sur-37",
+      "name": "柳",
+      "nameEn": "Ryu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-38",
+      "name": "佐藤",
+      "nameEn": "Sato",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-39",
+      "name": "铃木",
+      "nameEn": "Suzuki",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-40",
+      "name": "高桥",
+      "nameEn": "Takahashi",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-41",
+      "name": "田中",
+      "nameEn": "Tanaka",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-42",
+      "name": "渡边",
+      "nameEn": "Watanabe",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-43",
+      "name": "伊藤",
+      "nameEn": "Ito",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-44",
+      "name": "山本",
+      "nameEn": "Yamamoto",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-45",
+      "name": "中村",
+      "nameEn": "Nakamura",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-46",
+      "name": "小林",
+      "nameEn": "Kobayashi",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-47",
+      "name": "加藤",
+      "nameEn": "Kato",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-48",
+      "name": "阮",
+      "nameEn": "Nguyen",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "越南常见姓"
+    },
+    {
+      "id": "sur-49",
+      "name": "黎",
+      "nameEn": "Le",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "越南常见姓"
+    },
+    {
+      "id": "sur-50",
+      "name": "范",
+      "nameEn": "Pham",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "越南常见姓"
+    },
+    {
+      "id": "sur-51",
+      "name": "申",
+      "nameEn": "Shin",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    },
+    {
+      "id": "sur-52",
+      "name": "山田",
+      "nameEn": "Yamada",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-53",
+      "name": "松本",
+      "nameEn": "Matsumoto",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "日本常见姓"
+    },
+    {
+      "id": "sur-54",
+      "name": "武",
+      "nameEn": "Vu",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "越南常见姓"
+    },
+    {
+      "id": "sur-55",
+      "name": "裴",
+      "nameEn": "Bae",
+      "score": 0,
+      "cityResident": true,
+      "source": "modern-asia-urban",
+      "note": "韩国常见姓"
+    }
+  ]
+}
